@@ -83,8 +83,11 @@ function transform(html) {
     });
   out = unwrapImage(out);
 
-  // srcset 里同一张图会带多个宽度，去重后只留原图，免得浏览器重复下载
-  out = out.replace(/\ssrcset="[^"]*"/g, "").replace(/\ssizes="[^"]*"/g, "");
+  // srcset/srcSet 里同一张图会带多个宽度（React/vinext 序列化为驼峰 srcSet/imageSrcSet），
+  // 必须忽略大小写清理，否则子路径部署时浏览器会按未加前缀的 srcSet 去请求根域名导致 404。
+  out = out
+    .replace(/\s(?:srcset|sizes|imagesrcset|imagesizes)="[^"]*"/gi, "")
+    .replace(/<link\b[^>]*\brel="preload"[^>]*\bas="image"[^>]*>/gi, "");
 
   // 2. 删掉 Next 的客户端运行时。全站没有客户端组件，不需要 hydration；
   //    留着反而会让它去请求静态托管上并不存在的 RSC 数据。
@@ -233,6 +236,8 @@ const sample = await readFile(path.join(outDir, "zh", "index.html"), "utf8");
 const problems = [];
 if (/<script/i.test(sample)) problems.push("首页仍残留 <script>");
 if (/_vinext\/image/.test(sample)) problems.push("首页仍指向图片优化端点");
+if (/\ssrcset=/i.test(sample)) problems.push("首页仍残留未清理的 srcset/srcSet");
+if (BASE_PATH && sample.includes('"/avatar.png"')) problems.push("avatar.png 漏加子路径前缀");
 if (!existsSync(path.join(outDir, "art"))) problems.push("public/art 没拷进来");
 if (!existsSync(path.join(outDir, "assets"))) problems.push("dist/client/assets 没拷进来");
 
