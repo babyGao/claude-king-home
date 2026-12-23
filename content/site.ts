@@ -9,6 +9,20 @@ import type { Bilingual, BilingualOf } from "../lib/i18n";
 /** 大标题里被下划线强调的片段，mark 为 true 的会画一条粗下划线 */
 export type Segment = { t: string; mark?: boolean };
 
+/** 首页主力商品卡片结构 */
+export type ProductItem = {
+  slug: string;
+  title: string;
+  summary: string;
+  highlight: string;
+  cover: string;
+  url: string;
+  meta1Label: string;
+  meta1Value: string;
+  meta2Label: string;
+  meta2Value: string;
+};
+
 export const identity = {
   name: { zh: "克劳德大王", en: "Claude King" } satisfies Bilingual,
   /** 导航栏左上角的字号标，点它回首页 */
@@ -37,6 +51,8 @@ export const ui = {
   navBlog: { zh: "文章", en: "Articles" } satisfies Bilingual,
   navAbout: { zh: "关于店铺", en: "Shop" } satisfies Bilingual,
   visitShop: { zh: "前往一号馆", en: "Visit Shop" } satisfies Bilingual,
+  viewProduct: { zh: "前往选购", en: "View product" } satisfies Bilingual,
+  viewAllProducts: { zh: "查看全部商品", en: "Browse full catalog" } satisfies Bilingual,
   readMore: { zh: "阅读全文", en: "Read more" } satisfies Bilingual,
   articleDetail: { zh: "文章详情", en: "Article details" } satisfies Bilingual,
   viewAll: { zh: "查看全部", en: "View all" } satisfies Bilingual,
@@ -109,12 +125,96 @@ export const home = {
     } satisfies BilingualOf<string[]>,
   },
 
-  articles: {
-    title: { zh: "精选文章", en: "Featured articles" } satisfies Bilingual,
+  products: {
+    title: { zh: "主力商品", en: "Flagship catalog" } satisfies Bilingual,
     lead: {
-      zh: "从华为杯国赛、Kaggle 竞赛到 Claude Code Skills，记录真实跑通的人机协作方法与数据复盘。",
-      en: "From math modeling and Kaggle competitions to Claude Code Skills—verified human-AI collaboration methods and field notes.",
+      zh: "围绕高价值 AI 生产力环境精选三大核心供给——官方正价订阅与纯净家宽网络协同，全程稳定交付。",
+      en: "Three core building blocks for high-trust AI workflows—official-channel subscriptions paired with clean static residential networking.",
     } satisfies Bilingual,
+    items: {
+      zh: [
+        {
+          slug: "gpt-plus-direct",
+          title: "ChatGPT Plus · 官方正价直充",
+          summary:
+            "直充本人自有账号，全程不改密码、不拼车共享。完整保留历史对话与自定义工作流，附带官方正规订阅账单，适配长周期学术写作与 Codex 工程开发。",
+          highlight: "一卡一付 · 同步官方售后",
+          cover: "/products/gpt-plus-direct.jpg",
+          url: "https://www.16688.com.cn/goods/G49276093",
+          meta1Label: "交付方式",
+          meta1Value: "7×24h 自动发卡",
+          meta2Label: "服务保障",
+          meta2Value: "30 天完整订阅质保",
+        },
+        {
+          slug: "gemini-pro-ios",
+          title: "Gemini Pro · iOS 官方独享直充",
+          summary:
+            "走苹果官方正价订阅通道直充本人谷歌账号，非黑卡、非低权重成品号。稳定解锁长上下文、多模态分析与 Deep Research，兼顾科研检索与日常效率。",
+          highlight: "苹果正价通道 · 稳定不掉订阅",
+          cover: "/products/gemini-pro-ios.jpg",
+          url: "https://www.16688.com.cn/goods/G69445694",
+          meta1Label: "交付方式",
+          meta1Value: "正价直充本人账号",
+          meta2Label: "服务保障",
+          meta2Value: "30 天完整订阅质保",
+        },
+        {
+          slug: "residential-ip",
+          title: "静态住宅 IP · 双 ISP 独享专线",
+          summary:
+            "极净本土真实家宽独享 30 天，固定出口零漂移，彻底告别公共机场万人共享 IP 引发的连坐封号与人机质询。专为高价值 Claude / GPT 主力号与独立站打造。",
+          highlight: "本土纯净家宽 · 固定出口防风控",
+          cover: "/products/residential-ip.jpg",
+          url: "https://www.16688.com.cn/goods/G60175346",
+          meta1Label: "网络规格",
+          meta1Value: "原生双 ISP · 30 天独享",
+          meta2Label: "适用场景",
+          meta2Value: "主力 AI 账号隔离养号",
+        },
+      ],
+      en: [
+        {
+          slug: "gpt-plus-direct",
+          title: "ChatGPT Plus · Official Direct Top-Up",
+          summary:
+            "Applied directly to your personal account with no password changes and no shared seats. Preserves your full conversation history and Codex workspace with official billing receipts.",
+          highlight: "1-to-1 official billing",
+          cover: "/products/gpt-plus-direct.jpg",
+          url: "https://www.16688.com.cn/goods/G49276093",
+          meta1Label: "Delivery",
+          meta1Value: "24/7 Automated",
+          meta2Label: "Warranty",
+          meta2Value: "30-Day Full Coverage",
+        },
+        {
+          slug: "gemini-pro-ios",
+          title: "Gemini Pro · Official iOS Top-Up",
+          summary:
+            "Provisioned through official Apple iOS billing directly onto your own Google account—never throwaway credentials. Unlocks long-context reasoning, multimodal analysis, and Deep Research.",
+          highlight: "Official iOS subscription",
+          cover: "/products/gemini-pro-ios.jpg",
+          url: "https://www.16688.com.cn/goods/G69445694",
+          meta1Label: "Delivery",
+          meta1Value: "Direct to Your Account",
+          meta2Label: "Warranty",
+          meta2Value: "30-Day Full Coverage",
+        },
+        {
+          slug: "residential-ip",
+          title: "Native Dual-ISP Static Residential IP",
+          summary:
+            "Dedicated 30-day native home broadband with zero IP drift—eliminating shared-datacenter bans and endless Cloudflare checks for flagship Claude, GPT, and production workflows.",
+          highlight: "Clean static home broadband",
+          cover: "/products/residential-ip.jpg",
+          url: "https://www.16688.com.cn/goods/G60175346",
+          meta1Label: "Network",
+          meta1Value: "Dual-ISP · 30-Day Dedicated",
+          meta2Label: "Ideal For",
+          meta2Value: "High-Trust AI Accounts",
+        },
+      ],
+    } satisfies BilingualOf<ProductItem[]>,
   },
 
   about: {

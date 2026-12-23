@@ -1,20 +1,20 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { isLocale, localePath } from "../../lib/i18n";
-import { entryHref, getEntries, getHighlights } from "../../lib/content";
+import { isLocale } from "../../lib/i18n";
+import { entryHref, getEntries } from "../../lib/content";
 import { home, identity, ui } from "../../content/site";
 import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
 import { Constellation } from "../components/Constellation";
-import { EntryCard } from "../components/EntryCard";
+import { ProductCard } from "../components/ProductCard";
 import { Arrow } from "../components/Arrow";
 
 export default async function HomePage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
 
-  const featuredPosts = getHighlights("posts", lang, 3);
+  const flagshipProducts = home.products.items[lang];
   const recentPosts = getEntries("posts", lang).slice(0, 6);
 
   return (
@@ -45,30 +45,21 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
           <Constellation lang={lang} />
         </div>
 
-        {/* 精选文章：三张奶油卡 */}
-        <section className="band band-tint home-projects">
+        {/* 主力商品：沿用三张奶油卡片排版，配原创编辑部视觉图 */}
+        <section className="band band-tint home-projects" id="products">
           <div className="container">
             <SectionHead
-              title={home.articles.title[lang]}
-              lead={home.articles.lead[lang]}
-              href={localePath(lang, "blog")}
-              action={ui.viewAll[lang]}
+              title={home.products.title[lang]}
+              lead={home.products.lead[lang]}
+              href={identity.shopUrl}
+              action={ui.viewAllProducts[lang]}
+              external
             />
-            {featuredPosts.length ? (
-              <div className="card-grid">
-                {featuredPosts.map((item) => (
-                  <EntryCard
-                    key={item.slug}
-                    item={item}
-                    lang={lang}
-                    detailLabel={ui.articleDetail[lang]}
-                    appearance="text"
-                  />
-                ))}
-              </div>
-            ) : (
-              <p className="empty-note">{ui.empty[lang]}</p>
-            )}
+            <div className="card-grid">
+              {flagshipProducts.map((item) => (
+                <ProductCard key={item.slug} item={item} actionLabel={ui.viewProduct[lang]} />
+              ))}
+            </div>
           </div>
         </section>
 
@@ -122,17 +113,19 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
   );
 }
 
-/** 区块标题：左边标题加一句话，右边一个"查看全部" */
+/** 区块标题：左边标题加一句话，右边一个外链/内链入口 */
 function SectionHead({
   title,
   lead,
   href,
   action,
+  external = false,
 }: {
   title: string;
   lead: string;
   href: string;
   action: string;
+  external?: boolean;
 }) {
   return (
     <div className="section-head">
@@ -140,10 +133,17 @@ function SectionHead({
         <h2>{title}</h2>
         <p>{lead}</p>
       </div>
-      <Link className="inline-link" href={href}>
-        {action}
-        <Arrow />
-      </Link>
+      {external ? (
+        <a className="inline-link" href={href} target="_blank" rel="noreferrer noopener">
+          {action}
+          <Arrow />
+        </a>
+      ) : (
+        <Link className="inline-link" href={href}>
+          {action}
+          <Arrow />
+        </Link>
+      )}
     </div>
   );
 }

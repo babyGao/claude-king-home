@@ -57,6 +57,9 @@ test("两种语言的首页都能渲染，且包含头像、文章与一号馆�
   assert.match(zh, /lang="zh-CN"/);
   assert.match(zh, /<title>[^<]+<\/title>/);
   assert.match(zh, /avatar\.png/);
+  assert.match(zh, /gpt-plus-direct\.jpg/);
+  assert.match(zh, /gemini-pro-ios\.jpg/);
+  assert.match(zh, /residential-ip\.jpg/);
   assert.match(zh, /https:\/\/www\.16688\.com\.cn\/shop\/CLAUDEKING-NO1/);
   assert.doesNotMatch(zh, /href="\/zh\/projects"/);
   assert.doesNotMatch(zh, /href="\/zh\/research"/);
@@ -114,6 +117,9 @@ test("代码里写死引用的头像与馆藏艺术图都存在", async () => {
 
   await Promise.all([
     ...files.map((name) => access(new URL(`public/art/${name}.jpg`, templateRoot))),
+    access(new URL("public/products/gpt-plus-direct.jpg", templateRoot)),
+    access(new URL("public/products/gemini-pro-ios.jpg", templateRoot)),
+    access(new URL("public/products/residential-ip.jpg", templateRoot)),
     access(new URL("public/avatar.png", templateRoot)),
     access(new URL("public/og.png", templateRoot)),
     access(new URL("public/favicon.svg", templateRoot)),
