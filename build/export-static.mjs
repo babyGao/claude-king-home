@@ -62,21 +62,21 @@ async function loadAnalyticsConfig() {
   };
 
   return {
-    umamiWebsiteId: (process.env.UMAMI_WEBSITE_ID ?? readKey("umamiWebsiteId")).trim(),
+    umamiWebsiteId: (process.env.UMAMI_WEBSITE_ID || readKey("umamiWebsiteId")).trim(),
     umamiScriptUrl: (
       process.env.UMAMI_SCRIPT_URL ||
       readKey("umamiScriptUrl") ||
       "https://cloud.umami.is/script.js"
     ).trim(),
-    clarityProjectId: (process.env.CLARITY_PROJECT_ID ?? readKey("clarityProjectId")).trim(),
+    clarityProjectId: (process.env.CLARITY_PROJECT_ID || readKey("clarityProjectId")).trim(),
     cloudflareBeaconToken: (
-      process.env.CF_BEACON_TOKEN ?? readKey("cloudflareBeaconToken")
+      process.env.CF_BEACON_TOKEN || readKey("cloudflareBeaconToken")
     ).trim(),
     googleSiteVerification: (
-      process.env.GOOGLE_SITE_VERIFICATION ?? readKey("googleSiteVerification")
+      process.env.GOOGLE_SITE_VERIFICATION || readKey("googleSiteVerification")
     ).trim(),
     bingSiteVerification: (
-      process.env.BING_SITE_VERIFICATION ?? readKey("bingSiteVerification")
+      process.env.BING_SITE_VERIFICATION || readKey("bingSiteVerification")
     ).trim(),
   };
 }
