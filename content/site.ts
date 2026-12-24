@@ -293,3 +293,22 @@ export const footer = {
     en: "All rights reserved.",
   } satisfies Bilingual,
 };
+
+/**
+ * 流量监控与搜索引擎站长验证配置（均支持在 GitHub Actions Variables 中同名覆盖，留空则不注入脚本）。
+ *
+ * - umamiWebsiteId / umamiScriptUrl: Umami 云端（默认 https://cloud.umami.is/script.js）或自建 ECS 统计脚本
+ * - clarityProjectId: Microsoft Clarity 项目 ID（永久免费热力图 + 录屏）
+ * - cloudflareBeaconToken: Cloudflare Web Analytics Token（可选，无 Cookie）
+ * - googleSiteVerification: Google Search Console HTML meta 验证码（content 值）
+ * - bingSiteVerification: Bing Webmaster Tools msvalidate.01 验证码（content 值）
+ */
+export const analytics = {
+  umamiWebsiteId: "",
+  umamiScriptUrl: "https://cloud.umami.is/script.js",
+  clarityProjectId: "zy08w94tgm",
+  cloudflareBeaconToken: "",
+  googleSiteVerification: "CrodkKr9ulCTMijf9tPDCs_aywSMeB2KlYOS9T-_958",
+  bingSiteVerification: "",
+};
+

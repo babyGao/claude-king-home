@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { HTML_LANG, LOCALES, isLocale, localePath } from "../../../lib/i18n";
+import { LOCALES, isLocale, localePath } from "../../../lib/i18n";
 import { getEntries } from "../../../lib/content";
+import { buildBlogIndexJsonLd, buildLanguageAlternates } from "../../../lib/seo";
 import { blogPage, ui } from "../../../content/site";
+import { siteOrigin } from "../../layout";
+import { JsonLd } from "../../components/JsonLd";
 import { SiteHeader } from "../../components/SiteHeader";
 import { SiteFooter } from "../../components/SiteFooter";
 import { PageIntro } from "../../components/PageIntro";
@@ -26,9 +29,7 @@ export async function generateMetadata({
     description: blogPage.lead[lang],
     alternates: {
       canonical: localePath(lang, "blog"),
-      languages: Object.fromEntries(
-        LOCALES.map((locale) => [HTML_LANG[locale], localePath(locale, "blog")]),
-      ),
+      languages: buildLanguageAlternates("blog"),
     },
   };
 }
@@ -37,10 +38,12 @@ export default async function BlogPage({ params }: { params: Promise<{ lang: str
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
 
+  const origin = await siteOrigin();
   const posts = getEntries("posts", lang);
 
   return (
     <>
+      <JsonLd data={buildBlogIndexJsonLd(origin, lang)} />
       <SiteHeader lang={lang} path="blog" />
 
       <main id="main">

@@ -3,7 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isLocale } from "../../lib/i18n";
 import { entryHref, getEntries } from "../../lib/content";
+import { buildHomeJsonLd } from "../../lib/seo";
 import { home, identity, ui } from "../../content/site";
+import { siteOrigin } from "../layout";
+import { JsonLd } from "../components/JsonLd";
 import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
 import { Constellation } from "../components/Constellation";
@@ -14,11 +17,13 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
 
+  const origin = await siteOrigin();
   const flagshipProducts = home.products.items[lang];
   const recentPosts = getEntries("posts", lang).slice(0, 6);
 
   return (
     <>
+      <JsonLd data={buildHomeJsonLd(origin, lang)} />
       <SiteHeader lang={lang} path="" tone="tint" />
 
       <main id="main">
@@ -54,6 +59,8 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
               href={identity.shopUrl}
               action={ui.viewAllProducts[lang]}
               external
+              umamiEvent="click-shop"
+              umamiPlacement="home-products-header"
             />
             <div className="card-grid">
               {flagshipProducts.map((item) => (
@@ -86,6 +93,8 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
                 href={identity.shopUrl}
                 target="_blank"
                 rel="noreferrer noopener"
+                data-umami-event="click-shop"
+                data-umami-event-placement="home-about"
               >
                 {ui.visitShop[lang]}
                 <Arrow />
@@ -120,12 +129,16 @@ function SectionHead({
   href,
   action,
   external = false,
+  umamiEvent,
+  umamiPlacement,
 }: {
   title: string;
   lead: string;
   href: string;
   action: string;
   external?: boolean;
+  umamiEvent?: string;
+  umamiPlacement?: string;
 }) {
   return (
     <div className="section-head">
@@ -134,7 +147,14 @@ function SectionHead({
         <p>{lead}</p>
       </div>
       {external ? (
-        <a className="inline-link" href={href} target="_blank" rel="noreferrer noopener">
+        <a
+          className="inline-link"
+          href={href}
+          target="_blank"
+          rel="noreferrer noopener"
+          data-umami-event={umamiEvent}
+          data-umami-event-placement={umamiPlacement}
+        >
           {action}
           <Arrow />
         </a>

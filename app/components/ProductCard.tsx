@@ -22,18 +22,36 @@ export function ProductCard({
         rel="noreferrer noopener"
         tabIndex={-1}
         aria-hidden="true"
+        data-umami-event="click-product"
+        data-umami-event-product={item.slug}
+        data-umami-event-placement="home-card-cover"
       >
         <Image src={item.cover} alt="" fill sizes="(max-width: 900px) 100vw, 33vw" />
       </a>
 
       <div className="entry-card-body">
         <h3>
-          <a href={item.url} target="_blank" rel="noreferrer noopener">
+          <a
+            href={item.url}
+            target="_blank"
+            rel="noreferrer noopener"
+            data-umami-event="click-product"
+            data-umami-event-product={item.slug}
+            data-umami-event-placement="home-card-title"
+          >
             {item.title}
           </a>
         </h3>
         <p className="entry-card-summary">{item.summary}</p>
-        <a className="inline-link" href={item.url} target="_blank" rel="noreferrer noopener">
+        <a
+          className="inline-link"
+          href={item.url}
+          target="_blank"
+          rel="noreferrer noopener"
+          data-umami-event="click-product"
+          data-umami-event-product={item.slug}
+          data-umami-event-placement="home-card-highlight"
+        >
           {item.highlight}
           <Arrow />
         </a>
@@ -50,7 +68,15 @@ export function ProductCard({
         </div>
       </dl>
 
-      <a className="button button-dark" href={item.url} target="_blank" rel="noreferrer noopener">
+      <a
+        className="button button-dark"
+        href={item.url}
+        target="_blank"
+        rel="noreferrer noopener"
+        data-umami-event="click-product"
+        data-umami-event-product={item.slug}
+        data-umami-event-placement="home-card-cta"
+      >
         {actionLabel}
         <Arrow />
       </a>

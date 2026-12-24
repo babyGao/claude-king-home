@@ -44,6 +44,8 @@ export function SiteHeader({
             href={identity.shopUrl}
             target="_blank"
             rel="noreferrer noopener"
+            data-umami-event="click-shop"
+            data-umami-event-placement="header-cta"
           >
             {ui.visitShop[lang]}
           </a>

@@ -29,7 +29,13 @@ export function SiteFooter({ lang, layout = "columns" }: { lang: Locale; layout?
           <nav className="site-footer-links" aria-label={lang === "zh" ? "页脚导航" : "Footer navigation"}>
             <Link href={localePath(lang, "blog")}>{ui.navBlog[lang]}</Link>
             <Link href={`${localePath(lang)}#about`}>{ui.navAbout[lang]}</Link>
-            <a href={identity.shopUrl} target="_blank" rel="noreferrer noopener">
+            <a
+              href={identity.shopUrl}
+              target="_blank"
+              rel="noreferrer noopener"
+              data-umami-event="click-shop"
+              data-umami-event-placement="footer-compact"
+            >
               {ui.visitShop[lang]}
             </a>
           </nav>
@@ -57,7 +63,13 @@ export function SiteFooter({ lang, layout = "columns" }: { lang: Locale; layout?
               <ul>
                 {identity.links.map((link) => (
                   <li key={link.url}>
-                    <a href={link.url} target="_blank" rel="noreferrer noopener">
+                    <a
+                      href={link.url}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      data-umami-event="click-footer-link"
+                      data-umami-event-url={link.url}
+                    >
                       {link.label[lang]}
                     </a>
                   </li>

@@ -100,6 +100,32 @@ test("实战文章详情页可正确渲染正文、图片与表格", async () =>
   assert.match(kaggle, /02_data_pipeline_architecture\.png/);
 });
 
+test("SEO 结构化数据、双语 hreflang 与 Umami 转化埋点齐全", async () => {
+  const zh = await renderHtml("/zh");
+  assert.match(zh, /rel="canonical"/i);
+  assert.match(zh, /hrefLang="zh-CN"/i);
+  assert.match(zh, /hrefLang="en"/i);
+  assert.match(zh, /hrefLang="x-default"/i);
+  assert.match(zh, /data-umami-event="click-product"/);
+  assert.match(zh, /data-umami-event="click-shop"/);
+
+  const homeJsonLd = [...zh.matchAll(/<script[^>]+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)];
+  assert.ok(homeJsonLd.length >= 1, "首页应包含 JSON-LD");
+  const homeGraph = JSON.parse(homeJsonLd[0][1])["@graph"];
+  assert.ok(homeGraph.some((n) => n["@type"] === "Organization"));
+  assert.ok(homeGraph.some((n) => n["@type"] === "WebSite"));
+  assert.ok(homeGraph.some((n) => n["@type"] === "ItemList"));
+
+  const article = await renderHtml("/zh/blog/claude-huawei-math-modeling");
+  assert.match(article, /hrefLang="x-default"/i);
+  assert.match(article, /data-umami-event-article="claude-huawei-math-modeling"/);
+  const articleJsonLd = [...article.matchAll(/<script[^>]+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)];
+  assert.ok(articleJsonLd.length >= 1, "文章页应包含 JSON-LD");
+  const articleGraph = JSON.parse(articleJsonLd[0][1])["@graph"];
+  assert.ok(articleGraph.some((n) => n["@type"] === "TechArticle"));
+  assert.ok(articleGraph.some((n) => n["@type"] === "BreadcrumbList"));
+});
+
 test("不存在的语言、栏目和文章返回 404", async () => {
   assert.equal((await render("/fr")).status, 404);
   assert.equal((await render("/zh/projects")).status, 404);

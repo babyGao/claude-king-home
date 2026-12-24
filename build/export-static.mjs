@@ -8,19 +8,18 @@
  * 做法：
  *   1. 从 /zh 和 /en 出发，顺着页面里的站内链接爬完整站（新增内容自动被收录）
  *   2. 每个地址存成 <路径>/index.html
- *   3. 删掉 Next 的客户端脚本 —— 全站没有一个 "use client" 组件，
- *      不需要 hydration，去掉之后就是纯 HTML + CSS，链接走整页跳转
+ *   3. 删掉 Next 的客户端运行时脚本，但保留 JSON-LD 结构化数据，并在导出阶段按配置注入监控脚本与站长验证 meta
  *   4. 把 /_vinext/image?url=… 改回原图地址（静态托管没有那个优化端点）
- *   5. 生成 / 的语言跳转页，和 GitHub Pages 用的 404.html
- *   6. 拷 dist/client 与 public 里的静态资源
- *   7. 放一个 .nojekyll —— 否则 Jekyll 会吞掉 _vinext_fonts 这种下划线开头的目录，字体全 404
+ *   5. 把 canonical / hreflang / og:url / JSON-LD 里的 localhost 改写为含子路径的正式绝对 URL
+ *   6. 自动生成符合 Google Search Central 规范的 robots.txt 与带双语 xhtml:link 的 sitemap.xml
+ *   7. 生成 / 的语言跳转页、404.html、静态资源拷贝与 .nojekyll
  *
  * 用法：
- *   node build/export-static.mjs                     # 发在域名根目录
- *   PAGES_BASE_PATH=/仓库名 node build/export-static.mjs   # 发在 user.github.io/仓库名 下
+ *   node build/export-static.mjs                                          # 根目录导出
+ *   PAGES_BASE_PATH=/claude-king-home SITE_URL=https://babygao.github.io node build/export-static.mjs
  */
 
-import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -28,13 +27,6 @@ import { fileURLToPath } from "node:url";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const outDir = path.join(root, "out");
 
-/**
- * 项目页要挂在子路径下时用，例如 "/portfolio-site"；根域名留空。
- *
- * Git Bash 会把 "/portfolio-site" 这种值当成路径转成 "D:/apps/Git/portfolio-site"，
- * 所以这里做一次归一化：只取最后一段，再补上开头的斜杠。
- * 想绕过转换也可以在命令前加 MSYS_NO_PATHCONV=1。
- */
 const BASE_PATH = normalizeBasePath(process.env.PAGES_BASE_PATH);
 
 function normalizeBasePath(raw) {
@@ -42,18 +34,111 @@ function normalizeBasePath(raw) {
   let value = raw.trim().replace(/\\/g, "/").replace(/\/+$/, "");
   if (!value) return "";
   if (/^[A-Za-z]:\//.test(value)) {
-    // 被 Git Bash 转换过了，只保留最后一段
     value = value.slice(value.lastIndexOf("/") + 1);
   }
   value = value.replace(/^\/+/, "");
   return value ? `/${value}` : "";
 }
-/** 写进 canonical / og:url 的正式域名 */
-const SITE_URL = (process.env.SITE_URL ?? "").replace(/\/+$/, "");
+
+/** 写进 canonical / hreflang / og:url / sitemap 的正式域名（自动拼上子路径前缀，避免丢路径） */
+const RAW_SITE_URL = (process.env.SITE_URL ?? "").trim().replace(/\/+$/, "");
+const FULL_SITE_URL = RAW_SITE_URL
+  ? BASE_PATH && !RAW_SITE_URL.endsWith(BASE_PATH)
+    ? `${RAW_SITE_URL}${BASE_PATH}`
+    : RAW_SITE_URL
+  : "";
+
+/** sitemap.xml / robots.txt 使用的绝对站点根地址 */
+const SITEMAP_BASE_URL = FULL_SITE_URL || "https://babygao.github.io/claude-king-home";
+
+/** 读取 content/site.ts 里的 analytics 默认配置，并允许环境变量覆盖 */
+async function loadAnalyticsConfig() {
+  const siteTs = await readFile(path.join(root, "content", "site.ts"), "utf8");
+  const blockMatch = siteTs.match(/export const analytics\s*=\s*\{([\s\S]*?)\};/);
+  const block = blockMatch ? blockMatch[1] : "";
+  const readKey = (key) => {
+    const m = block.match(new RegExp(`${key}\\s*:\\s*"([^"]*)"`));
+    return m ? m[1].trim() : "";
+  };
+
+  return {
+    umamiWebsiteId: (process.env.UMAMI_WEBSITE_ID ?? readKey("umamiWebsiteId")).trim(),
+    umamiScriptUrl: (
+      process.env.UMAMI_SCRIPT_URL ||
+      readKey("umamiScriptUrl") ||
+      "https://cloud.umami.is/script.js"
+    ).trim(),
+    clarityProjectId: (process.env.CLARITY_PROJECT_ID ?? readKey("clarityProjectId")).trim(),
+    cloudflareBeaconToken: (
+      process.env.CF_BEACON_TOKEN ?? readKey("cloudflareBeaconToken")
+    ).trim(),
+    googleSiteVerification: (
+      process.env.GOOGLE_SITE_VERIFICATION ?? readKey("googleSiteVerification")
+    ).trim(),
+    bingSiteVerification: (
+      process.env.BING_SITE_VERIFICATION ?? readKey("bingSiteVerification")
+    ).trim(),
+  };
+}
+
+function escapeAttr(value) {
+  return value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function escapeXml(value) {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+}
+
+function buildVerificationTags(cfg) {
+  const tags = [];
+  if (cfg.googleSiteVerification) {
+    tags.push(
+      `<meta name="google-site-verification" content="${escapeAttr(cfg.googleSiteVerification)}" />`,
+    );
+  }
+  if (cfg.bingSiteVerification) {
+    tags.push(`<meta name="msvalidate.01" content="${escapeAttr(cfg.bingSiteVerification)}" />`);
+  }
+  return tags.join("\n");
+}
+
+/** 构造要注入 <head> 的站长验证 meta 与流量监控脚本（仅注入已配置项） */
+function buildHeadInjections(cfg) {
+  const tags = [];
+  const verification = buildVerificationTags(cfg);
+  if (verification) tags.push(verification);
+  if (cfg.umamiWebsiteId) {
+    tags.push(
+      `<script defer data-analytics="umami" src="${escapeAttr(cfg.umamiScriptUrl)}" data-website-id="${escapeAttr(cfg.umamiWebsiteId)}"></script>`,
+    );
+  }
+  if (cfg.clarityProjectId) {
+    const idJson = JSON.stringify(cfg.clarityProjectId);
+    tags.push(
+      `<script type="text/javascript" data-analytics="clarity">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",${idJson});</script>`,
+    );
+  }
+  if (cfg.cloudflareBeaconToken) {
+    const beacon = JSON.stringify({ token: cfg.cloudflareBeaconToken });
+    tags.push(
+      `<script defer data-analytics="cloudflare" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${escapeAttr(beacon)}'></script>`,
+    );
+  }
+
+  return tags.join("\n");
+}
+
+const analyticsConfig = await loadAnalyticsConfig();
+const verificationInjection = buildVerificationTags(analyticsConfig);
+const headInjection = buildHeadInjections(analyticsConfig);
 
 const worker = (await import(new URL("../dist/server/index.js", import.meta.url).href)).default;
 
-/** 静态托管没有 Cloudflare 绑定，给个空壳；图片地址会被改写，走不到这里 */
 const env = { ASSETS: { fetch: async () => new Response("Not found", { status: 404 }) } };
 const ctx = { waitUntil() {}, passThroughOnException() {} };
 
@@ -69,7 +154,8 @@ async function render(pathname, headers = {}) {
 
 /**
  * 页面后处理：
- * 去掉客户端脚本、把图片改回原图、给站内链接加上子路径前缀。
+ * 去掉客户端运行时脚本（保留 JSON-LD）、把图片改回原图、给站内链接加上子路径前缀、
+ * 改写正式绝对域名并按配置注入监控/站长验证标签。
  */
 function transform(html) {
   let out = html;
@@ -83,47 +169,44 @@ function transform(html) {
     });
   out = unwrapImage(out);
 
-  // srcset/srcSet 里同一张图会带多个宽度（React/vinext 序列化为驼峰 srcSet/imageSrcSet），
-  // 必须忽略大小写清理，否则子路径部署时浏览器会按未加前缀的 srcSet 去请求根域名导致 404。
   out = out
     .replace(/\s(?:srcset|sizes|imagesrcset|imagesizes)="[^"]*"/gi, "")
     .replace(/<link\b[^>]*\brel="preload"[^>]*\bas="image"[^>]*>/gi, "");
 
-  // 2. 删掉 Next 的客户端运行时。全站没有客户端组件，不需要 hydration；
-  //    留着反而会让它去请求静态托管上并不存在的 RSC 数据。
-  out = out.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+  // 2. 删掉 Next 的客户端运行时脚本，但保留 JSON-LD 结构化数据。
+  out = out.replace(/<script\b([^>]*)>[\s\S]*?<\/script>/gi, (whole, attrs) =>
+    /\btype=["']application\/ld\+json["']/i.test(attrs) ? whole : "",
+  );
+  out = out.replace(/<link\b[^>]*\brel="modulepreload"[^>]*>/gi, "");
   out = out.replace(/<link\b[^>]*\brel="preload"[^>]*\bas="script"[^>]*>/gi, "");
 
   // 3. 子路径部署时，把站内绝对地址统一加前缀。
-  //    注意除了 href/src，还要管样式里的 url(/…)：字体就是这么引的，漏了会全部 404。
   if (BASE_PATH) out = addBasePath(out);
 
-  // 4. canonical / og:url 换成正式域名
-  if (SITE_URL) {
-    out = out.replace(/https?:\/\/localhost(?::\d+)?/g, SITE_URL);
+  // 4. canonical / hreflang / og:url / JSON-LD 里的 localhost 换成含子路径的正式绝对域名
+  if (FULL_SITE_URL) {
+    out = out.replace(/https?:\/\/localhost(?::\d+)?/g, FULL_SITE_URL);
+  }
+
+  // 5. 注入站长验证 meta 与流量监控脚本（若已配置）
+  if (headInjection && out.includes("</head>")) {
+    out = out.replace("</head>", `${headInjection}\n</head>`);
   }
 
   return out;
 }
 
-/**
- * 给所有站内绝对路径加上子路径前缀。
- * 覆盖 href="/…"、src="/…" 和 url(/…)（含带引号的写法）。
- * "//" 开头的是协议相对地址，指向站外，跳过。
- */
 function addBasePath(text) {
   return text
     .replace(/(href|src)="\/(?!\/)/g, `$1="${BASE_PATH}/`)
     .replace(/url\(\s*(['"]?)\/(?!\/)/g, `url($1${BASE_PATH}/`);
 }
 
-/** 从 html 里挑出还没爬过的站内链接 */
 function collectLinks(html) {
   const found = new Set();
   for (const match of html.matchAll(/href="(\/[^"#?]*)"/g)) {
     const href = match[1].replace(/\/$/, "") || "/";
     if (href.startsWith("//")) continue;
-    // 静态资源不当页面爬
     if (/\.(png|jpe?g|svg|webp|ico|css|js|json|xml|txt|woff2?)$/i.test(href)) continue;
     if (href.startsWith("/_")) continue;
     found.add(href);
@@ -136,6 +219,91 @@ async function writePage(pathname, html) {
   const dir = clean ? path.join(outDir, clean) : outDir;
   await mkdir(dir, { recursive: true });
   await writeFile(path.join(dir, "index.html"), html, "utf8");
+}
+
+/** 读取文章 frontmatter 的 date，用于生成精准的 sitemap lastmod */
+async function collectPostDates() {
+  const postsDir = path.join(root, "content", "posts");
+  const dateByPath = new Map();
+  let latestDate = "";
+
+  if (!existsSync(postsDir)) return { dateByPath, latestDate };
+
+  for (const fileName of await readdir(postsDir)) {
+    const match = fileName.match(/^(.+)\.(zh|en)\.md$/i);
+    if (!match) continue;
+    const [, slug, locale] = match;
+    const raw = await readFile(path.join(postsDir, fileName), "utf8");
+    const dateMatch = raw.match(/^date:\s*(\d{4}-\d{2}-\d{2})\s*$/m);
+    if (!dateMatch) continue;
+    const isoDate = dateMatch[1];
+    dateByPath.set(`/${locale.toLowerCase()}/blog/${slug}`, isoDate);
+    if (!latestDate || isoDate > latestDate) latestDate = isoDate;
+  }
+
+  return { dateByPath, latestDate };
+}
+
+/** 生成符合 Google Search Central 规范的双语 sitemap.xml */
+function buildSitemapXml(renderedPaths, dateByPath, latestDate) {
+  const uniquePaths = [...new Set(renderedPaths)].sort();
+  const pathSet = new Set(uniquePaths);
+  const fallbackDate = latestDate || new Date().toISOString().slice(0, 10);
+
+  const urlBlocks = uniquePaths.map((pathname) => {
+    const loc = `${SITEMAP_BASE_URL}${pathname}`;
+    const lastmod = dateByPath.get(pathname) || fallbackDate;
+
+    const localeMatch = pathname.match(/^\/(zh|en)(\/.*)?$/);
+    const suffix = localeMatch ? localeMatch[2] || "" : "";
+    const zhPath = `/zh${suffix}`;
+    const enPath = `/en${suffix}`;
+
+    const alternates = [];
+    if (localeMatch) {
+      if (pathSet.has(zhPath)) {
+        alternates.push(
+          `    <xhtml:link rel="alternate" hreflang="zh-CN" href="${escapeXml(`${SITEMAP_BASE_URL}${zhPath}`)}" />`,
+        );
+      }
+      if (pathSet.has(enPath)) {
+        alternates.push(
+          `    <xhtml:link rel="alternate" hreflang="en" href="${escapeXml(`${SITEMAP_BASE_URL}${enPath}`)}" />`,
+        );
+      }
+      if (pathSet.has(zhPath)) {
+        alternates.push(
+          `    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(`${SITEMAP_BASE_URL}${zhPath}`)}" />`,
+        );
+      }
+    }
+
+    return [
+      "  <url>",
+      `    <loc>${escapeXml(loc)}</loc>`,
+      `    <lastmod>${escapeXml(lastmod)}</lastmod>`,
+      ...alternates,
+      "  </url>",
+    ].join("\n");
+  });
+
+  return [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+    ...urlBlocks,
+    "</urlset>",
+    "",
+  ].join("\n");
+}
+
+function buildRobotsTxt() {
+  return [
+    "User-agent: *",
+    "Allow: /",
+    "",
+    `Sitemap: ${SITEMAP_BASE_URL}/sitemap.xml`,
+    "",
+  ].join("\n");
 }
 
 // ---------- 开工 ----------
@@ -160,8 +328,6 @@ while (queue.length) {
 
   const raw = await response.text();
 
-  // 先从原始 html 里收链接，再做改写：加了子路径前缀之后地址就不是 /zh/… 了，
-  // 那时候再找链接会一条都找不到，爬虫会在种子页就停下。
   for (const link of collectLinks(raw)) {
     if (link === "/" || seen.has(link)) continue;
     seen.add(link);
@@ -175,6 +341,7 @@ while (queue.length) {
 // 2. 根路径：静态托管没法读 Accept-Language，改成浏览器端判断
 const zhHref = `${BASE_PATH}/zh`;
 const enHref = `${BASE_PATH}/en`;
+const rootCanonical = FULL_SITE_URL ? `${FULL_SITE_URL}/zh` : zhHref;
 await writeFile(
   path.join(outDir, "index.html"),
   `<!doctype html>
@@ -183,8 +350,9 @@ await writeFile(
 <meta charset="utf-8">
 <title>克劳德大王</title>
 <meta name="robots" content="noindex">
-<link rel="canonical" href="${SITE_URL || ""}${zhHref}">
-<meta http-equiv="refresh" content="0; url=${zhHref}">
+${verificationInjection}
+<link rel="canonical" href="${escapeAttr(rootCanonical)}">
+<meta http-equiv="refresh" content="0; url=${escapeAttr(zhHref)}">
 <script>
   // 按浏览器语言挑一个版本；不是中文就去英文版
   var target = /^zh\\b/i.test(navigator.language || "") ? ${JSON.stringify(zhHref)} : ${JSON.stringify(enHref)};
@@ -192,7 +360,7 @@ await writeFile(
 </script>
 </head>
 <body>
-<p><a href="${zhHref}">中文</a> · <a href="${enHref}">English</a></p>
+<p><a href="${escapeAttr(zhHref)}">中文</a> · <a href="${escapeAttr(enHref)}">English</a></p>
 </body>
 </html>
 `,
@@ -213,7 +381,6 @@ await cp(path.join(root, "public"), outDir, { recursive: true });
 if (BASE_PATH) {
   const assetsDir = path.join(outDir, "assets");
   if (existsSync(assetsDir)) {
-    const { readdir } = await import("node:fs/promises");
     for (const name of await readdir(assetsDir)) {
       if (!name.endsWith(".css")) continue;
       const file = path.join(assetsDir, name);
@@ -222,10 +389,19 @@ if (BASE_PATH) {
   }
 }
 
-// 6. 关掉 Jekyll。它会忽略下划线开头的目录，而字体正好在 assets/_vinext_fonts/ 下。
+// 6. 自动生成 robots.txt 与双语 sitemap.xml
+const { dateByPath, latestDate } = await collectPostDates();
+await writeFile(path.join(outDir, "robots.txt"), buildRobotsTxt(), "utf8");
+await writeFile(
+  path.join(outDir, "sitemap.xml"),
+  buildSitemapXml(rendered, dateByPath, latestDate),
+  "utf8",
+);
+
+// 7. 关掉 Jekyll。它会忽略下划线开头的目录，而字体正好在 assets/_vinext_fonts/ 下。
 await writeFile(path.join(outDir, ".nojekyll"), "", "utf8");
 
-// 7. 自定义域名：GitHub Pages 靠仓库里的 CNAME 文件认域名
+// 8. 自定义域名：GitHub Pages 靠仓库里的 CNAME 文件认域名
 if (process.env.PAGES_CNAME) {
   await writeFile(path.join(outDir, "CNAME"), `${process.env.PAGES_CNAME}\n`, "utf8");
 }
@@ -234,20 +410,53 @@ if (process.env.PAGES_CNAME) {
 
 const sample = await readFile(path.join(outDir, "zh", "index.html"), "utf8");
 const problems = [];
-if (/<script/i.test(sample)) problems.push("首页仍残留 <script>");
+
+const scriptTags = [...sample.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
+const unauthorizedScripts = scriptTags.filter(
+  ([, attrs]) =>
+    !/\btype=["']application\/ld\+json["']/i.test(attrs) &&
+    !/\bdata-analytics=["'](umami|clarity|cloudflare)["']/i.test(attrs),
+);
+if (unauthorizedScripts.length > 0) {
+  problems.push(`首页仍残留未授权的 <script>（${unauthorizedScripts.length} 个）`);
+}
+
+const jsonLdTags = scriptTags.filter(([, attrs]) =>
+  /\btype=["']application\/ld\+json["']/i.test(attrs),
+);
+if (jsonLdTags.length === 0) {
+  problems.push("首页缺少 application/ld+json 结构化数据");
+} else {
+  for (const [, , body] of jsonLdTags) {
+    try {
+      JSON.parse(body);
+    } catch {
+      problems.push("首页 JSON-LD 不是合法 JSON");
+    }
+  }
+}
+
+if (!/<link\b[^>]*\brel="canonical"/i.test(sample)) problems.push("首页缺少 rel=canonical");
+if (!/hrefLang="x-default"/i.test(sample)) problems.push("首页缺少 hreflang=x-default");
+if (FULL_SITE_URL && /https?:\/\/localhost/i.test(sample)) {
+  problems.push("首页仍残留 http://localhost 链接");
+}
 if (/_vinext\/image/.test(sample)) problems.push("首页仍指向图片优化端点");
 if (/\ssrcset=/i.test(sample)) problems.push("首页仍残留未清理的 srcset/srcSet");
 if (BASE_PATH && sample.includes('"/avatar.png"')) problems.push("avatar.png 漏加子路径前缀");
+if (!existsSync(path.join(outDir, "robots.txt"))) problems.push("缺少 robots.txt");
+if (!existsSync(path.join(outDir, "sitemap.xml"))) problems.push("缺少 sitemap.xml");
 if (!existsSync(path.join(outDir, "art"))) problems.push("public/art 没拷进来");
 if (!existsSync(path.join(outDir, "assets"))) problems.push("dist/client/assets 没拷进来");
 
 console.log(`静态导出完成：${rendered.length} 个页面 → out/`);
 console.log(`  ${rendered.sort().join("\n  ")}`);
 if (BASE_PATH) console.log(`子路径前缀：${BASE_PATH}`);
-if (SITE_URL) console.log(`正式域名：${SITE_URL}`);
+if (FULL_SITE_URL) console.log(`正式站点根地址：${FULL_SITE_URL}`);
+console.log(`Sitemap 根地址：${SITEMAP_BASE_URL}/sitemap.xml`);
 if (failed.length) console.log(`\n抓取失败：\n  ${failed.join("\n  ")}`);
 if (problems.length) {
   console.error(`\n自检没过：\n  ${problems.join("\n  ")}`);
   process.exit(1);
 }
-console.log("自检通过：无客户端脚本、图片指向原图、静态资源齐全。");
+console.log("自检通过：JSON-LD 合法、canonical/hreflang 完整、robots.txt 与 sitemap.xml 已生成、无残留客户端脚本。");

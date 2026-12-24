@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { HTML_LANG, LOCALES, isLocale, localePath } from "../../../../lib/i18n";
+import { isLocale, localePath } from "../../../../lib/i18n";
 import { getAllParams, getEntry, getNeighbours } from "../../../../lib/content";
+import { buildArticleJsonLd, buildLanguageAlternates } from "../../../../lib/seo";
 import { blogPage } from "../../../../content/site";
+import { siteOrigin } from "../../../layout";
+import { JsonLd } from "../../../components/JsonLd";
 import { SiteHeader } from "../../../components/SiteHeader";
 import { SiteFooter } from "../../../components/SiteFooter";
 import { ArticleView } from "../../../components/ArticleView";
@@ -27,9 +30,7 @@ export async function generateMetadata({
     description: found.entry.summary,
     alternates: {
       canonical: localePath(lang, `blog/${slug}`),
-      languages: Object.fromEntries(
-        LOCALES.map((locale) => [HTML_LANG[locale], localePath(locale, `blog/${slug}`)]),
-      ),
+      languages: buildLanguageAlternates(`blog/${slug}`),
     },
     openGraph: {
       type: "article",
@@ -52,10 +53,12 @@ export default async function PostPage({
   const found = getEntry("posts", lang, slug);
   if (!found) notFound();
 
+  const origin = await siteOrigin();
   const { prev, next } = getNeighbours("posts", lang, slug);
 
   return (
     <>
+      <JsonLd data={buildArticleJsonLd(origin, lang, found.entry)} />
       <SiteHeader lang={lang} path={`blog/${slug}`} />
 
       <main id="main" className="band band-plain">

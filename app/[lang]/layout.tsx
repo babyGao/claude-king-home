@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { HTML_LANG, LOCALES, isLocale, localePath } from "../../lib/i18n";
+import { buildLanguageAlternates } from "../../lib/seo";
 import { home, identity } from "../../content/site";
 import { siteOrigin } from "../layout";
 
@@ -29,9 +30,7 @@ export async function generateMetadata({
     description,
     alternates: {
       canonical: localePath(lang),
-      languages: Object.fromEntries(
-        LOCALES.map((locale) => [HTML_LANG[locale], localePath(locale)]),
-      ),
+      languages: buildLanguageAlternates(),
     },
     openGraph: {
       type: "website",

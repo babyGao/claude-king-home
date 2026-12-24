@@ -88,6 +88,9 @@ export function ArticleView({
           href={identity.shopUrl}
           target="_blank"
           rel="noreferrer noopener"
+          data-umami-event="click-shop"
+          data-umami-event-placement="article-callout"
+          data-umami-event-article={entry.slug}
         >
           {home.articleCallout.action[lang]}
           <Arrow />
@@ -111,7 +114,14 @@ export function ArticleView({
           <ul>
             {entry.links.map((link) => (
               <li key={link.url}>
-                <a href={link.url} target="_blank" rel="noreferrer noopener">
+                <a
+                  href={link.url}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  data-umami-event="click-article-link"
+                  data-umami-event-article={entry.slug}
+                  data-umami-event-url={link.url}
+                >
                   {link.label}
                   <Arrow />
                 </a>

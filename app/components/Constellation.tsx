@@ -102,6 +102,8 @@ export function Constellation({ lang }: { lang: Locale }) {
           href={identity.shopUrl}
           target="_blank"
           rel="noreferrer noopener"
+          data-umami-event="click-shop"
+          data-umami-event-placement="home-spark"
         >
           {home.spark.action[lang]}
           <Arrow />
