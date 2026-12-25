@@ -17,6 +17,8 @@ export type ProductItem = {
   highlight: string;
   cover: string;
   url: string;
+  price: string;
+  priceCurrency: string;
   meta1Label: string;
   meta1Value: string;
   meta2Label: string;
@@ -141,6 +143,8 @@ export const home = {
           highlight: "一卡一付 · 同步官方售后",
           cover: "/products/gpt-plus-direct.jpg",
           url: "https://www.16688.com.cn/goods/G82116916",
+          price: "125.08",
+          priceCurrency: "CNY",
           meta1Label: "交付方式",
           meta1Value: "7×24h 自动发卡",
           meta2Label: "服务保障",
@@ -154,6 +158,8 @@ export const home = {
           highlight: "苹果正价通道 · 稳定不掉订阅",
           cover: "/products/gemini-pro-ios.jpg",
           url: "https://www.16688.com.cn/goods/G69445694",
+          price: "107.50",
+          priceCurrency: "CNY",
           meta1Label: "交付方式",
           meta1Value: "正价直充本人账号",
           meta2Label: "服务保障",
@@ -167,6 +173,8 @@ export const home = {
           highlight: "真双 ISP 家宽 · 含专线一键即用",
           cover: "/products/residential-ip.jpg",
           url: "https://www.16688.com.cn/goods/G67600937",
+          price: "89.00",
+          priceCurrency: "CNY",
           meta1Label: "可选档位",
           meta1Value: "¥89 包专线 / ¥59 纯 IP",
           meta2Label: "适用场景",
@@ -182,6 +190,8 @@ export const home = {
           highlight: "1-to-1 official billing",
           cover: "/products/gpt-plus-direct.jpg",
           url: "https://www.16688.com.cn/goods/G82116916",
+          price: "125.08",
+          priceCurrency: "CNY",
           meta1Label: "Delivery",
           meta1Value: "24/7 Automated",
           meta2Label: "Warranty",
@@ -195,6 +205,8 @@ export const home = {
           highlight: "Official iOS subscription",
           cover: "/products/gemini-pro-ios.jpg",
           url: "https://www.16688.com.cn/goods/G69445694",
+          price: "107.50",
+          priceCurrency: "CNY",
           meta1Label: "Delivery",
           meta1Value: "Direct to Your Account",
           meta2Label: "Warranty",
@@ -208,6 +220,8 @@ export const home = {
           highlight: "Native Dual-ISP · Pre-routed line",
           cover: "/products/residential-ip.jpg",
           url: "https://www.16688.com.cn/goods/G67600937",
+          price: "89.00",
+          priceCurrency: "CNY",
           meta1Label: "Tiers",
           meta1Value: "¥89 Pre-Routed / ¥59 Raw IP",
           meta2Label: "Ideal For",
