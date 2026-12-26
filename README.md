@@ -6,7 +6,7 @@
 
 ## 精选实战文章
 
-- [Tibo 喜迎圣诞周：GPT Codex 连续重置周额度，双 Plus 切号 + 御三家年末福利「全盛形态」冲刺指南](https://babygao.github.io/claude-king-home/zh/blog/tibo-christmas-codex-big3-sprint/)
+- [Tibo 喜迎圣诞一周：GPT 每日重置周额度，双 Plus 切号 + 御三家年末福利「全盛形态」出击](https://babygao.github.io/claude-king-home/zh/blog/tibo-christmas-codex-big3-sprint/)
 - [零剪辑软件纯代码拍短片：把分镜写成 `render(t)`](https://babygao.github.io/claude-king-home/zh/blog/ai-code-to-film-pipeline/)
 - [Claude“封号斗罗”避坑实测与原生双 ISP 静态住宅 IP 选型](https://babygao.github.io/claude-king-home/zh/blog/claude-antiban-residential-ip/)
 - [2026 年底御三家硬核横评：Gemini、ChatGPT 与 Claude](https://babygao.github.io/claude-king-home/zh/blog/big3-models-2026-review/)
