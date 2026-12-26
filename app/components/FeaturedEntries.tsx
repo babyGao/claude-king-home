@@ -23,7 +23,7 @@ export function FeaturedEntries({ items, lang, archiveLabel, layout = "caption" 
       <article className="feature-main">
         {featured.cover ? (
           <Link className="feature-image" href={href} tabIndex={-1} aria-hidden="true">
-            <Image src={featured.cover} alt="" fill sizes="(max-width: 1000px) 100vw, 66vw" priority />
+            <Image src={featured.cover} alt={featured.title} fill sizes="(max-width: 1000px) 100vw, 66vw" priority />
           </Link>
         ) : null}
         {layout === "caption" ? <div className="feature-caption">

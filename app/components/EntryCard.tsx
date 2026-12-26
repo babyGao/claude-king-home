@@ -28,7 +28,7 @@ export function EntryCard({
     <article className="entry-card">
       {item.cover && appearance === "image" ? (
         <Link className="entry-card-cover" href={href} tabIndex={-1} aria-hidden="true">
-          <Image src={item.cover} alt="" fill sizes="(max-width: 900px) 100vw, 33vw" />
+          <Image src={item.cover} alt={item.title} fill sizes="(max-width: 900px) 100vw, 33vw" />
         </Link>
       ) : null}
 

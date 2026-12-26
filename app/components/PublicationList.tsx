@@ -45,7 +45,7 @@ export function PublicationList({ items, lang, title, note, image }: {
         </table>
         <aside className="publications-aside">
           <div className="publications-art">
-            <Image src={image} alt="" fill sizes="(max-width: 760px) 100vw, 25vw" />
+            <Image src={image} alt={title} fill sizes="(max-width: 760px) 100vw, 25vw" />
           </div>
           <p>{note}</p>
         </aside>

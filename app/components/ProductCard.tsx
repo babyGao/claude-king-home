@@ -26,7 +26,7 @@ export function ProductCard({
         data-umami-event-product={item.slug}
         data-umami-event-placement="home-card-cover"
       >
-        <Image src={item.cover} alt="" fill sizes="(max-width: 900px) 100vw, 33vw" />
+        <Image src={item.cover} alt={item.title} fill sizes="(max-width: 900px) 100vw, 33vw" />
       </a>
 
       <div className="entry-card-body">

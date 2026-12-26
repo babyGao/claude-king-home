@@ -69,7 +69,7 @@ export function Constellation({ lang }: { lang: Locale }) {
           >
             <Image
               src={`/art/${spot.file}.jpg`}
-              alt=""
+              alt={spot.file.replace(/-/g, " ")}
               width={spot.w}
               height={Math.round(spot.w * 1.12)}
             />
