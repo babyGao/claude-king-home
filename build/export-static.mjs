@@ -51,6 +51,35 @@ const FULL_SITE_URL = RAW_SITE_URL
 /** sitemap.xml / robots.txt 使用的绝对站点根地址 */
 const SITEMAP_BASE_URL = FULL_SITE_URL || "https://babygao.github.io/claude-king-home";
 
+const STATIC_ASSET_EXT_RE = /\.(?:png|jpe?g|gif|svg|webp|ico|css|js|mjs|json|xml|txt|woff2?|ttf|eot|pdf|mp4|webm)$/i;
+
+/** 给静态导出的页面路由补齐尾斜杠，对齐 GitHub Pages `<path>/index.html` 的 HTTP 200 地址，杜绝 canonical/sitemap/内链命中 301 */
+function ensureTrailingSlashOnPath(p) {
+  if (!p) return "/";
+  const m = p.match(/^([^#?]*)(.*)$/);
+  const base = m ? m[1] : p;
+  const suffix = m ? m[2] : "";
+  if (!base || base.endsWith("/") || STATIC_ASSET_EXT_RE.test(base)) return p;
+  return `${base}/${suffix}`;
+}
+
+function escapeRegExp(s) {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function normalizePageUrlsTrailingSlash(html) {
+  let out = html;
+  const relPrefix = BASE_PATH ? `${BASE_PATH}/` : "/";
+  const relRe = new RegExp(`href="(${escapeRegExp(relPrefix)}(?:zh|en)(?:/[^"#?]*)?(?:[#?][^"]*)?)"`, "g");
+  out = out.replace(relRe, (_, url) => `href="${ensureTrailingSlashOnPath(url)}"`);
+
+  if (FULL_SITE_URL) {
+    const absRe = new RegExp(`(${escapeRegExp(FULL_SITE_URL)}/(?:zh|en)(?:/[^"'<\\s#?\\\\},]*)?)([#?][^"'<\\s\\\\},]*)?`, "g");
+    out = out.replace(absRe, (_, base, suffix = "") => `${ensureTrailingSlashOnPath(base)}${suffix}`);
+  }
+  return out;
+}
+
 /** 读取 content/site.ts 里的 analytics 默认配置，并允许环境变量覆盖 */
 async function loadAnalyticsConfig() {
   const siteTs = await readFile(path.join(root, "content", "site.ts"), "utf8");
@@ -188,6 +217,9 @@ function transform(html) {
     out = out.replace(/https?:\/\/localhost(?::\d+)?/g, FULL_SITE_URL);
   }
 
+  // 4.5 静态导出页面路由统一补齐尾斜杠（与 GitHub Pages <path>/index.html 的 200 地址一致）
+  out = normalizePageUrlsTrailingSlash(out);
+
   // 5. 注入站长验证 meta 与流量监控脚本（若已配置）
   if (headInjection && out.includes("</head>")) {
     out = out.replace("</head>", `${headInjection}\n</head>`);
@@ -251,7 +283,7 @@ function buildSitemapXml(renderedPaths, dateByPath, latestDate) {
   const fallbackDate = latestDate || new Date().toISOString().slice(0, 10);
 
   const urlBlocks = uniquePaths.map((pathname) => {
-    const loc = `${SITEMAP_BASE_URL}${pathname}`;
+    const loc = `${SITEMAP_BASE_URL}${ensureTrailingSlashOnPath(pathname)}`;
     const lastmod = dateByPath.get(pathname) || fallbackDate;
 
     const localeMatch = pathname.match(/^\/(zh|en)(\/.*)?$/);
@@ -263,17 +295,17 @@ function buildSitemapXml(renderedPaths, dateByPath, latestDate) {
     if (localeMatch) {
       if (pathSet.has(zhPath)) {
         alternates.push(
-          `    <xhtml:link rel="alternate" hreflang="zh-CN" href="${escapeXml(`${SITEMAP_BASE_URL}${zhPath}`)}" />`,
+          `    <xhtml:link rel="alternate" hreflang="zh-CN" href="${escapeXml(`${SITEMAP_BASE_URL}${ensureTrailingSlashOnPath(zhPath)}`)}" />`,
         );
       }
       if (pathSet.has(enPath)) {
         alternates.push(
-          `    <xhtml:link rel="alternate" hreflang="en" href="${escapeXml(`${SITEMAP_BASE_URL}${enPath}`)}" />`,
+          `    <xhtml:link rel="alternate" hreflang="en" href="${escapeXml(`${SITEMAP_BASE_URL}${ensureTrailingSlashOnPath(enPath)}`)}" />`,
         );
       }
       if (pathSet.has(zhPath)) {
         alternates.push(
-          `    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(`${SITEMAP_BASE_URL}${zhPath}`)}" />`,
+          `    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(`${SITEMAP_BASE_URL}${ensureTrailingSlashOnPath(zhPath)}`)}" />`,
         );
       }
     }
@@ -338,10 +370,10 @@ while (queue.length) {
   rendered.push(pathname);
 }
 
-// 2. 根路径：静态托管没法读 Accept-Language，改成浏览器端判断
-const zhHref = `${BASE_PATH}/zh`;
-const enHref = `${BASE_PATH}/en`;
-const rootCanonical = FULL_SITE_URL ? `${FULL_SITE_URL}/zh` : zhHref;
+// 2. 根路径：静态托管没法读 Accept-Language，改成浏览器端判断（直跳带尾斜杠的 HTTP 200 地址）
+const zhHref = `${BASE_PATH}/zh/`;
+const enHref = `${BASE_PATH}/en/`;
+const rootCanonical = FULL_SITE_URL ? `${FULL_SITE_URL}/zh/` : zhHref;
 await writeFile(
   path.join(outDir, "index.html"),
   `<!doctype html>
@@ -437,7 +469,19 @@ if (jsonLdTags.length === 0) {
 }
 
 if (!/<link\b[^>]*\brel="canonical"/i.test(sample)) problems.push("首页缺少 rel=canonical");
+if (FULL_SITE_URL && !sample.includes(`href="${FULL_SITE_URL}/zh/"`)) {
+  problems.push("首页 canonical 未带尾斜杠（会触发 GitHub Pages 301 循环）");
+}
 if (!/hrefLang="x-default"/i.test(sample)) problems.push("首页缺少 hreflang=x-default");
+const sitemapSample = existsSync(path.join(outDir, "sitemap.xml"))
+  ? await readFile(path.join(outDir, "sitemap.xml"), "utf8")
+  : "";
+const badSitemapLocs = [...sitemapSample.matchAll(/<loc>([^<]+)<\/loc>/gi)]
+  .map((m) => m[1].trim())
+  .filter((u) => !u.endsWith("/"));
+if (badSitemapLocs.length > 0) {
+  problems.push(`sitemap.xml 存在不带尾斜杠的 301 地址（${badSitemapLocs.length} 条，如 ${badSitemapLocs[0]}）`);
+}
 if (FULL_SITE_URL && /https?:\/\/localhost/i.test(sample)) {
   problems.push("首页仍残留 http://localhost 链接");
 }
