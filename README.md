@@ -7,7 +7,7 @@
 ## 精选实战文章
 
 - [把 80% 化工实验重活交给 AI：从原始精馏数据到 McCabe-Thiele 逐板、敏感性龙卷风图与 Aspen 自动化](https://babygao.github.io/claude-king-home/zh/blog/gemini-distillation-error-analysis/)
-- [第一份 Offer 到手别急着比月租：把通勤折算成时薪，用 Claude 重算毕业生租房账本](https://babygao.github.io/claude-king-home/zh/blog/claude-rent-commute-calculator/)
+- [第一份 Offer 到手别急着租房：给 AI Agent 一份总纲，端到端跑完「保租房 + 早高峰通勤 + 合同排雷」](https://babygao.github.io/claude-king-home/zh/blog/claude-rent-commute-calculator/)
 - [Tibo 喜迎圣诞一周：GPT 每日重置周额度，双 Plus 切号 + 御三家年末福利「全盛形态」出击](https://babygao.github.io/claude-king-home/zh/blog/tibo-christmas-codex-big3-sprint/)
 - [零剪辑软件纯代码拍短片：把分镜写成 `render(t)`](https://babygao.github.io/claude-king-home/zh/blog/ai-code-to-film-pipeline/)
 - [Claude“封号斗罗”避坑实测与原生双 ISP 静态住宅 IP 选型](https://babygao.github.io/claude-king-home/zh/blog/claude-antiban-residential-ip/)

@@ -1,64 +1,54 @@
 ---
-title: "First Job Apartment Hunting: Why Rent Alone Lies — A Claude Commute-Adjusted Cost Sheet"
+title: "First-Job Apartment Hunting as an Autonomous Agent Project: Full CLAUDE.md Spec for Commute, Subsidized Rentals & Lease Audits"
 date: 2026-12-26
 category: AI Field Notes
-summary: "Comparing only sticker rent hides utility markups, transit fares, and daily commute burnout. Grounded in CAUPD urban commute benchmarks, affordable-rental (BZF) rules across Beijing/Shanghai/Shenzhen/Hangzhou, and community math, here is a clean copy-paste Claude prompt to calculate the real cost of your first apartment."
+summary: "Don't use AI as a basic rent calculator—hand it a complete God's-eye project spec (`CLAUDE.md`) so Claude Code or Codex runs the entire workflow autonomously: subsidized housing checks, peak-hour door-to-door commutes, 3-tier break-even modeling, lease red-flag audits, and a ready-to-execute weekend viewing plan."
 cover: /posts/claude-rent-commute-calculator/01_rent_commute_scale_cover.jpg
-tags: [Claude, Apartment Hunting, Commute Cost, Graduates, Decision Sheet]
+tags: [Claude Code, Agent Workflow, Apartment Hunting, Commute Cost, CLAUDE.md]
 featured: true
 authors: [Claude King]
-venue: 2026 Graduate AI Decision Field Notes
-links: [All Field Notes|/en/blog/, Claude King No. 1 Shop|https://www.16688.com.cn/shop/CLAUDEKING-NO1]
+venue: 2026 Graduate AI Agent Blueprint
+links: [All Articles|/en/blog/, ChatGPT Plus Direct Top-Up|https://www.16688.com.cn/goods/G82116916, Claude King No. 1 Shop|https://www.16688.com.cn/shop/CLAUDEKING-NO1]
 ---
 
-When graduates land their first offer, almost everyone builds the same two-column spreadsheet: **neighborhood name and monthly rent**—then picks the cheapest row.
+Most graduates ask AI a single shallow question: *"Which of these apartments is cheapest?"* That uses less than **5%** of an agentic model.
 
-Re-run that sheet with **utility-rate gaps, transit fares, and commute time priced at just half your hourly wage**, and the math flips upside down: a distant apartment that looks **¥1,200/month cheaper on paper** often costs **nearly ¥200/month more in real life** while slicing almost **19% off your effective hourly pay**.
+Framed as a real project with a crisp `CLAUDE.md`, **Claude Code or Codex** handles **80% of the entire workflow autonomously**: checking subsidized rental eligibility, modeling peak-hour door-to-door commutes, quantifying utility and time-cost break-evens, auditing draft leases for hidden fees, and delivering an ordered Saturday viewing route plus negotiation scripts.
 
 ![Hand-drawn watercolor scale balancing apartment keys and saved time against cheap coins and subway tracks](/posts/claude-rent-commute-calculator/01_rent_commute_scale_cover.jpg)
 
-*Figure 1 · What sticker rent hides: an apartment near work returns two hours a day, while a cheap outer-ring commute quietly drains time and energy.*
+*Figure 1 · Sticker rent hides hours of peak-hour commute and utility markups.*
 
-## 1. The Sticker-Rent Trap (¥8,000/month Salary Benchmark)
+## 1. Why a ¥1,200/mo Paper Discount Loses Money
 
-Assume a realistic graduate take-home of **¥8,000/month** across **21.75 workdays × 8h** (`¥46.0/h` nominal). Conservatively pricing your free hours at just **0.5× nominal pay (`¥23.0/h`)**:
+At a typical ¥8,000/mo graduate take-home (`¥46/h` nominal; conservative `0.5× = ¥23/h` time valuation):
 
-| Option | Sticker Rent | Utility Gap | Transit / mo | Cash Out | Round-Trip / day | Hours / mo | Time Cost | **True Monthly Cost** | **Effective Wage** |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **A. Shared Flat ≤3 km (Residential Util.)** | ¥3,000 | ¥0 | ¥0 | ¥3,000 | 0.5h | 10.9h | ¥250 | **¥3,250** | **¥43.3/h** |
-| **B. Outer-Ring Commercial Loft** | ¥1,800 | +¥200 | +¥190 | ¥2,190 | 2.5h | 54.4h | ¥1,251 | **¥3,441** | **¥35.0/h** |
-| **C. Subsidized Rental (保租房, 10% off)** | ¥2,700 | ¥0 | +¥80 | ¥2,780 | 1.0h | 21.8h | ¥500 | **¥3,280** | **¥40.9/h** |
+| Option | Sticker Rent | Hidden Cash | Commute / mo | **True Cost** | **Eff. Wage** |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **A. Shared Flat ≤3 km (Res.)** | ¥3,000 | ¥0 | 10.9h (15m) | **¥3,250** | **¥43.3/h** |
+| **B. Outer-Ring Loft (Comm.)** | ¥1,800 | +¥390 (util.+metro) | 54.4h (75m) | **¥3,440** | **¥35.0/h** |
+| **C. Subsidized Rental (保租房)** | ¥2,700 | +¥80 (short metro) | 21.8h (30m) | **¥3,280** | **¥40.9/h** |
 
-Commercial-rate electricity (`¥1.0–1.5/kWh` vs residential `¥0.5–0.6/kWh`) plus metro passes (`¥190` on Shanghai's 35-ride pass) immediately eat a third of the paper discount. Then the extra **43.5 hours/month** on the train pushes Option B past Option A in real cost—before even counting exhaustion.
+![Real Beijing Tiantongyuan rush-hour subway commute](/posts/claude-rent-commute-calculator/02_real_rush_hour_subway.jpg)
 
-## 2. Why 45 Minutes Is the Real Cutoff
+*Figure 2 · Real Tiantongyuan rush-hour platform in Beijing, where **29%** of commuters endure 60+ min one-way trips (CAUPD report), vs **81%** within 45 min in Shenzhen.*
 
-According to CAUPD's *China Major Cities Commute Monitoring Report*:
-- **45-city national average**: **77%** commute within 45 minutes; **12%** endure extreme 60+ minute one-way trips (**17%** across megacities).
-- **Beijing**: **11.6 km** average one-way distance, **42 km** commute radius, **29%** extreme 60+ min commuters.
-- **Shenzhen**: **81%** within 45 minutes (the only megacity above 80%), **7.9 km** average distance.
+![Salary versus commute time break-even rent discount heatmap](/posts/claude-rent-commute-calculator/04_salary_commute_heatmap.png)
 
-![Hand-drawn concentric urban commute rings watercolor illustration](/posts/claude-rent-commute-calculator/02_commute_rings_watercolor.jpg)
+*Figure 3 · Required monthly rent discount to break even vs a 15-minute apartment (`0.5×` wage + utility/metro gaps).*
 
-*Figure 2 · Measure door-to-door peak-hour commute time rather than counting subway stops on a map.*
+## 2. Full End-to-End Agent Architecture (`rent-agent/`)
 
-## 3. The Underused Cheat Code: Affordable Rental Housing (保租房)
-
-Unlike legacy public housing waitlists, modern **affordable rental apartments (保租房)** in Beijing, Shanghai, Shenzhen, and Hangzhou generally have **no hukou or income cap**, charge **≤90% of market rent** (~60% for Shenzhen government-allocated units), cap annual hikes around **≤5%**, and use **residential utility rates**. Checking your city's official portal before signing often beats outer-ring private rentals on both privacy and total cost.
+| Stage | Input | Autonomous Agent Output | Hard Gate |
+| :--- | :--- | :--- | :--- |
+| **01 Subsidized Housing** | City + degree/status | Lists official affordable-rental portals (≤90% market, ≤5%/yr cap, residential utilities) | Verified official portal only |
+| **02 Peak Commute Audit** | Listings + office pin | Door-to-door peak-hour durations; drops >60m or ≥2 transfers | No off-peak estimates disguised as peak |
+| **03 3-Tier Cost Model** | Rent + util. + transit | True cost table at `0.0×` / `0.5×` / `1.0×` wage valuation + Top 3 Pareto picks | Separate commercial vs residential utilities |
+| **04 Lease Red-Flag Audit** | Draft lease PDF | Flags utility markups, deposit traps, repair clauses & lock-in >1 yr + counter-edits | Exact clause citations required |
+| **05 Viewing Playbook** | Outputs 01–04 | Ordered half-day viewing route, inspection checklist & negotiation lines | Ready for immediate execution |
 
 ![Hand-drawn dark-pine editorial study desk distilling scattered listings into clear choices](/posts/claude-rent-commute-calculator/03_calm_decision_desk.jpg)
 
-*Figure 3 · Turn scattered listings, hidden bills, and commute trade-offs into one calm decision rubric.*
+*Figure 4 · Turn messy listings, city rules, and contract drafts into four crisp deliverable files.*
 
-## 4. Copy-Paste Claude Prompt (No Code Needed)
-
-Paste 5–8 candidate apartments into Claude with this prompt:
-
-```text
-My take-home pay is [8000]/month at [Office Station]. Using 21.75 workdays × 8h (174h/mo) and pricing commute time at 0.5× nominal hourly wage (plus a 1.0× sensitivity check), build a True Cost Table with:
-sticker rent, utility gap (+200 if commercial), transit fare, total cash out, door-to-door round-trip hours/day, monthly commute hours, time cost, true monthly cost, and effective hourly wage.
-Flag rent-to-income >35%, affordable-rental eligibility, 2+ transfers, and 3 lease checks before signing.
-Recommend Top 1 for lowest true cost and Top 1 for maximum evening energy.
-```
-
-Looking to build a reliable AI setup for everyday analysis, job-hunt modeling, and research? Visit **[Claude King · No. 1 Shop](https://www.16688.com.cn/shop/CLAUDEKING-NO1)** for [ChatGPT Plus Direct Top-Up](https://www.16688.com.cn/goods/G82116916), [Gemini Pro iOS Top-Up](https://www.16688.com.cn/goods/G69445694), and [Dual-ISP Static Residential IP](https://www.16688.com.cn/goods/G67600937).
+Copy the `CLAUDE.md` ruleset from the [Chinese edition](/zh/blog/claude-rent-commute-calculator/) directly into an empty `rent-agent/` folder and let Claude Code or Codex run the full pipeline. Need reliable access for heavy agent workflows? Visit **[Claude King · No. 1 Shop](https://www.16688.com.cn/shop/CLAUDEKING-NO1)** for [ChatGPT Plus Direct Top-Up](https://www.16688.com.cn/goods/G82116916), [Gemini Pro iOS Top-Up](https://www.16688.com.cn/goods/G69445694), and [Dual-ISP Static Residential IP](https://www.16688.com.cn/goods/G67600937).

@@ -1360,6 +1360,7 @@ img[src*="research-sequence-motion"] { object-position: 50% 49%; transform: scal
 .prose .table-wrap {
   margin-block-start: 1.75rem;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   border: 1px solid var(--hairline);
   border-radius: var(--r-md);
   background: var(--canvas);
@@ -1367,11 +1368,13 @@ img[src*="research-sequence-motion"] { object-position: 50% 49%; transform: scal
 
 .prose table {
   width: 100%;
+  min-width: 100%;
   border-collapse: collapse;
   font-family: var(--font-sans);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   line-height: 1.55;
   color: var(--body);
+  font-variant-numeric: tabular-nums;
 }
 
 .prose th {
@@ -1379,14 +1382,23 @@ img[src*="research-sequence-motion"] { object-position: 50% 49%; transform: scal
   color: var(--ink);
   background: var(--tint);
   text-align: left;
-  padding: 0.75rem 0.95rem;
+  padding: 0.72rem 0.9rem;
+  white-space: nowrap;
   border-block-end: 1px solid var(--hairline);
 }
 
 .prose td {
-  padding: 0.75rem 0.95rem;
+  padding: 0.72rem 0.9rem;
   border-block-end: 1px solid var(--hairline);
   vertical-align: top;
+  min-width: 5.25rem;
+  overflow-wrap: break-word;
+}
+
+.prose td:first-child {
+  min-width: 9.5rem;
+  font-weight: 500;
+  color: var(--ink);
 }
 
 .prose tbody tr:last-child td {
