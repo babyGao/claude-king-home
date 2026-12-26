@@ -1,6 +1,16 @@
 # 克劳德大王 · 主页与实战文章站
 
+> **在线站点**：[https://babygao.github.io/claude-king-home/zh/](https://babygao.github.io/claude-king-home/zh/) · [实战文章目录](https://babygao.github.io/claude-king-home/zh/blog/) · [English](https://babygao.github.io/claude-king-home/en/)
+
 克劳德大王官方独立主页，保留极简暖纸 editorial 设计、深色艺术大屏与中英双语结构，聚焦 **AI 实战文章** 与 **克劳德大王 · 一号馆** 直达入口。
+
+## 精选实战文章
+
+- [零剪辑软件纯代码拍短片：把分镜写成 `render(t)`](https://babygao.github.io/claude-king-home/zh/blog/ai-code-to-film-pipeline/)
+- [Claude“封号斗罗”避坑实测与原生双 ISP 静态住宅 IP 选型](https://babygao.github.io/claude-king-home/zh/blog/claude-antiban-residential-ip/)
+- [2026 年底御三家硬核横评：Gemini、ChatGPT 与 Claude](https://babygao.github.io/claude-king-home/zh/blog/big3-models-2026-review/)
+- [华为杯全国研究生数模竞赛：Claude 全流程实战复盘](https://babygao.github.io/claude-king-home/zh/blog/claude-huawei-math-modeling/)
+- [与 Claude 协作三天冲进 Kaggle 铜牌区：数据管线实录](https://babygao.github.io/claude-king-home/zh/blog/claude-kaggle-bronze/)
 
 ## 核心内容
 
