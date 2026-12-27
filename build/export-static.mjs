@@ -334,8 +334,14 @@ function buildRobotsTxt() {
     "Allow: /",
     "",
     `Sitemap: ${SITEMAP_BASE_URL}/sitemap.xml`,
+    `Sitemap: ${SITEMAP_BASE_URL}/sitemap.txt`,
     "",
   ].join("\n");
+}
+
+function buildSitemapTxt(renderedPaths) {
+  const uniquePaths = [...new Set(renderedPaths)].sort();
+  return uniquePaths.map((p) => `${SITEMAP_BASE_URL}${ensureTrailingSlashOnPath(p)}`).join("\n") + "\n";
 }
 
 // ---------- 开工 ----------
@@ -425,12 +431,17 @@ if (BASE_PATH) {
   }
 }
 
-// 6. 自动生成 robots.txt 与双语 sitemap.xml
+// 6. 自动生成 robots.txt、双语 sitemap.xml 与纯文本 sitemap.txt（规避 GSC 对 github.io XML 偶发 Couldn't fetch）
 const { dateByPath, latestDate } = await collectPostDates();
 await writeFile(path.join(outDir, "robots.txt"), buildRobotsTxt(), "utf8");
 await writeFile(
   path.join(outDir, "sitemap.xml"),
   buildSitemapXml(rendered, dateByPath, latestDate),
+  "utf8",
+);
+await writeFile(
+  path.join(outDir, "sitemap.txt"),
+  buildSitemapTxt(rendered),
   "utf8",
 );
 
