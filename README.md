@@ -6,9 +6,11 @@
 
 ## 精选实战文章
 
-- [把一整份华尔街英伟达深度研报全扔给 AI：4,237 亿美元营收与 DCF 估值全算完，投委会备忘录就这么上了桌](https://babygao.github.io/claude-king-home/zh/blog/claude-nvda-equity-research-memo/)
-- [把整份《化工原理》课程设计全扔给 AI：年产 1 万吨精馏塔，我拿回了一套直接上答辩的完整工程方案](https://babygao.github.io/claude-king-home/zh/blog/gemini-distillation-error-analysis/)
-- [Tibo 喜迎圣诞一周：GPT 每日重置周额度，双 Plus 切号 + 御三家年末福利「全盛形态」出击](https://babygao.github.io/claude-king-home/zh/blog/tibo-christmas-codex-big3-sprint/)
+- [运河通了，货还没到：用 Claude 把长赐号做成一场课堂推演](https://babygao.github.io/claude-king-home/zh/blog/claude-ever-given-supply-chain-sim/)
+- [座位没坐满，取餐台却摆满咖啡：和 Claude 做一次门店蹲点调研](https://babygao.github.io/claude-king-home/zh/blog/claude-coffee-shop-field-research/)
+- [拆完英伟达三季报附注：15倍市盈率背后，藏着两本容易算错的账](https://babygao.github.io/claude-king-home/zh/blog/claude-nvda-equity-research-memo/)
+- [精馏实验的误差分析，拜托 Gemini 先划掉那句「可能是人为误差」](https://babygao.github.io/claude-king-home/zh/blog/gemini-distillation-error-analysis/)
+- [Tibo 圣诞连续重置 Codex：双 Plus 切号与御三家假期额度实测](https://babygao.github.io/claude-king-home/zh/blog/tibo-christmas-codex-big3-sprint/)
 - [零剪辑软件纯代码拍短片：把分镜写成 `render(t)`](https://babygao.github.io/claude-king-home/zh/blog/ai-code-to-film-pipeline/)
 - [Claude“封号斗罗”避坑实测与原生双 ISP 静态住宅 IP 选型](https://babygao.github.io/claude-king-home/zh/blog/claude-antiban-residential-ip/)
 - [2026 年底御三家硬核横评：Gemini、ChatGPT 与 Claude](https://babygao.github.io/claude-king-home/zh/blog/big3-models-2026-review/)

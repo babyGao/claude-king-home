@@ -1,78 +1,95 @@
 ---
-title: "Tibo's Christmas Reset Week: Daily GPT Codex Resets, Dual Plus Hot-Swapping & Big-3 Full-Power Sprint"
+title: "Tibo's Daily Codex Resets Over Christmas: Dual-Plus Switching & How the Big Three Handled Holiday Quotas"
 date: 2026-12-26
 category: AI Field Notes
-summary: "When a subscriber joked that two Codex resets in 24 hours was hard to burn through, OpenAI's Tibo fired back with daily resets for several days straight. Combined with Anthropic's two-week 2x usage on Claude 5.6 and Google Antigravity's holiday reset that leaves weekly timers untouched, here is the firsthand tweet, dual-Plus hot-swap setup, and Reddit/V2EX pulse."
+summary: "After joking replies on X pushed OpenAI's Tibo to run consecutive daily Codex resets over Christmas, Anthropic kept half-rate 2x limits through Jan 3 and Google Antigravity refilled Gemini without shifting weekly clocks. Here is the firsthand tweet, dual-Plus setup, and Reddit/V2EX pulse."
 cover: /posts/tibo-christmas-codex-big3-sprint/01_christmas_sprint_cover.jpg
-tags: [Tibo, Codex Reset, ChatGPT Plus, GPT-6.3 Astra, Claude 5.6, Gemini Helium, Antigravity, Holiday Perks]
+tags: [Tibo, Codex Reset, ChatGPT Plus, GPT-6.3 Astra, Claude 5.6, Gemini Helium, Antigravity, Holiday Quotas]
 featured: true
 authors: [Claude King]
-venue: December 2026 Christmas AI Developer Sprint Field Notes
+venue: December 2026 Christmas AI Developer Sprint Notes
 links: [ChatGPT Plus Direct Top-Up|http://47.84.241.104/sku/G82116916, Gemini Pro iOS Top-Up|https://www.16688.com.cn/goods/G69445694, Dual-ISP Static Residential IP|http://47.84.241.104/sku/residential-ip, Claude King No. 1 Shop|https://www.16688.com.cn/shop/CLAUDEKING-NO1]
 ---
 
-Christmas week 2026 lit up every AI developer feed with one single reply.
+A single reply on X on Christmas Day was enough to make me open three refactor branches I had been postponing since October.
 
-After OpenAI Codex lead **Thibault Sottiaux ("Tibo", `@thsottiaux`)** dropped back-to-back global resets within 24 hours, a subscriber (`@kimmonismus`) pushed back: resetting once and letting users bank the second would make more sense. Instead of corporate boilerplate, Tibo doubled down on the spot: **resetting every single day for several days straight**.
+OpenAI Codex lead Thibault Sottiaux ("Tibo", `@thsottiaux`) had already dropped one holiday quota reset and scheduled a second for 4:00 PM PST on December 26. When `@kimmonismus` pushed back—arguing that resetting once and letting users save the second for later would be far more useful—Tibo skipped the PR script and replied: "How about I reset every single day for a few days. Also, merry Christmas Chubby."
 
-Even better, OpenAI isn't alone. Within the same ten-day stretch, **OpenAI (`GPT-6.3 Astra` + daily holiday resets)**, **Anthropic (`Claude Opus/Sonnet 5.6` + two weeks of 2x capacity through Jan 3)**, and **Google (`Gemini Helium/Neon` + Antigravity's holiday reset that preserves your original weekly renewal clock)** stacked their newest flagship models and biggest annual quota perks on top of each other.
+What made the week genuinely unusual is that OpenAI wasn't the only lab opening the tap. Within roughly ten days, all three major model providers stacked their December releases alongside holiday quota perks: OpenAI (`GPT-6.3 Astra` + daily global resets), Anthropic (`Claude Opus/Sonnet 5.6` + two weeks of half-rate metering), and Google (`Gemini Helium` + an Antigravity holiday refill that leaves your existing weekly renewal date intact). If you usually ration prompts to avoid hitting weekly caps, this was the rare stretch where you could clear real backlog without babysitting every token.
 
-![Christmas 2026 Big-3 AI full-power sprint watercolor illustration](/posts/tibo-christmas-codex-big3-sprint/01_christmas_sprint_cover.jpg)
+![Minimalist warm-paper editorial illustration of a winter-night developer desk](/posts/tibo-christmas-codex-big3-sprint/01_christmas_sprint_cover.jpg)
 
-*Figure 1 · Christmas night at full compute capacity: one reset button, three refilled frontier engines, and the best window of the year to clear an entire quarter's backlog.*
+*Figure 1 · A quiet winter desk window for clearing out the refactors and test debt piled up all quarter.*
 
-## 1. Tibo's Firsthand "Daily Reset" Reply & Dual ChatGPT Plus Seamless Hot-Swapping
+## Why One ChatGPT Plus Account Still Hits a Wall During Daily Resets
 
-Here is Tibo's firsthand reply on X (`@thsottiaux`, Dec 26, 2026), upgrading the holiday perk from two resets in 24 hours straight into consecutive daily resets:
+Start with Tibo's reply on X directly—turning a two-reset holiday drop into consecutive daily refills on the spot:
 
-![Firsthand screenshot of Tibo's X reply promising daily resets for several days](/posts/tibo-christmas-codex-big3-sprint/02_tibo_daily_reset_tweet.jpg)
+![Firsthand screenshot of Tibo replying on X to promise daily resets for several days](/posts/tibo-christmas-codex-big3-sprint/02_tibo_daily_reset_tweet.jpg)
 
-*Figure 2 · Firsthand screenshot of `@thsottiaux` replying to `@kimmonismus` on Dec 26, 2026: escalating the Christmas surprise to daily resets for several days.*
+*Figure 2 · `@thsottiaux` on December 26, 2026, escalating the holiday reset from twice in 24 hours to consecutive daily refills.*
 
-The practical catch for heavy Codex / **GPT-6.3 Astra** users is simple: **global resets refill pools to 100%, never stacking to 200%**, and a single **ChatGPT Plus** account hits its **5-hour rolling ceiling** long before you can drain a full weekly allowance ahead of tomorrow's next reset.
+Anyone actually running heavy multi-file refactors in Codex with **GPT-6.3 Astra** bumps into the same mechanical limit within about two hours: **global resets refill your pool back to 100%, they never stack to 200%**. And a single **ChatGPT Plus** account has a tighter gate sitting in front of the weekly cap—the **5-hour rolling window**.
 
-The cleanest engineering workaround is running **two personal ChatGPT Plus accounts side-by-side** for instant hot-swapping:
+On one account, the loop gets frustrating fast. You try to drain today's weekly pool before tomorrow's reset overwrites it, kick off two serious refactors, slam into the 5-hour ceiling halfway through, and end up waiting around for a cooldown while unused weekly quota quietly disappears the next day.
 
-![Full-resolution dual ChatGPT Plus side-by-side account status screenshot](/posts/tibo-christmas-codex-big3-sprint/03_dual_gpt_plus_switch.jpg)
+My practical workaround over Christmas was running two separate personal ChatGPT Plus accounts side-by-side and swapping between them:
 
-*Figure 3 · Live side-by-side dual ChatGPT Plus status: Account A nearing its 5h ceiling (26% left, 88% weekly) while Account B sits at 100% / 100% for zero-downtime switching.*
+![Live side-by-side dual ChatGPT Plus quota status screenshot](/posts/tibo-christmas-codex-big3-sprint/03_dual_gpt_plus_switch.jpg)
 
-- **Zero 5-hour dead time**: Switch straight to Account B the moment Account A approaches its 5h limit; by the time B runs low, A's rolling window is fresh again.
-- **Double value from every daily reset**: Both accounts refill simultaneously each day, turning daily resets into shipped commits at a fraction of top-tier pricing.
+*Figure 3 · Dual ChatGPT Plus status side-by-side: left account down to 26% on the 5h window (88% weekly), right account sitting at 100% / 100% ready to take over.*
 
-## 2. Big-3 Holiday Perks & December 2026 Flagship Lineup
+There is no magic trick here—just two practical gains:
 
-![Hand-drawn editorial illustration of the Big-3 Christmas perk instruments](/posts/tibo-christmas-codex-big3-sprint/04_big3_christmas_editorial.jpg)
+- **Almost no cooldown downtime**: As soon as the first account nears its 5-hour red line, switch to the second and keep pushing commits and tests. By the time the second account winds down, the first account's rolling window has recovered.
+- **Much better utilization of daily resets**: Both accounts refill independently to 100% every day. One account routinely leaves quota on the table because of the 5-hour wall; rotating two lets you actually use the holiday headroom without paying for a top-tier seat.
 
-*Figure 4 · Three distinct holiday philosophies: daily reset bells (OpenAI), a two-week double-endurance lantern (Anthropic), and a Santa-hatted pocket watch whose reservoir refills without disturbing your clock (Google Antigravity).*
+## Comparing the Big Three's Holiday Quota Rules
 
-| Lab | Dec 2026 Flagship Drops | Christmas Week Perk | Shifts Weekly Clock? | Best Sprint Role |
+Put the December model launches and holiday rules side by side, and three very different metering philosophies stand out. In the illustration below, left represents crisp daily resets, center represents two weeks of steady half-rate endurance, and right represents refilling the tank while leaving the original weekly clock untouched.
+
+![Clean modern editorial illustration representing three distinct holiday quota rhythms](/posts/tibo-christmas-codex-big3-sprint/04_big3_christmas_editorial.jpg)
+
+*Figure 4 · Three holiday quota patterns: daily global refills (OpenAI), two-week half-rate metering (Anthropic), and full top-offs that preserve your original renewal schedule (Google Antigravity).*
+
+| Lab / Tool | Dec 2026 Model Highlights | Holiday Quota Rule | Moves Your Weekly Clock? | Best Fit in a Sprint |
 | :--- | :--- | :--- | :--- | :--- |
-| **OpenAI · Codex / GPT** | **GPT-6.3 Astra** (12/11), GPT-Live-1.2, GPT-6.2 Cyber | Tibo's consecutive **daily global resets** refilling 5h & weekly pools to 100% | Yes (global refill, non-stacking) | Blazing spec-driven refactors, unit tests & batch scripts |
-| **Anthropic · Claude** | **Claude Opus & Sonnet 5.6** (12/21, 3D Builds Artifacts) | **2x capacity (half-rate consumption)** Dec 21 – Jan 3 on Pro/Max/Ultra/Team | No (automatic 0.5x metering) | Core architecture, ambiguous requirements & gnarly bugs |
-| **Google · Gemini** | **Gemini Helium** (12/18, 1M context, -40% output tokens), Neon | **Antigravity 2.43.1** snow-card global Gemini quota reset | **No — keeps original weekly renewal date** | Full-repo & literature ingestion, specs & paper polishing |
+| **OpenAI · Codex / GPT** | **GPT-6.3 Astra** (Dec 11; persistent coding, stronger audio/video & frontend); GPT-Live-1.2, GPT-6.2 Cyber | Consecutive **daily global resets** starting Dec 25, refilling 5h & weekly limits to 100% (non-stacking) | Yes—overwrites current cycle back to full | Spec-driven batch refactors, migration scripts, unit tests & automation |
+| **Anthropic · Claude** | **Claude Opus 5.6 / Sonnet 5.6** (Dec 21; long-horizon agents, spatial reasoning & 3D builds) | **Dec 21 11:00 PT – Jan 3 16:00 PT:** automatic **2x capacity** (half-rate metering on 5h & weekly limits for eligible paid plans; API/cloud excluded). One-time manual reset **expired Dec 24 23:59 PT** | No—just halves the meter speed | System architecture, fuzzy specs, and hard cross-file debugging |
+| **Google · Gemini** | **Gemini Helium** (Dec 18; successor to Hydrogen, tunable thinking up to Extra High, 1M context, lower repo-fix cost; plus Neon/Carbon & 15 concurrent Tasks) | **Antigravity** holiday reset refilling Gemini quotas for users | **No—original weekly renewal date stays untouched** | Whole-repo ingestion, literature synthesis, drafting `SPEC.md`, and prose edits |
 
-## 3. Real Developer Pulse Across Reddit & V2EX
+## What Developers on Reddit and V2EX Actually Said
 
-1. **V2EX**: Developers celebrated Tibo's daily resets ("impossible to burn through it all") while crowning **Google Antigravity** the gold standard because *refilling usage without moving your weekly reset timer purely benefits the user*.
-2. **Reddit (`r/codex` & `r/OpenAI`)**: Power users have long asked for **Banked Resets** instead of forced global overrides that disrupt planned schedules. Tibo's daily-reset escalation solved the short-term angst with sheer generosity, though demand for on-demand reset tokens remains loud.
-3. **Reddit (`r/ClaudeAI`)**: Heavy users praised two steady weeks of 2x Claude Code throughput, alongside sympathy threads for anyone who miscalculated the Dec 24 11:59 PM PT cutoff for the one-time manual reset—plus ongoing concern over strict IP/network risk checks.
+Reading through `r/codex`, `r/OpenAI`, `r/ClaudeAI`, and V2EX over the holiday weekend gives a much clearer read than any launch post:
 
-## 4. Full-Power 4-Stage Sprint Pipeline to Clear Your Q4 Backlog
+1. **V2EX — joking about endless capacity while praising Google's clock rule**  
+   Threads about Tibo mostly joked that it was impossible to burn through consecutive resets before the next one landed, dragging half-forgotten side projects out of cold storage. When comparing directly with **Antigravity**, commenters kept circling the same detail: refilling quota *without* pushing back your existing weekly reset date is the cleanest perk you can give developers.
+2. **Reddit (`r/codex` & `r/OpenAI`) — grateful for the drops, still asking for Banked Resets**  
+   `@kimmonismus`'s comment echoed a long-standing complaint. Plenty of heavy users pointed out how frustrating it feels when a forced global reset hits hours before a natural renewal—or wipes out a reset they just triggered manually. Escalating to daily resets solved the short-term grumbling, though demand for on-demand banked reset tokens hasn't gone away.
+3. **Reddit (`r/ClaudeAI`) — loving 2x metering, stung by the Dec 24 cutoff**  
+   Half the feed happily shared multi-agent Claude Code runs under half-rate metering. The other half groaned over the one-time manual reset button disappearing after December 24 at 11:59 PM PT—timezone mix-ups and late logins left plenty of users comparing it to a Grinch moment. Meanwhile, developers connecting from mainland China remain wary of sudden account restrictions whenever network setups wobble.
 
-![Hand-drawn Christmas editorial illustration of the 4-stage full-power relay workflow](/posts/tibo-christmas-codex-big3-sprint/05_fullpower_sprint_editorial.jpg)
+Strip away the holiday hype, and developers basically want two things: predictable quota rules and an uninterrupted coding flow.
 
-*Figure 5 · Four-stage relay workflow: sapphire prism ingestion (Gemini) → compass & archway architecture (Claude 2x) → twin-flywheel hot-swap execution (Dual ChatGPT Plus) → winter lighthouse delivery.*
+## A Simple Order of Operations to Clear Backlog
 
-1. **Stage 01 — Full-Repo & Literature Ingestion (`Gemini Helium / Neon`)**: Feed entire codebases and papers into 1M context and lock down an airtight `SPEC.md`.
-2. **Stage 02 — Core Architecture & Hard Bugs (`Claude Opus / Sonnet 5.6 @ 2x`)**: Spend the half-rate window on complex multi-file architecture and tricky edge cases.
-3. **Stage 03 — High-Velocity Coding & Tests (`Dual ChatGPT Plus · GPT-6.3 Astra`)**: Hot-swap two Plus accounts ahead of every daily reset to turn specs into clean commits.
-4. **Stage 04 — Cross-Audit & Final Polish**: Audit logic with Claude and polish docs/papers with Gemini before Jan 3.
+When all three promos overlap, the main mistake is burning the wrong model on the wrong step—don't spend Claude's reasoning headroom writing boilerplate unit tests, and don't ask Codex to wade through dozens of unorganized papers from scratch. Here is the sequence that worked cleanly for me:
 
-## 5. Equipping Your Full-Power Setup via Claude King · No. 1 Shop
+| Step | Engine & Holiday Perk | Tasks Worth Throwing In | Practical Note |
+| :--- | :--- | :--- | :--- |
+| **1. Map the repo & lock scope** | Gemini Helium / Neon (Antigravity refill keeps your weekly clock) | Dependency audits, paper/doc summaries, untangling requirements | Feed everything into 1M context once and output a crisp `SPEC.md` with clear acceptance criteria |
+| **2. Architecture & gnarly bugs** | Claude Opus / Sonnet 5.6 (2x half-rate through Jan 3) | Core refactors, concurrency/state bugs, edge-case design | Turn reasoning depth up while metering runs at 0.5x and settle the expensive decisions here |
+| **3. Batch coding & unit tests** | Dual ChatGPT Plus rotating GPT-6.3 Astra / Codex (daily resets) | Implementing `SPEC.md`, migration scripts, test suites, CLI helpers | Swap to account B around 20% left on A's 5h window and land real commits before the next reset |
+| **4. Cross-audit & final polish** | Claude review + Gemini editing | Pre-merge logic review, write-ups, and paper/doc editing | Switch models to catch blind spots and trim stiff phrasing out of docs |
 
-For stable official-channel setups with 24/7 automated delivery and a 30-day warranty, browse **[Claude King · No. 1 Shop](https://www.16688.com.cn/shop/CLAUDEKING-NO1)**:
+Following that order cleared weeks of lingering branches over a three-day holiday stretch without leaving daily resets unused.
 
-- **Dual Plus / Codex**: [ChatGPT Plus Official Direct Top-Up (¥125.08)](http://47.84.241.104/sku/G82116916), [Half-Price Eligible Plus (¥75.79)](https://www.16688.com.cn/goods/G68167265), [Codex Pro 100 5x (¥645)](https://www.16688.com.cn/goods/G72367905), and [Codex Pro 200 20x (¥1173)](https://www.16688.com.cn/goods/G14420289).
+## Reference Setup Used in This Sprint
+
+If you want a stable setup before January 3 without chasing failed payments or shared-IP risk flags, here are the official-channel options we keep on hand at [Claude King · No. 1 Shop](https://www.16688.com.cn/shop/CLAUDEKING-NO1) (24/7 automated delivery, 30-day subscription warranty):
+
+- **Dual Plus / Codex**: [ChatGPT Plus Direct Top-Up (¥125.08)](http://47.84.241.104/sku/G82116916) tops up your own personal account so session history stays intact; accounts with official half-price eligibility can use [Half-Price Plus (¥75.79)](https://www.16688.com.cn/goods/G68167265). For single-account heavy workloads: [Codex Pro 100 5x (¥645)](https://www.16688.com.cn/goods/G72367905), [Codex Pro 200 20x (¥1173)](https://www.16688.com.cn/goods/G14420289), and [Codex 500-Credit Pack (¥156)](https://www.16688.com.cn/goods/G92252541).
 - **Gemini & Antigravity**: [Gemini Pro Official iOS Direct Top-Up (¥108.13)](https://www.16688.com.cn/goods/G69445694) and [Gemini Ultra 5x (¥552)](https://www.16688.com.cn/goods/G59763064).
-- **Clean Network for Claude 2x**: [Dual-ISP Static Residential IP (¥59 Pro Raw IP in stock)](http://47.84.241.104/sku/residential-ip) — see our [Claude Anti-Ban IP Guide](/en/blog/claude-antiban-residential-ip/).
+- **Network Stability for Claude 2x**: [Dual-ISP Static Residential IP (¥59 raw IP)](http://47.84.241.104/sku/residential-ip) paired with an isolated browser profile—see our [Claude Anti-Ban IP Guide](/en/blog/claude-antiban-residential-ip/) for troubleshooting details.
+
+Further reading: [Big-3 Models Year-End Review](/en/blog/big3-models-2026-review/) · [Code-to-Film `render(t)` Pipeline Notes](/en/blog/ai-code-to-film-pipeline/).
