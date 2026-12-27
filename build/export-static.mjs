@@ -370,7 +370,7 @@ while (queue.length) {
   rendered.push(pathname);
 }
 
-// 2. 根路径：静态托管没法读 Accept-Language，改成浏览器端判断（直跳带尾斜杠的 HTTP 200 地址）
+// 2. 根路径：静态托管没法读 Accept-Language，改成干净重定向至 /zh/（严禁放 noindex，否则会阻断根路径权重向 /zh/ 传递并触发 Google/Bing 信号冲突）
 const zhHref = `${BASE_PATH}/zh/`;
 const enHref = `${BASE_PATH}/en/`;
 const rootCanonical = FULL_SITE_URL ? `${FULL_SITE_URL}/zh/` : zhHref;
@@ -380,19 +380,23 @@ await writeFile(
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<title>克劳德大王</title>
-<meta name="robots" content="noindex">
+<title>克劳德大王 · AI 实战方法论与整案交付</title>
+<meta name="description" content="克劳德大王个人独立站：专注高校科研、学科竞赛、金融投研与工程开发 AI 整案交付实录。">
+<meta name="robots" content="index, follow">
 ${verificationInjection}
 <link rel="canonical" href="${escapeAttr(rootCanonical)}">
+<link rel="alternate" hreflang="zh-CN" href="${escapeAttr(FULL_SITE_URL ? `${FULL_SITE_URL}/zh/` : zhHref)}">
+<link rel="alternate" hreflang="en" href="${escapeAttr(FULL_SITE_URL ? `${FULL_SITE_URL}/en/` : enHref)}">
+<link rel="alternate" hreflang="x-default" href="${escapeAttr(rootCanonical)}">
 <meta http-equiv="refresh" content="0; url=${escapeAttr(zhHref)}">
 <script>
-  // 按浏览器语言挑一个版本；不是中文就去英文版
   var target = /^zh\\b/i.test(navigator.language || "") ? ${JSON.stringify(zhHref)} : ${JSON.stringify(enHref)};
   location.replace(target);
 </script>
 </head>
 <body>
-<p><a href="${escapeAttr(zhHref)}">中文</a> · <a href="${escapeAttr(enHref)}">English</a></p>
+<h1>克劳德大王 · AI 实战方法论与整案交付</h1>
+<p><a href="${escapeAttr(zhHref)}">进入中文主页</a> · <a href="${escapeAttr(BASE_PATH ? `${BASE_PATH}/zh/blog/` : "/zh/blog/")}">全部实战文章</a> · <a href="${escapeAttr(enHref)}">English</a></p>
 </body>
 </html>
 `,
