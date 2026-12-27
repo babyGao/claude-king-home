@@ -8,7 +8,7 @@ tags: [金融研报, DCF估值, 英伟达NVDA, AI全案交付, 投委会备忘�
 featured: true
 authors: [克劳德大王]
 venue: 2026 高校商科与金融 AI 整案交付实录
-links: [查看全部实战文章|/zh/blog/, ChatGPT Plus 官方直充|https://www.16688.com.cn/goods/G82116916, Gemini Pro iOS 独享直充|https://www.16688.com.cn/goods/G69445694, 克劳德大王 · 一号馆|https://www.16688.com.cn/shop/CLAUDEKING-NO1]
+links: [查看全部实战文章|/zh/blog/, ChatGPT Plus 官方直充|http://47.84.241.104/sku/G82116916, Gemini Pro iOS 独享直充|https://www.16688.com.cn/goods/G69445694, 克劳德大王 · 一号馆|https://www.16688.com.cn/shop/CLAUDEKING-NO1]
 ---
 
 在华尔街买方机构或国内任何一所顶尖商学院，**写完一整份科技巨头的机构级深度研报（Initiating Coverage Memo）**，历来是最残酷的耐力考验。
@@ -89,4 +89,4 @@ links: [查看全部实战文章|/zh/blog/, ChatGPT Plus 官方直充|https://ww
 
 *免责声明：本文为 AI 辅助投研整案交付与定量建模复盘演示，全部历史财务与指引数据引自公开 SEC 披露与市场行情（截至 2026-12），**不构成任何证券买卖建议或投资推荐**。*
 
-*如果你也想搭一套能稳定承接 **Claude Code / Codex 跑全案估值建模 + Gemini 通读数百页年报 10-K** 的主力研究环境，可前往 **[克劳德大王 · 一号馆](https://www.16688.com.cn/shop/CLAUDEKING-NO1)** 按需选配官方通道（[ChatGPT Plus 官方直充](https://www.16688.com.cn/goods/G82116916) · [Gemini Pro iOS 独享直充](https://www.16688.com.cn/goods/G69445694) · [原生双 ISP 静态住宅 IP](https://www.16688.com.cn/goods/G67600937)）。更多跨学科整案交付实录见[《把整份化工原理课程设计全扔给 AI》](/zh/blog/gemini-distillation-error-analysis/)与[《华为杯数模国二》](/zh/blog/claude-huawei-math-modeling/)。*
+*如果你也想搭一套能稳定承接 **Claude Code / Codex 跑全案估值建模 + Gemini 通读数百页年报 10-K** 的主力研究环境，可前往 **[克劳德大王 · 一号馆](https://www.16688.com.cn/shop/CLAUDEKING-NO1)** 按需选配官方通道（[ChatGPT Plus 官方直充](http://47.84.241.104/sku/G82116916) · [Gemini Pro iOS 独享直充](https://www.16688.com.cn/goods/G69445694) · [原生双 ISP 静态住宅 IP](https://www.16688.com.cn/goods/G67600937)）。更多跨学科整案交付实录见[《把整份化工原理课程设计全扔给 AI》](/zh/blog/gemini-distillation-error-analysis/)与[《华为杯数模国二》](/zh/blog/claude-huawei-math-modeling/)。*

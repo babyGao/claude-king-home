@@ -8,7 +8,7 @@ tags: [Tibo, Codex Reset, ChatGPT Plus, GPT-6.3 Astra, Claude 5.6, Gemini Helium
 featured: true
 authors: [Claude King]
 venue: December 2026 Christmas AI Developer Sprint Field Notes
-links: [ChatGPT Plus Direct Top-Up|https://www.16688.com.cn/goods/G82116916, Gemini Pro iOS Top-Up|https://www.16688.com.cn/goods/G69445694, Dual-ISP Static Residential IP|https://www.16688.com.cn/goods/G67600937, Claude King No. 1 Shop|https://www.16688.com.cn/shop/CLAUDEKING-NO1]
+links: [ChatGPT Plus Direct Top-Up|http://47.84.241.104/sku/G82116916, Gemini Pro iOS Top-Up|https://www.16688.com.cn/goods/G69445694, Dual-ISP Static Residential IP|https://www.16688.com.cn/goods/G67600937, Claude King No. 1 Shop|https://www.16688.com.cn/shop/CLAUDEKING-NO1]
 ---
 
 Christmas week 2026 lit up every AI developer feed with one single reply.
@@ -73,6 +73,6 @@ The cleanest engineering workaround is running **two personal ChatGPT Plus accou
 
 For stable official-channel setups with 24/7 automated delivery and a 30-day warranty, browse **[Claude King · No. 1 Shop](https://www.16688.com.cn/shop/CLAUDEKING-NO1)**:
 
-- **Dual Plus / Codex**: [ChatGPT Plus Official Direct Top-Up (¥125.08)](https://www.16688.com.cn/goods/G82116916), [Half-Price Eligible Plus (¥75.79)](https://www.16688.com.cn/goods/G68167265), [Codex Pro 100 5x (¥645)](https://www.16688.com.cn/goods/G72367905), and [Codex Pro 200 20x (¥1173)](https://www.16688.com.cn/goods/G14420289).
+- **Dual Plus / Codex**: [ChatGPT Plus Official Direct Top-Up (¥125.08)](http://47.84.241.104/sku/G82116916), [Half-Price Eligible Plus (¥75.79)](https://www.16688.com.cn/goods/G68167265), [Codex Pro 100 5x (¥645)](https://www.16688.com.cn/goods/G72367905), and [Codex Pro 200 20x (¥1173)](https://www.16688.com.cn/goods/G14420289).
 - **Gemini & Antigravity**: [Gemini Pro Official iOS Direct Top-Up (¥108.13)](https://www.16688.com.cn/goods/G69445694) and [Gemini Ultra 5x (¥552)](https://www.16688.com.cn/goods/G59763064).
 - **Clean Network for Claude 2x**: [Dual-ISP Static Residential IP Flagship Line (¥89)](https://www.16688.com.cn/goods/G67600937) or [Raw IP Pro Tier (¥59)](https://www.16688.com.cn/goods/G60175346) — see our [Claude Anti-Ban IP Guide](/en/blog/claude-antiban-residential-ip/).

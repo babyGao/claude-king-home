@@ -8,7 +8,7 @@ tags: [Tibo, Codex额度重置, ChatGPT Plus, GPT-6.3 Astra, Claude 5.6, Gemini 
 featured: true
 authors: [克劳德大王]
 venue: 2026 圣诞周 AI 开发者算力冲刺实录
-links: [ChatGPT Plus 官方直充|https://www.16688.com.cn/goods/G82116916, Gemini Pro iOS 直充|https://www.16688.com.cn/goods/G69445694, 双ISP静态住宅IP|https://www.16688.com.cn/goods/G67600937, 克劳德大王 · 一号馆|https://www.16688.com.cn/shop/CLAUDEKING-NO1]
+links: [ChatGPT Plus 官方直充|http://47.84.241.104/sku/G82116916, Gemini Pro iOS 直充|https://www.16688.com.cn/goods/G69445694, 双ISP静态住宅IP|https://www.16688.com.cn/goods/G67600937, 克劳德大王 · 一号馆|https://www.16688.com.cn/shop/CLAUDEKING-NO1]
 ---
 
 圣诞节这周，AI 编程圈直接被一条回复点燃了。
@@ -97,7 +97,7 @@ links: [ChatGPT Plus 官方直充|https://www.16688.com.cn/goods/G82116916, Gemi
 如果你正准备趁这波年末红利把双 ChatGPT Plus 接力、Gemini 长上下文或 Claude 2x 防封环境一次性搭稳，省得把宝贵假期耗在支付被拒、黑卡掉订阅或共享 IP 连坐上，可以直接对照我们在 **[克劳德大王 · 一号馆](https://www.16688.com.cn/shop/CLAUDEKING-NO1)** 跑通的在架主力方案（全店 7×24 小时自动发货，标准 30 天订阅质保）：
 
 - **双 GPT Plus 无缝切换 / Codex 每日重置主力**：
-  - [ChatGPT Plus 官方正价直充（¥125.08）](https://www.16688.com.cn/goods/G82116916)：1 号 1 卡 1 付直充自己个人号，不改密码、保留历史工作流，配齐双号接力性价比最高。
+  - [ChatGPT Plus 官方正价直充（¥125.08）](http://47.84.241.104/sku/G82116916)：1 号 1 卡 1 付直充自己个人号，不改密码、保留历史工作流，配齐双号接力性价比最高。
   - 账号自带官方半价资格可直接选 [Codex 半价 Plus 官方直充（¥75.79）](https://www.16688.com.cn/goods/G68167265)；单号极限重度玩家也备齐 [Codex Pro 100 5x（¥645）](https://www.16688.com.cn/goods/G72367905)、[Codex Pro 200 20x（¥1173）](https://www.16688.com.cn/goods/G14420289) 与 [Codex 500 点额度包（¥156）](https://www.16688.com.cn/goods/G92252541)。
 - **Google Gemini 1M 上下文与 Antigravity 生态**：
   - [Gemini Pro 20 刀 iOS 官方独享直充（¥108.13）](https://www.16688.com.cn/goods/G69445694)：苹果正价通道直充本人谷歌账号，不碰低权重成品号；重度需求可选 [Gemini Ultra 5x（¥552）](https://www.16688.com.cn/goods/G59763064)。

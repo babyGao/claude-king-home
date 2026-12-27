@@ -8,7 +8,7 @@ tags: [Equity Research, DCF Valuation, NVIDIA NVDA, AI Full-Project Delivery, In
 featured: true
 authors: [克劳德大王]
 venue: 2026 Institutional Finance AI Showcase
-links: [All Field Notes|/en/blog/, ChatGPT Plus Official Top-up|https://www.16688.com.cn/goods/G82116916, Gemini Pro iOS Dedicated|https://www.16688.com.cn/goods/G69445694, Claude King · Hall 1|https://www.16688.com.cn/shop/CLAUDEKING-NO1]
+links: [All Field Notes|/en/blog/, ChatGPT Plus Official Top-up|http://47.84.241.104/sku/G82116916, Gemini Pro iOS Dedicated|https://www.16688.com.cn/goods/G69445694, Claude King · Hall 1|https://www.16688.com.cn/shop/CLAUDEKING-NO1]
 ---
 
 At any Wall Street buy-side desk or top business school, producing an **institutional-grade initiating coverage report** used to take three relentless weeks: digging through hundreds of pages of SEC 10-K/10-Q filings, separating cash from debt and strategic equity holdings, building a five-year DCF with Bear/Base/Bull cases, wiring a 5×5 WACC × terminal growth matrix, and distilling it all into an Investment Committee memo that survives partner cross-examination.
@@ -65,4 +65,4 @@ For thirty years, junior analysts spent 80% of their week copying SEC tables and
 
 *Disclaimer: Demonstration of AI-assisted full-project equity research using public SEC filings and market quotes as of December 2026. **Not investment advice.***
 
-*Need a dependable environment running Claude Code, Codex, and Gemini across long SEC filings and quantitative models? Explore official plans at **[Claude King · Hall 1](https://www.16688.com.cn/shop/CLAUDEKING-NO1)** ([ChatGPT Plus Official](https://www.16688.com.cn/goods/G82116916) · [Gemini Pro iOS](https://www.16688.com.cn/goods/G69445694) · [Dual-ISP Residential IP](https://www.16688.com.cn/goods/G67600937)). See also [10,000 t/y Distillation Column Full Design](/en/blog/gemini-distillation-error-analysis/) and [Huawei Cup National 2nd Prize](/en/blog/claude-huawei-math-modeling/).*
+*Need a dependable environment running Claude Code, Codex, and Gemini across long SEC filings and quantitative models? Explore official plans at **[Claude King · Hall 1](https://www.16688.com.cn/shop/CLAUDEKING-NO1)** ([ChatGPT Plus Official](http://47.84.241.104/sku/G82116916) · [Gemini Pro iOS](https://www.16688.com.cn/goods/G69445694) · [Dual-ISP Residential IP](https://www.16688.com.cn/goods/G67600937)). See also [10,000 t/y Distillation Column Full Design](/en/blog/gemini-distillation-error-analysis/) and [Huawei Cup National 2nd Prize](/en/blog/claude-huawei-math-modeling/).*

@@ -8,7 +8,7 @@ tags: [Chemical Engineering, Distillation Column, AI Full-Project Delivery, McCa
 featured: true
 authors: [克劳德大王]
 venue: 2026 Engineering AI Full-Project Showcase
-links: [All Field Notes|/en/blog/, ChatGPT Plus Official Top-up|https://www.16688.com.cn/goods/G82116916, Gemini Pro iOS Dedicated|https://www.16688.com.cn/goods/G69445694, Claude King · Hall 1|https://www.16688.com.cn/shop/CLAUDEKING-NO1]
+links: [All Field Notes|/en/blog/, ChatGPT Plus Official Top-up|http://47.84.241.104/sku/G82116916, Gemini Pro iOS Dedicated|https://www.16688.com.cn/goods/G69445694, Claude King · Hall 1|https://www.16688.com.cn/shop/CLAUDEKING-NO1]
 ---
 
 For decades, the classic chemical engineering undergraduate capstone — designing a **10,000 t/y continuous ethanol-water sieve-tray distillation column** — meant three straight weeks of sleepless nights: copying tables out of Perry's Handbook, stepping staircases by hand on millimeter graph paper, fighting flooding correlations, closing heat duties at 3 a.m., and binding a 40-page design report.
@@ -76,4 +76,4 @@ Just like handing a full Huawei Cup modeling competition to AI and walking away 
 
 Standing in front of a finished 14.75-meter industrial tower design, the old rulebook is unmistakably over. Engineering education spent thirty years turning students into fast human spreadsheets. Today, AI can deliver the entire spreadsheet, the plots, and the cost bill in one pass — **leaving humans to do the only job that matters: act as the chief engineer who spots the flaw, calls the stop, and signs the drawing.**
 
-*Looking for a reliable workspace running Claude Code, Codex, and Gemini side by side? Explore official options at **[Claude King · Hall 1](https://www.16688.com.cn/shop/CLAUDEKING-NO1)** ([ChatGPT Plus Official](https://www.16688.com.cn/goods/G82116916) · [Gemini Pro iOS](https://www.16688.com.cn/goods/G69445694) · [Dual-ISP Residential IP](https://www.16688.com.cn/goods/G67600937)). Also read [Huawei Cup National 2nd Prize](/en/blog/claude-huawei-math-modeling/) and [Kaggle Bronze Pipeline](/en/blog/claude-kaggle-bronze/).*
+*Looking for a reliable workspace running Claude Code, Codex, and Gemini side by side? Explore official options at **[Claude King · Hall 1](https://www.16688.com.cn/shop/CLAUDEKING-NO1)** ([ChatGPT Plus Official](http://47.84.241.104/sku/G82116916) · [Gemini Pro iOS](https://www.16688.com.cn/goods/G69445694) · [Dual-ISP Residential IP](https://www.16688.com.cn/goods/G67600937)). Also read [Huawei Cup National 2nd Prize](/en/blog/claude-huawei-math-modeling/) and [Kaggle Bronze Pipeline](/en/blog/claude-kaggle-bronze/).*

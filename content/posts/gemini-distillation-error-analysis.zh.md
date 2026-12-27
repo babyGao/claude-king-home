@@ -8,7 +8,7 @@ tags: [化工原理, 课程设计, 精馏塔, AI全流程交付, McCabe-Thiele, 
 featured: true
 authors: [克劳德大王]
 venue: 2026 高校工科 AI 整案交付实录
-links: [查看全部实战文章|/zh/blog/, ChatGPT Plus 官方直充|https://www.16688.com.cn/goods/G82116916, Gemini Pro iOS 独享直充|https://www.16688.com.cn/goods/G69445694, 克劳德大王 · 一号馆|https://www.16688.com.cn/shop/CLAUDEKING-NO1]
+links: [查看全部实战文章|/zh/blog/, ChatGPT Plus 官方直充|http://47.84.241.104/sku/G82116916, Gemini Pro iOS 独享直充|https://www.16688.com.cn/goods/G69445694, 克劳德大王 · 一号馆|https://www.16688.com.cn/shop/CLAUDEKING-NO1]
 ---
 
 在任何一所工科高校，**《化工原理》课程设计**都是一场集体渡劫。
@@ -98,4 +98,4 @@ links: [查看全部实战文章|/zh/blog/, ChatGPT Plus 官方直充|https://ww
 
 以前，三周通宵是在训练一个学生变成**更耐熬的人肉计算器和毫米坐标纸画图机**；从今天开始，整份课程设计、整套财务估值报告、整个全栈工程系统，都可以**完整地交给 AI 跑完并直接端上桌面**。真正拉开人与人差距的，只剩下一件事——**你敢不敢把自己从“拧螺丝的苦力席位”，挪到那个能一眼看破假象、叫停三次偏航、最后在图纸上签字拍板的总工程师席位上。**
 
-*本文全程计算基于 Perry/NIST 101.3 kPa 实测物性数据与标准化工设计关联式独立核验完成。如果你也想配一套能稳定承接 **Claude Code / Codex 跑全案工程 + Gemini 吞长文献** 的主力环境，可直接前往 **[克劳德大王 · 一号馆](https://www.16688.com.cn/shop/CLAUDEKING-NO1)** 按需查看在架官方通道方案（[ChatGPT Plus 官方直充](https://www.16688.com.cn/goods/G82116916) · [Gemini Pro iOS 独享直充](https://www.16688.com.cn/goods/G69445694) · [原生双 ISP 静态住宅 IP](https://www.16688.com.cn/goods/G67600937)）。更多全案交付实录见[《华为杯数模国二》](/zh/blog/claude-huawei-math-modeling/)与[《Kaggle 铜牌流水线》](/zh/blog/claude-kaggle-bronze/)。*
+*本文全程计算基于 Perry/NIST 101.3 kPa 实测物性数据与标准化工设计关联式独立核验完成。如果你也想配一套能稳定承接 **Claude Code / Codex 跑全案工程 + Gemini 吞长文献** 的主力环境，可直接前往 **[克劳德大王 · 一号馆](https://www.16688.com.cn/shop/CLAUDEKING-NO1)** 按需查看在架官方通道方案（[ChatGPT Plus 官方直充](http://47.84.241.104/sku/G82116916) · [Gemini Pro iOS 独享直充](https://www.16688.com.cn/goods/G69445694) · [原生双 ISP 静态住宅 IP](https://www.16688.com.cn/goods/G67600937)）。更多全案交付实录见[《华为杯数模国二》](/zh/blog/claude-huawei-math-modeling/)与[《Kaggle 铜牌流水线》](/zh/blog/claude-kaggle-bronze/)。*
