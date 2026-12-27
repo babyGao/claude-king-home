@@ -1,8 +1,8 @@
 ---
-title: "Zero-Editor Code-to-Film: Directing 3D & Ink-Wash Short Films as a Deterministic Function render(t)"
+title: "Zero-Editor Code-to-Film: 3D & Ink-Wash Shorts"
 date: 2026-12-25
 category: AI Engineering
-summary: "No Premiere, no diffusion video lottery, no stock footage — how we handed storyboards to a coding agent to render a 30s 3D macro culinary film and a 60s ink-wash / 3D dual-edition film purely via timeline.js, headless Chrome, Karplus-Strong synthesis, and ffmpeg (-14 LUFS) with 0ms AV drift."
+summary: "No Premiere, no diffusion video lottery, no stock footage — a coding agent rendered 3D and ink-wash short films via timeline.js, headless Chrome, and ffmpeg."
 cover: /posts/ai-code-to-film-pipeline/01_hero_code_film.jpg
 tags: [Code-to-Film, Three.js, Canvas2D, Claude Code, Deterministic Rendering, ffmpeg]
 featured: true
