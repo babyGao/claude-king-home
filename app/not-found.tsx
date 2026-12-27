@@ -33,7 +33,7 @@ export default function NotFound() {
           <Link href={localePath("en", "blog")}>Browse all articles</Link>
         </p>
         <p className="not-found-contact">
-          <a href={identity.shopUrl} target="_blank" rel="noreferrer noopener">
+          <a href={identity.shopUrl} target="_blank" rel="noopener">
             {identity.shopName[DEFAULT_LOCALE]}
           </a>
         </p>

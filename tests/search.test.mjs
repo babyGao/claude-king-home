@@ -59,3 +59,14 @@ test("fonts alone do not trigger IndexNow but title and body changes do", () => 
   assert.deepEqual(delta(version(page), version(page.replace("Example","New"))), [home]);
   assert.deepEqual(delta(version(page), version(page.replace("Original","Revised"))), [home]);
 });
+
+test("exported pages inject attribution script and preserve Referer on 16688 links", async () => {
+  const html = await readFile("out/zh/index.html", "utf8");
+  assert.match(html, /data-analytics="attribution"/);
+  assert.match(html, /data-analytics="clarity"/);
+  const shopAnchors = [...html.matchAll(/<a\b[^>]*16688\.com\.cn[^>]*>/gi)].map(m => m[0]);
+  assert.ok(shopAnchors.length > 0, "expected 16688 outbound links on homepage");
+  for (const tag of shopAnchors) {
+    assert.doesNotMatch(tag, /\brel="[^"]*noreferrer/i, "16688 link must not strip Referer: " + tag);
+  }
+});

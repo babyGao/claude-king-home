@@ -19,7 +19,7 @@ export function ProductCard({
         className="entry-card-cover"
         href={item.url}
         target="_blank"
-        rel="noreferrer noopener"
+        rel="noopener"
         tabIndex={-1}
         aria-hidden="true"
         data-umami-event="click-product"
@@ -34,7 +34,7 @@ export function ProductCard({
           <a
             href={item.url}
             target="_blank"
-            rel="noreferrer noopener"
+            rel="noopener"
             data-umami-event="click-product"
             data-umami-event-product={item.slug}
             data-umami-event-placement="home-card-title"
@@ -47,7 +47,7 @@ export function ProductCard({
           className="inline-link"
           href={item.url}
           target="_blank"
-          rel="noreferrer noopener"
+          rel="noopener"
           data-umami-event="click-product"
           data-umami-event-product={item.slug}
           data-umami-event-placement="home-card-highlight"
@@ -72,7 +72,7 @@ export function ProductCard({
         className="button button-dark"
         href={item.url}
         target="_blank"
-        rel="noreferrer noopener"
+        rel="noopener"
         data-umami-event="click-product"
         data-umami-event-product={item.slug}
         data-umami-event-placement="home-card-cta"

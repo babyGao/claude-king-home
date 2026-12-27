@@ -99,7 +99,7 @@ export function ArticleView({
           className="button button-dark"
           href={identity.shopUrl}
           target="_blank"
-          rel="noreferrer noopener"
+          rel="noopener"
           data-umami-event="click-shop"
           data-umami-event-placement="article-callout"
           data-umami-event-article={entry.slug}
@@ -129,7 +129,7 @@ export function ArticleView({
                 <a
                   href={link.url}
                   target="_blank"
-                  rel="noreferrer noopener"
+                  rel={/^https?:\/\/([^/]*\.)?16688\.com\.cn\b/i.test(link.url) ? "noopener" : "noreferrer noopener"}
                   data-umami-event="click-article-link"
                   data-umami-event-article={entry.slug}
                   data-umami-event-url={link.url}

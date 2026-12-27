@@ -43,7 +43,7 @@ export function SiteHeader({
             className="button button-primary"
             href={identity.shopUrl}
             target="_blank"
-            rel="noreferrer noopener"
+            rel="noopener"
             data-umami-event="click-shop"
             data-umami-event-placement="header-cta"
           >

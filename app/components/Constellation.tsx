@@ -101,7 +101,7 @@ export function Constellation({ lang }: { lang: Locale }) {
           className="button button-light"
           href={identity.shopUrl}
           target="_blank"
-          rel="noreferrer noopener"
+          rel="noopener"
           data-umami-event="click-shop"
           data-umami-event-placement="home-spark"
         >

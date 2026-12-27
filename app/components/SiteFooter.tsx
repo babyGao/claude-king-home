@@ -32,7 +32,7 @@ export function SiteFooter({ lang, layout = "columns" }: { lang: Locale; layout?
             <a
               href={identity.shopUrl}
               target="_blank"
-              rel="noreferrer noopener"
+              rel="noopener"
               data-umami-event="click-shop"
               data-umami-event-placement="footer-compact"
             >
@@ -66,7 +66,7 @@ export function SiteFooter({ lang, layout = "columns" }: { lang: Locale; layout?
                     <a
                       href={link.url}
                       target="_blank"
-                      rel="noreferrer noopener"
+                      rel="noopener"
                       data-umami-event="click-footer-link"
                       data-umami-event-url={link.url}
                     >

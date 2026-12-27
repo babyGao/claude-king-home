@@ -321,6 +321,7 @@ export const analytics = {
   umamiWebsiteId: "",
   umamiScriptUrl: "https://cloud.umami.is/script.js",
   clarityProjectId: "zy08w94tgm",
+  ga4MeasurementId: "",
   cloudflareBeaconToken: "",
   googleSiteVerification: "CrodkKr9ulCTMijf9tPDCs_aywSMeB2KlYOS9T-_958",
   bingSiteVerification: "",

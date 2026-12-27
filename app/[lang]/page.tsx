@@ -92,7 +92,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
                 className="button button-dark"
                 href={identity.shopUrl}
                 target="_blank"
-                rel="noreferrer noopener"
+                rel="noopener"
                 data-umami-event="click-shop"
                 data-umami-event-placement="home-about"
               >
@@ -151,7 +151,7 @@ function SectionHead({
           className="inline-link"
           href={href}
           target="_blank"
-          rel="noreferrer noopener"
+          rel="noopener"
           data-umami-event={umamiEvent}
           data-umami-event-placement={umamiPlacement}
         >
