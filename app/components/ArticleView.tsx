@@ -28,12 +28,12 @@ export function ArticleView({
   next: EntryListItem | null;
 }) {
   const meta = buildMeta(entry, lang);
-  // Hand-picked connections between field notes. Hide removed and adjacent entries.
+  // Hand-picked connections between active field notes. Hide removed and adjacent entries.
   const paths = [
     ["claude-huawei-math-modeling", "gemini-distillation-error-analysis", "claude-kaggle-bronze"],
-    ["claude-kaggle-bronze", "claude-nvda-equity-research-memo", "orchestrating-parallel-research"],
-    ["big3-models-2026-review", "tibo-christmas-codex-big3-sprint", "ai-code-to-film-pipeline"],
-    ["ai-code-to-film-pipeline", "sketch-tech-illustration", "technical-writer"],
+    ["claude-kaggle-bronze", "claude-nvda-equity-research-memo", "tibo-christmas-codex-big3-sprint"],
+    ["big3-models-2026-review", "tibo-christmas-codex-big3-sprint", "claude-antiban-residential-ip"],
+    ["ai-code-to-film-pipeline", "claude-antiban-residential-ip", "big3-models-2026-review"],
   ];
   const targets = new Set(paths.filter(group => group.includes(entry.slug)).flat());
   const related = getEntries(entry.collection, lang).filter(item =>
@@ -129,7 +129,7 @@ export function ArticleView({
                 <a
                   href={link.url}
                   target="_blank"
-                  rel={/^https?:\/\/([^/]*\.)?16688\.com\.cn\b/i.test(link.url) ? "noopener" : "noreferrer noopener"}
+                  rel={/^https?:\/\/(?:([^/]*\.)?16688\.com\.cn|47\.84\.241\.104\/sku\/)\b/i.test(link.url) ? "noopener" : "noreferrer noopener"}
                   data-umami-event="click-article-link"
                   data-umami-event-article={entry.slug}
                   data-umami-event-url={link.url}

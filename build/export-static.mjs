@@ -176,7 +176,7 @@ function buildHeadInjections(cfg) {
   // First-party attribution: preserve affiliate ?source=, otherwise tag 16688 outbound links as web-<ch>-<slug>
   // and emit Clarity/GA4 custom events on shop/product clicks.
   tags.push(
-    `<script type="text/javascript" data-analytics="attribution">(function(){var d=document,l=location,ss;try{ss=sessionStorage;}catch(e){}var q=new URLSearchParams(l.search);var inc=(q.get("source")||"").trim();var aff=inc&&!/^web-/i.test(inc)?inc:(ss&&ss.getItem("ck_aff"))||"";if(aff&&ss)try{ss.setItem("ck_aff",aff);}catch(e){}function slugOf(p){var m=p.match(/\\/(?:zh|en)\\/blog\\/([^/]+)\\/?$/);if(m)return m[1].toLowerCase().replace(/^(?:claude|gemini)-/,"").replace(/[^a-z0-9-]+/g,"").slice(0,20)||"post";return /\\/blog\\/?$/.test(p)?"blog":"home";}function chanOf(r,qs){var u=(qs.get("utm_source")||"").toLowerCase();if(qs.has("qq_aio_chat_type")||u==="qq")return "qq";var s=(u||r||"").toLowerCase();if(!s)return "d";if(s.indexOf("google.")>-1||s==="google")return "g";if(s.indexOf("bing.")>-1||s==="bing")return "b";if(s.indexOf("51cto.com")>-1||s==="51cto")return "51";if(s.indexOf("juejin.cn")>-1||s==="juejin")return "jj";if(s.indexOf("cnblogs.com")>-1||s==="cnblogs")return "cn";if(s.indexOf("github.com")>-1||s==="github")return "gh";if(s.indexOf("zhihu.com")>-1||s==="zhihu")return "zh";if(s.indexOf("baidu.com")>-1||s==="baidu")return "bd";if(s.indexOf("qq.com")>-1||s.indexOf("qzone")>-1)return "qq";if(s.indexOf(l.host)>-1)return "";return "ref";}var curSlug=slugOf(l.pathname);var web=(ss&&ss.getItem("ck_web"))||"";var ch=chanOf(d.referrer||"",q);if(!web||(ch&&ch!=="d")){web="web-"+(ch||"d")+"-"+curSlug;if(ss)try{ss.setItem("ck_web",web);}catch(e){}}var src=aff||web;function tag(k,v){try{if(typeof window.clarity==="function")window.clarity("set",k,v);}catch(e){}}function evt(n,p){try{if(typeof window.clarity==="function")window.clarity("event",n);}catch(e){}try{if(typeof window.gtag==="function")window.gtag("event",n,p||{});}catch(e){}}tag("entry_source",src);tag("entry_page",curSlug);function decorate(a){if(!a||!a.href)return;try{var u=new URL(a.href,l.href);if(!/(^|\\.)16688\\.com\\.cn$/i.test(u.hostname))return;if(!u.searchParams.has("source")&&src)u.searchParams.set("source",src);a.href=u.toString();}catch(e){}}function scan(){var ls=d.querySelectorAll('a[href*="16688.com.cn"]');for(var i=0;i<ls.length;i++)decorate(ls[i]);}if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",scan);else scan();d.addEventListener("click",function(ev){var a=ev.target&&ev.target.closest?ev.target.closest("a[href]"):null;if(!a)return;decorate(a);if(/(^|\\.)16688\\.com\\.cn$/i.test(a.hostname||"")){var en=a.getAttribute("data-umami-event")||"click_shop";var sku=(a.pathname.match(/\\/goods\\/(G\\d+)/i)||[])[1]||"shop";tag("outbound_sku",sku);tag("outbound_source",src);evt(en,{source:src,sku:sku,page:curSlug,placement:a.getAttribute("data-umami-event-placement")||"body"});}},true);})();</script>`,
+    `<script type="text/javascript" data-analytics="attribution">(function(){var d=document,l=location,ss;try{ss=sessionStorage;}catch(e){}var q=new URLSearchParams(l.search);var inc=(q.get("source")||"").trim();var aff=inc&&!/^web-/i.test(inc)?inc:(ss&&ss.getItem("ck_aff"))||"";if(aff&&ss)try{ss.setItem("ck_aff",aff);}catch(e){}function slugOf(p){var m=p.match(/\\/(?:zh|en)\\/blog\\/([^/]+)\\/?$/);if(m)return m[1].toLowerCase().replace(/^(?:claude|gemini)-/,"").replace(/[^a-z0-9-]+/g,"").slice(0,20)||"post";return /\\/blog\\/?$/.test(p)?"blog":"home";}function chanOf(r,qs){var u=(qs.get("utm_source")||"").toLowerCase();if(qs.has("qq_aio_chat_type")||u==="qq")return "qq";var s=(u||r||"").toLowerCase();if(!s)return "d";if(s.indexOf("google.")>-1||s==="google")return "g";if(s.indexOf("bing.")>-1||s==="bing")return "b";if(s.indexOf("51cto.com")>-1||s==="51cto")return "51";if(s.indexOf("juejin.cn")>-1||s==="juejin")return "jj";if(s.indexOf("cnblogs.com")>-1||s==="cnblogs")return "cn";if(s.indexOf("github.com")>-1||s==="github")return "gh";if(s.indexOf("zhihu.com")>-1||s==="zhihu")return "zh";if(s.indexOf("baidu.com")>-1||s==="baidu")return "bd";if(s.indexOf("qq.com")>-1||s.indexOf("qzone")>-1)return "qq";if(s.indexOf(l.host)>-1)return "";return "ref";}var curSlug=slugOf(l.pathname);var web=(ss&&ss.getItem("ck_web"))||"";var ch=chanOf(d.referrer||"",q);if(!web||(ch&&ch!=="d")){web="web-"+(ch||"d")+"-"+curSlug;if(ss)try{ss.setItem("ck_web",web);}catch(e){}}var src=aff||web;function tag(k,v){try{if(typeof window.clarity==="function")window.clarity("set",k,v);}catch(e){}}function evt(n,p){try{if(typeof window.clarity==="function")window.clarity("event",n);}catch(e){}try{if(typeof window.gtag==="function")window.gtag("event",n,p||{});}catch(e){}}tag("entry_source",src);tag("entry_page",curSlug);function isShop(u){return /(^|\\.)16688\\.com\\.cn$/i.test(u.hostname)||(u.hostname==="47.84.241.104"&&/^\\/sku\\//i.test(u.pathname));}function decorate(a){if(!a||!a.href)return;try{var u=new URL(a.href,l.href);if(!isShop(u))return;if(!u.searchParams.has("source")&&src)u.searchParams.set("source",src);a.href=u.toString();}catch(e){}}function scan(){var ls=d.querySelectorAll('a[href*="16688.com.cn"],a[href*="/sku/"]');for(var i=0;i<ls.length;i++)decorate(ls[i]);}if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",scan);else scan();d.addEventListener("click",function(ev){var a=ev.target&&ev.target.closest?ev.target.closest("a[href]"):null;if(!a)return;decorate(a);try{var u=new URL(a.href,l.href);if(isShop(u)){var en=a.getAttribute("data-umami-event")||"click_shop";var sku=(u.pathname.match(/\\/(?:goods|sku)\\/([^/]+)/i)||[])[1]||"shop";tag("outbound_sku",sku);tag("outbound_source",src);evt(en,{source:src,sku:sku,page:curSlug,placement:a.getAttribute("data-umami-event-placement")||"body"});}}catch(e){}},true);})();</script>`,
   );
 
   return tags.join("\n");
@@ -354,7 +354,7 @@ while (queue.length) {
   rendered.push(pathname);
 }
 
-// 2. 根路径：静态托管没法读 Accept-Language，改成干净重定向至 /zh/（严禁放 noindex，否则会阻断根路径权重向 /zh/ 传递并触发 Google/Bing 信号冲突）
+// 2. 根路径：统一干净重定向至 /zh/（严禁放 noindex，严禁按 navigator.language 强踢 Googlebot/Bingbot 去 /en/ 造成 canonical 冲突）
 const zhHref = `${BASE_PATH}/zh/`;
 const enHref = `${BASE_PATH}/en/`;
 const rootCanonical = FULL_SITE_URL ? `${FULL_SITE_URL}/zh/` : zhHref;
@@ -373,10 +373,6 @@ ${verificationInjection}
 <link rel="alternate" hreflang="en" href="${escapeAttr(FULL_SITE_URL ? `${FULL_SITE_URL}/en/` : enHref)}">
 <link rel="alternate" hreflang="x-default" href="${escapeAttr(rootCanonical)}">
 <meta http-equiv="refresh" content="0; url=${escapeAttr(zhHref)}">
-<script>
-  var target = /^zh\\b/i.test(navigator.language || "") ? ${JSON.stringify(zhHref)} : ${JSON.stringify(enHref)};
-  location.replace(target);
-</script>
 </head>
 <body>
 <h1>克劳德大王 · AI 实战方法论与整案交付</h1>
@@ -386,6 +382,46 @@ ${verificationInjection}
 `,
   "utf8",
 );
+
+// 2.5 历史高访问旧路由静态跳转（消除已知 404，保留权重流向，不写入 sitemap.xml）
+const LEGACY_REDIRECTS = [
+  {
+    from: "/zh/blog/claude-rent-commute-calculator",
+    to: "/zh/blog/claude-nvda-equity-research-memo",
+    lang: "zh-CN",
+    title: "页面已迁移至：英伟达机构级深度研报与 DCF 估值全案 | 克劳德大王",
+    linkText: "前往新版实战文章：英伟达深度研报与 DCF 估值全案",
+  },
+  {
+    from: "/en/blog/claude-rent-commute-calculator",
+    to: "/en/blog/claude-nvda-equity-research-memo",
+    lang: "en",
+    title: "Moved: NVIDIA Institutional Equity Research Memo & DCF | Claude King",
+    linkText: "Continue to the updated flagship case study",
+  },
+];
+for (const redir of LEGACY_REDIRECTS) {
+  const destHref = `${BASE_PATH}${redir.to}/`;
+  const destAbs = `${SITEMAP_BASE_URL}${redir.to}/`;
+  await writePage(
+    redir.from,
+    `<!doctype html>
+<html lang="${redir.lang}">
+<head>
+<meta charset="utf-8">
+<title>${escapeAttr(redir.title)}</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="${escapeAttr(destAbs)}">
+<meta http-equiv="refresh" content="0; url=${escapeAttr(destHref)}">
+<script>location.replace(${JSON.stringify(destHref)});</script>
+</head>
+<body>
+<p><a href="${escapeAttr(destHref)}">${escapeAttr(redir.linkText)}</a></p>
+</body>
+</html>
+`,
+  );
+}
 
 // 3. 404：GitHub Pages 找不到路径时会发这个文件
 const notFound = await render("/zh/__definitely_missing__");

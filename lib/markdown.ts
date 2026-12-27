@@ -99,7 +99,7 @@ function renderInline(source: string): string {
   text = text.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label: string, href: string) => {
     const url = safeUrl(href);
     const external = /^https?:/i.test(url);
-    const isOwnShop = /^https?:\/\/([^/]*\.)?16688\.com\.cn\b/i.test(url);
+    const isOwnShop = /^https?:\/\/(?:([^/]*\.)?16688\.com\.cn\b|47\.84\.241\.104\/sku\/)/i.test(url);
     const attrs = external ? (isOwnShop ? ' target="_blank" rel="noopener"' : ' target="_blank" rel="noreferrer noopener"') : "";
     return `<a href="${url}"${attrs}>${label}</a>`;
   });

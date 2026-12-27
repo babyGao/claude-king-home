@@ -6,6 +6,7 @@ summary: Using Playwright CLI for browser interactions, state inspection, and sc
 cover: /art/post-visual-glass.jpg
 tags: [Claude Code, Skills]
 featured: false
+draft: true
 authors: [Claude King]
 links: [Claude King · No. 1 Shop|https://www.16688.com.cn/shop/CLAUDEKING-NO1, Original article (Chinese)|https://www.cnblogs.com/zelingao/p/21224808]
 ---

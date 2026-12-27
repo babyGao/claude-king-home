@@ -6,6 +6,7 @@ summary: Structuring documentation around reader needs, information hierarchy, a
 cover: /art/post-technical-letters.jpg
 tags: [Claude Code, Skills]
 featured: false
+draft: true
 authors: [Claude King]
 links: [Claude King · No. 1 Shop|https://www.16688.com.cn/shop/CLAUDEKING-NO1, Original article (Chinese)|https://www.cnblogs.com/zelingao/p/21224811]
 ---

@@ -6,6 +6,7 @@ summary: 通过 Playwright CLI 执行浏览器交互、检查页面状态并获�
 cover: /art/post-visual-glass.jpg
 tags: [Claude Code, Skills]
 featured: false
+draft: true
 authors: [克劳德大王]
 links: [克劳德大王 · 一号馆|https://www.16688.com.cn/shop/CLAUDEKING-NO1, 博客园原文|https://www.cnblogs.com/zelingao/p/21224808]
 ---

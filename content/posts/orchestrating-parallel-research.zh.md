@@ -6,6 +6,7 @@ summary: 通过任务拆分、工作区隔离、任务分发与进度观测，�
 cover: /art/post-parallel-geometry.jpg
 tags: [Claude Code, Skills]
 featured: false
+draft: true
 authors: [克劳德大王]
 links: [克劳德大王 · 一号馆|https://www.16688.com.cn/shop/CLAUDEKING-NO1, 博客园原文|https://www.cnblogs.com/zelingao/p/21224810]
 ---

@@ -8,7 +8,7 @@ tags: [Claude, Residential IP, Dual-ISP, Anti-Ban, Network Isolation]
 featured: true
 authors: [Claude King]
 venue: Late-2026 AI Infrastructure Field Notes
-links: [Flagship Dual-ISP + Dedicated Route (¥89)|https://www.16688.com.cn/goods/G67600937, Pro Raw Dual-ISP IP Only (¥59)|https://www.16688.com.cn/goods/G60175346, Claude King No. 1 Shop|https://www.16688.com.cn/shop/CLAUDEKING-NO1]
+links: [Dual-ISP Static Residential IP (Active Tier)|http://47.84.241.104/sku/residential-ip, Pro Raw Dual-ISP IP Only (¥59)|https://www.16688.com.cn/goods/G60175346, Claude King No. 1 Shop|https://www.16688.com.cn/shop/CLAUDEKING-NO1]
 ---
 
 In mid-December 2026, right as Anthropic shipped **Claude Opus 5.6 and Sonnet 5.6**, `r/ClaudeAI` lit up with yet another enforcement wave. While Claude remains unmatched for complex engineering and coding loops, heavy users keep running into the same harsh reality: **one noisy network hop can wipe out an entire cluster of flagship accounts in days.**
@@ -38,7 +38,7 @@ High-trust benchmarks—such as US native residential home-broadband VDS plans p
 Native overseas home broadband is built for local residents, not direct long-haul routing from mainland China. That creates a clean trade-off:
 
 - **Pro Raw IP Tier (¥59 / 30 days — [G60175346](https://www.16688.com.cn/goods/G60175346))**: Delivers a dedicated dual-ISP residential SOCKS5/HTTP credential only. Direct use fits fingerprint browsers (AdsPower / BitBrowser); local desktop usage requires manually configuring a chained proxy (`dialer-proxy` over an upstream transit route, IPv6 off, remote DNS). Not recommended for beginners.
-- **Flagship Pre-Routed Dedicated Tier (¥89 / 30 days — [G67600937](https://www.16688.com.cn/goods/G67600937))**: Pairs the exact same ultra-clean native dual-ISP static residential egress with an optimized high-speed transit route out of the box—matching ¥169-class residential cleanliness at nearly half the cost, with one-click client import and full fingerprint-browser compatibility. *(Note: Many native residential carriers disable ICMP/ping by policy; evaluate via TCP latency and real app connections.)*
+- **Flagship Pre-Routed Dedicated Tier (¥89 / 30 days — subject to live stock, [check active residential IP catalog](http://47.84.241.104/sku/residential-ip))**: Pairs the exact same ultra-clean native dual-ISP static residential egress with an optimized high-speed transit route out of the box—matching ¥169-class residential cleanliness at nearly half the cost, with one-click client import and full fingerprint-browser compatibility. *(Note: Many native residential carriers disable ICMP/ping by policy; evaluate via TCP latency and real app connections.)*
 
 ## 4. The Final Safeguard: One Account, One Profile, One Static IP
 

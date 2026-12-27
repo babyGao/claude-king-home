@@ -8,7 +8,7 @@ tags: [Tibo, Codex额度重置, ChatGPT Plus, GPT-6.3 Astra, Claude 5.6, Gemini 
 featured: true
 authors: [克劳德大王]
 venue: 2026 圣诞周 AI 开发者算力冲刺实录
-links: [ChatGPT Plus 官方直充|http://47.84.241.104/sku/G82116916, Gemini Pro iOS 直充|https://www.16688.com.cn/goods/G69445694, 双ISP静态住宅IP|https://www.16688.com.cn/goods/G67600937, 克劳德大王 · 一号馆|https://www.16688.com.cn/shop/CLAUDEKING-NO1]
+links: [ChatGPT Plus 官方直充|http://47.84.241.104/sku/G82116916, Gemini Pro iOS 直充|https://www.16688.com.cn/goods/G69445694, 双ISP静态住宅IP|http://47.84.241.104/sku/residential-ip, 克劳德大王 · 一号馆|https://www.16688.com.cn/shop/CLAUDEKING-NO1]
 ---
 
 圣诞节这周，AI 编程圈直接被一条回复点燃了。
@@ -102,6 +102,6 @@ links: [ChatGPT Plus 官方直充|http://47.84.241.104/sku/G82116916, Gemini Pro
 - **Google Gemini 1M 上下文与 Antigravity 生态**：
   - [Gemini Pro 20 刀 iOS 官方独享直充（¥108.13）](https://www.16688.com.cn/goods/G69445694)：苹果正价通道直充本人谷歌账号，不碰低权重成品号；重度需求可选 [Gemini Ultra 5x（¥552）](https://www.16688.com.cn/goods/G59763064)。
 - **Claude 2x 防封保号纯净出口**：
-  - [原生双 ISP 静态住宅 IP（¥89 包专线旗舰版）](https://www.16688.com.cn/goods/G67600937) 一键导入直用，或 [¥59 纯 IP 专业版](https://www.16688.com.cn/goods/G60175346) 搭配指纹浏览器——详细排障与链式思路可对照本站实测[《Claude“封号斗罗”避坑与双 ISP 住宅 IP 选型》](/zh/blog/claude-antiban-residential-ip/)。
+  - [原生双 ISP 静态住宅 IP（¥59 纯 IP 现货直达）](http://47.84.241.104/sku/residential-ip) 搭配指纹浏览器或链式代理（包专线档以店内实时库存为准）——详细排障与链式思路可对照本站实测[《Claude“封号斗罗”避坑与双 ISP 住宅 IP 选型》](/zh/blog/claude-antiban-residential-ip/)。
 
 延伸阅读：[《2026 年底御三家硬核横评》](/zh/blog/big3-models-2026-review/) · [《零剪辑纯代码拍短片 render(t) 实战》](/zh/blog/ai-code-to-film-pipeline/)。祝各位圣诞冲刺愉快，一口气清仓年底所有积压工程！

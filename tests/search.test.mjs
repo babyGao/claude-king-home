@@ -60,13 +60,35 @@ test("fonts alone do not trigger IndexNow but title and body changes do", () => 
   assert.deepEqual(delta(version(page), version(page.replace("Original","Revised"))), [home]);
 });
 
-test("exported pages inject attribution script and preserve Referer on 16688 links", async () => {
+test("exported pages inject attribution script and preserve Referer on shop & /sku/ links", async () => {
   const html = await readFile("out/zh/index.html", "utf8");
   assert.match(html, /data-analytics="attribution"/);
+  assert.match(html, /47\.84\.241\.104/);
   assert.match(html, /data-analytics="clarity"/);
-  const shopAnchors = [...html.matchAll(/<a\b[^>]*16688\.com\.cn[^>]*>/gi)].map(m => m[0]);
-  assert.ok(shopAnchors.length > 0, "expected 16688 outbound links on homepage");
+  const shopAnchors = [...html.matchAll(/<a\b[^>]*(?:16688\.com\.cn|47\.84\.241\.104\/sku\/)[^>]*>/gi)].map(m => m[0]);
+  assert.ok(shopAnchors.length > 0, "expected shop or /sku/ outbound links on homepage");
   for (const tag of shopAnchors) {
-    assert.doesNotMatch(tag, /\brel="[^"]*noreferrer/i, "16688 link must not strip Referer: " + tag);
+    assert.doesNotMatch(tag, /\brel="[^"]*noreferrer/i, "shop link must not strip Referer: " + tag);
+  }
+});
+
+test("root index has no navigator.language conflict, legacy 404 redirects, thin stubs excluded, and zero dead G67600937", async () => {
+  const rootHtml = await readFile("out/index.html", "utf8");
+  assert.doesNotMatch(rootHtml, /navigator\.language/);
+  assert.match(rootHtml, /rel="canonical"[^>]*\/zh\//);
+
+  const legacyZh = await readFile("out/zh/blog/claude-rent-commute-calculator/index.html", "utf8");
+  assert.match(legacyZh, /noindex,\s*follow/i);
+  assert.match(legacyZh, /claude-nvda-equity-research-memo\//);
+
+  const sitemap = await readFile("out/sitemap.xml", "utf8");
+  for (const stub of ["orchestrating-parallel-research", "playwright-cli", "sketch-tech-illustration", "technical-writer"]) {
+    assert.doesNotMatch(sitemap, new RegExp(stub), "thin stub must not be in sitemap: " + stub);
+  }
+
+  const manifest = JSON.parse(await readFile("out/search-manifest.json", "utf8"));
+  for (const url of Object.keys(manifest.hashes)) {
+    const pageHtml = await readFile("out" + url.slice(manifest.base.length) + "index.html", "utf8");
+    assert.doesNotMatch(pageHtml, /G67600937/, "dead SKU G67600937 found in " + url);
   }
 });

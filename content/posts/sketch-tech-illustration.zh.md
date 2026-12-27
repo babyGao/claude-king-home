@@ -5,7 +5,8 @@ category: 视觉表达
 summary: 将配色、笔触、构图与审查标准组织为可复用的风格规范，支持技术插画、演示文稿和连续分镜的视觉一致性。
 cover: /art/img.png
 tags: [Claude Code, Skills]
-featured: true
+featured: false
+draft: true
 authors: [克劳德大王]
 links: [克劳德大王 · 一号馆|https://www.16688.com.cn/shop/CLAUDEKING-NO1, 博客园原文|https://www.cnblogs.com/zelingao/p/21841129]
 ---

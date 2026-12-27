@@ -5,7 +5,8 @@ category: Visual communication
 summary: A reusable guide to color, linework, composition, and review for consistent technical illustrations, presentations, and storyboards.
 cover: /art/img.png
 tags: [Claude Code, Skills]
-featured: true
+featured: false
+draft: true
 authors: [Claude King]
 links: [Claude King · No. 1 Shop|https://www.16688.com.cn/shop/CLAUDEKING-NO1, Original article (Chinese)|https://www.cnblogs.com/zelingao/p/21841129]
 ---
