@@ -27,6 +27,13 @@ export async function generateMetadata({
   return {
     title: blogPage.title[lang],
     description: blogPage.lead[lang],
+    openGraph: {
+      type: "website",
+      title: blogPage.title[lang],
+      description: blogPage.lead[lang],
+      url: localePath(lang, "blog"),
+      images: [{ url: "/og.png" }],
+    },
     alternates: {
       canonical: localePath(lang, "blog"),
       languages: buildLanguageAlternates("blog"),

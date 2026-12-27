@@ -17,6 +17,7 @@
 /.next/
 /.vinext/
 /out/
+/build/plan.json
 
 # misc
 .DS_Store

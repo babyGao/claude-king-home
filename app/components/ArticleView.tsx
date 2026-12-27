@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Arrow } from "./Arrow";
-import { entryHref, formatDate, type Entry, type EntryListItem } from "../../lib/content";
+import { entryHref, formatDate, getEntries, type Entry, type EntryListItem } from "../../lib/content";
 import type { Locale } from "../../lib/i18n";
 import { home, identity, ui } from "../../content/site";
 
@@ -28,6 +28,18 @@ export function ArticleView({
   next: EntryListItem | null;
 }) {
   const meta = buildMeta(entry, lang);
+  // Hand-picked connections between field notes. Hide removed and adjacent entries.
+  const paths = [
+    ["claude-huawei-math-modeling", "gemini-distillation-error-analysis", "claude-kaggle-bronze"],
+    ["claude-kaggle-bronze", "claude-nvda-equity-research-memo", "orchestrating-parallel-research"],
+    ["big3-models-2026-review", "tibo-christmas-codex-big3-sprint", "ai-code-to-film-pipeline"],
+    ["ai-code-to-film-pipeline", "sketch-tech-illustration", "technical-writer"],
+  ];
+  const targets = new Set(paths.filter(group => group.includes(entry.slug)).flat());
+  const related = getEntries(entry.collection, lang).filter(item =>
+    targets.has(item.slug) && !item.isFallback &&
+    ![entry.slug, prev?.slug, next?.slug].includes(item.slug)
+  ).slice(0, 3);
 
   return (
     <article className="article">
@@ -130,6 +142,19 @@ export function ArticleView({
           </ul>
         </div>
       ) : null}
+
+      {related.length > 0 && (
+        <nav className="article-links" aria-label={lang === "zh" ? "相关实战" : "Related projects"}>
+          <h2>{lang === "zh" ? "相关实战" : "Related projects"}</h2>
+          <ul>
+            {related.map(item => (
+              <li key={item.slug}>
+                <Link href={entryHref(lang, item.collection, item.slug)}>{item.title}<Arrow /></Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
 
       <nav className="article-nav" aria-label={lang === "zh" ? "上下篇" : "Adjacent entries"}>
         <Link className="article-nav-back" href={backHref}>

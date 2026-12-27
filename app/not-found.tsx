@@ -27,6 +27,11 @@ export default function NotFound() {
             Go to homepage
           </Link>
         </p>
+        <p>
+          <Link href={localePath("zh", "blog")}>查看全部文章</Link>
+          {" · "}
+          <Link href={localePath("en", "blog")}>Browse all articles</Link>
+        </p>
         <p className="not-found-contact">
           <a href={identity.shopUrl} target="_blank" rel="noreferrer noopener">
             {identity.shopName[DEFAULT_LOCALE]}

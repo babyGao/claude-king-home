@@ -84,7 +84,7 @@ export function SiteFooter({ lang, layout = "columns" }: { lang: Locale; layout?
         <p>
           © {year} {identity.name[lang]}. {footer.rights[lang]}
         </p>
-        <p>{footer.credits[lang]}</p>
+        <p>{footer.credits[lang]} · <a href="/sitemap.xml">{lang === "zh" ? "站点地图" : "Sitemap"}</a></p>
       </div>
     </footer>
   );

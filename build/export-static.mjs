@@ -11,7 +11,7 @@
  *   3. 删掉 Next 的客户端运行时脚本，但保留 JSON-LD 结构化数据，并在导出阶段按配置注入监控脚本与站长验证 meta
  *   4. 把 /_vinext/image?url=… 改回原图地址（静态托管没有那个优化端点）
  *   5. 把 canonical / hreflang / og:url / JSON-LD 里的 localhost 改写为含子路径的正式绝对 URL
- *   6. 自动生成符合 Google Search Central 规范的 robots.txt 与带双语 xhtml:link 的 sitemap.xml
+ *   6. 自动生成符合 Google Search Central 规范的 robots.txt 与站点地图（双语关联保留在 HTML）
  *   7. 生成 / 的语言跳转页、404.html、静态资源拷贝与 .nojekyll
  *
  * 用法：
@@ -19,6 +19,8 @@
  *   PAGES_BASE_PATH=/claude-king-home SITE_URL=https://babygao.github.io node build/export-static.mjs
  */
 
+import { verifyExport } from "./search-check.mjs";
+import { execFileSync } from "node:child_process";
 import { cp, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
@@ -49,7 +51,10 @@ const FULL_SITE_URL = RAW_SITE_URL
   : "";
 
 /** sitemap.xml / robots.txt 使用的绝对站点根地址 */
-const SITEMAP_BASE_URL = FULL_SITE_URL || "https://babygao.github.io/claude-king-home";
+const SITEMAP_BASE_URL = FULL_SITE_URL || "http://localhost" + BASE_PATH;
+if (new URL(SITEMAP_BASE_URL).pathname.replace(/\/+$/, "") !== BASE_PATH) {
+  throw new Error("SITE_URL and PAGES_BASE_PATH disagree");
+}
 
 const STATIC_ASSET_EXT_RE = /\.(?:png|jpe?g|gif|svg|webp|ico|css|js|mjs|json|xml|txt|woff2?|ttf|eot|pdf|mp4|webm)$/i;
 
@@ -73,8 +78,8 @@ function normalizePageUrlsTrailingSlash(html) {
   const relRe = new RegExp(`href="(${escapeRegExp(relPrefix)}(?:zh|en)(?:/[^"#?]*)?(?:[#?][^"]*)?)"`, "g");
   out = out.replace(relRe, (_, url) => `href="${ensureTrailingSlashOnPath(url)}"`);
 
-  if (FULL_SITE_URL) {
-    const absRe = new RegExp(`(${escapeRegExp(FULL_SITE_URL)}/(?:zh|en)(?:/[^"'<\\s#?\\\\},]*)?)([#?][^"'<\\s\\\\},]*)?`, "g");
+  {
+    const absRe = new RegExp(`(${escapeRegExp(SITEMAP_BASE_URL)}/(?:zh|en)(?:/[^"'<\\s#?\\\\},]*)?)([#?][^"'<\\s\\\\},]*)?`, "g");
     out = out.replace(absRe, (_, base, suffix = "") => `${ensureTrailingSlashOnPath(base)}${suffix}`);
   }
   return out;
@@ -213,8 +218,8 @@ function transform(html) {
   if (BASE_PATH) out = addBasePath(out);
 
   // 4. canonical / hreflang / og:url / JSON-LD 里的 localhost 换成含子路径的正式绝对域名
-  if (FULL_SITE_URL) {
-    out = out.replace(/https?:\/\/localhost(?::\d+)?/g, FULL_SITE_URL);
+  {
+    out = out.replace(/https?:\/\/localhost(?::\d+)?/g, SITEMAP_BASE_URL);
   }
 
   // 4.5 静态导出页面路由统一补齐尾斜杠（与 GitHub Pages <path>/index.html 的 200 地址一致）
@@ -253,79 +258,37 @@ async function writePage(pathname, html) {
   await writeFile(path.join(dir, "index.html"), html, "utf8");
 }
 
-/** 读取文章 frontmatter 的 date，用于生成精准的 sitemap lastmod */
-async function collectPostDates() {
-  const postsDir = path.join(root, "content", "posts");
-  const dateByPath = new Map();
-  let latestDate = "";
-
-  if (!existsSync(postsDir)) return { dateByPath, latestDate };
-
-  for (const fileName of await readdir(postsDir)) {
-    const match = fileName.match(/^(.+)\.(zh|en)\.md$/i);
+// The content inventory must be independent of the link crawler.
+async function inventory() {
+  const routes = new Map([["/zh"], ["/en"], ["/zh/blog"], ["/en/blog"]]);
+  for (const file of await readdir(path.join(root, "content/posts"))) {
+    const match = file.match(/^(.+)\.(zh|en)\.md$/);
     if (!match) continue;
-    const [, slug, locale] = match;
-    const raw = await readFile(path.join(postsDir, fileName), "utf8");
-    const dateMatch = raw.match(/^date:\s*(\d{4}-\d{2}-\d{2})\s*$/m);
-    if (!dateMatch) continue;
-    const isoDate = dateMatch[1];
-    dateByPath.set(`/${locale.toLowerCase()}/blog/${slug}`, isoDate);
-    if (!latestDate || isoDate > latestDate) latestDate = isoDate;
+    const source = "content/posts/" + file;
+    const raw = await readFile(path.join(root, source), "utf8");
+    const front = raw.split(/^---\s*$/m)[1] || "";
+    if (/^draft:\s*["']?true["']?\s*$/im.test(front)) continue;
+    routes.set("/" + match[2] + "/blog/" + match[1], source);
   }
-
-  return { dateByPath, latestDate };
+  return routes;
 }
 
-/** 生成符合 Google Search Central 规范的双语 sitemap.xml */
-function buildSitemapXml(renderedPaths, dateByPath, latestDate) {
-  const uniquePaths = [...new Set(renderedPaths)].sort();
-  const pathSet = new Set(uniquePaths);
-  const fallbackDate = latestDate || new Date().toISOString().slice(0, 10);
+// Omit unknown dates. A rebuild does not change every page.
+function lastEdit(file) {
+  if (!file || !existsSync(path.join(root, ".git"))) return "";
+  return execFileSync("git", ["log", "-1", "--format=%cI", "--", file], {cwd: root, encoding: "utf8"}).trim();
+}
 
-  const urlBlocks = uniquePaths.map((pathname) => {
-    const loc = `${SITEMAP_BASE_URL}${ensureTrailingSlashOnPath(pathname)}`;
-    const lastmod = dateByPath.get(pathname) || fallbackDate;
-
-    const localeMatch = pathname.match(/^\/(zh|en)(\/.*)?$/);
-    const suffix = localeMatch ? localeMatch[2] || "" : "";
-    const zhPath = `/zh${suffix}`;
-    const enPath = `/en${suffix}`;
-
-    const alternates = [];
-    if (localeMatch) {
-      if (pathSet.has(zhPath)) {
-        alternates.push(
-          `    <xhtml:link rel="alternate" hreflang="zh-CN" href="${escapeXml(`${SITEMAP_BASE_URL}${ensureTrailingSlashOnPath(zhPath)}`)}" />`,
-        );
-      }
-      if (pathSet.has(enPath)) {
-        alternates.push(
-          `    <xhtml:link rel="alternate" hreflang="en" href="${escapeXml(`${SITEMAP_BASE_URL}${ensureTrailingSlashOnPath(enPath)}`)}" />`,
-        );
-      }
-      if (pathSet.has(zhPath)) {
-        alternates.push(
-          `    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(`${SITEMAP_BASE_URL}${ensureTrailingSlashOnPath(zhPath)}`)}" />`,
-        );
-      }
-    }
-
-    return [
-      "  <url>",
-      `    <loc>${escapeXml(loc)}</loc>`,
-      `    <lastmod>${escapeXml(lastmod)}</lastmod>`,
-      ...alternates,
-      "  </url>",
-    ].join("\n");
-  });
-
-  return [
-    '<?xml version="1.0" encoding="UTF-8"?>',
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
-    ...urlBlocks,
-    "</urlset>",
-    "",
-  ].join("\n");
+function buildSitemapXml(routes) {
+  const lines = ['<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'];
+  for (const pathname of [...routes.keys()].sort()) {
+    const loc = escapeXml(SITEMAP_BASE_URL + pathname + "/");
+    const modified = lastEdit(routes.get(pathname));
+    const date = modified ? "<lastmod>" + modified + "</lastmod>" : "";
+    lines.push("  <url><loc>" + loc + "</loc>" + date + "</url>");
+  }
+  return [...lines, "</urlset>", ""].join("\n");
 }
 
 function buildRobotsTxt() {
@@ -334,7 +297,6 @@ function buildRobotsTxt() {
     "Allow: /",
     "",
     `Sitemap: ${SITEMAP_BASE_URL}/sitemap.xml`,
-    `Sitemap: ${SITEMAP_BASE_URL}/sitemap.txt`,
     "",
   ].join("\n");
 }
@@ -372,7 +334,8 @@ while (queue.length) {
     queue.push(link);
   }
 
-  await writePage(pathname, transform(raw));
+  const lang = pathname.startsWith("/en") ? "en" : "zh-CN";
+  await writePage(pathname, transform(raw).replace(/<html lang="[^"]*"/i, '<html lang="' + lang + '"'));
   rendered.push(pathname);
 }
 
@@ -432,11 +395,11 @@ if (BASE_PATH) {
 }
 
 // 6. 自动生成 robots.txt、双语 sitemap.xml 与纯文本 sitemap.txt（规避 GSC 对 github.io XML 偶发 Couldn't fetch）
-const { dateByPath, latestDate } = await collectPostDates();
+const published = await inventory();
 await writeFile(path.join(outDir, "robots.txt"), buildRobotsTxt(), "utf8");
 await writeFile(
   path.join(outDir, "sitemap.xml"),
-  buildSitemapXml(rendered, dateByPath, latestDate),
+  buildSitemapXml(published),
   "utf8",
 );
 await writeFile(
@@ -456,7 +419,8 @@ if (process.env.PAGES_CNAME) {
 // ---------- 自检 ----------
 
 const sample = await readFile(path.join(outDir, "zh", "index.html"), "utf8");
-const problems = [];
+const problems = [...failed];
+if (!failed.length) await verifyExport(outDir, SITEMAP_BASE_URL, [...published.keys()]);
 
 const scriptTags = [...sample.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
 const unauthorizedScripts = scriptTags.filter(

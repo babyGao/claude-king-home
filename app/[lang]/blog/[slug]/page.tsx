@@ -34,6 +34,7 @@ export async function generateMetadata({
     },
     openGraph: {
       type: "article",
+      url: localePath(lang, `blog/${slug}`),
       title: found.entry.title,
       description: found.entry.summary,
       publishedTime: found.entry.date || undefined,
