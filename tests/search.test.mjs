@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { delta, send, verifyLive } from "../build/notify-indexnow.mjs";
-import { digest, inspect } from "../build/search-check.mjs";
+import { digest, inspect, contentHash } from "../build/search-check.mjs";
 
 const base = "https://example.org/site";
 const home = base + "/zh/";
@@ -50,4 +50,12 @@ test("rendered English article must be self-canonical, linked and indexable", as
     html.replace('rel="canonical"', 'rel="shortlink"'),
     html.replace("</head>",'<meta name="bingbot" content="noindex"></head>'),
   ]) assert.throws(() => inspect(bad,url,manifest.base));
+});
+
+test("fonts alone do not trigger IndexNow but title and body changes do", () => {
+  const page = '<html><head><style>abc</style><title>Example</title></head><body>Original</body></html>';
+  const version = text => ({...fixture, hashes:{[home]:digest(text)}, content:{[home]:contentHash(text)}});
+  assert.deepEqual(delta(version(page), version(page.replace("abc","xyz"))), []);
+  assert.deepEqual(delta(version(page), version(page.replace("Example","New"))), [home]);
+  assert.deepEqual(delta(version(page), version(page.replace("Original","Revised"))), [home]);
 });

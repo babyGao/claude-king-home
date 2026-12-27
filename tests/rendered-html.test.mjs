@@ -78,6 +78,7 @@ test("文章列表页两种语言都能渲染且可互相切换", async () => {
   for (const { path } of COLLECTIONS) {
     const zh = await renderHtml(`/zh/${path}`);
     assert.match(zh, /<h1[^>]*>/);
+    assert.match(zh, /<title>[^<]{15,}实战案例[^<]*<\/title>/);
     assert.match(zh, new RegExp(`href="/en/${path}"`));
     assert.ok(zh.includes(`href="/zh/${path}/`));
 

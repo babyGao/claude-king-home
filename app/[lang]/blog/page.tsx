@@ -24,12 +24,15 @@ export async function generateMetadata({
   const { lang } = await params;
   if (!isLocale(lang)) return {};
 
+  const title = lang === "zh"
+    ? "Claude、ChatGPT 和 Gemini 实战案例与选购指南"
+    : "Claude, ChatGPT and Gemini Case Studies";
   return {
-    title: blogPage.title[lang],
+    title,
     description: blogPage.lead[lang],
     openGraph: {
       type: "website",
-      title: blogPage.title[lang],
+      title,
       description: blogPage.lead[lang],
       url: localePath(lang, "blog"),
       images: [{ url: "/og.png" }],

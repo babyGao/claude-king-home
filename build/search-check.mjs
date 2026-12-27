@@ -9,6 +9,14 @@ function attr(tag, name) {
   return tag.match(new RegExp("\\s" + name + '="([^"]*)"', "i"))?.[1];
 }
 
+// Ignore font/CSS build fingerprints for notifications, but retain the full
+// file hash for verifying that the deployed bytes match this release.
+export function contentHash(html) {
+  const [head, body] = html.split("</head>");
+  const tags = head.match(/<title>[^<]*<\/title>|<meta\b[^>]*>|<link rel="(?:canonical|alternate)"[^>]*>|<script type="application\/ld\+json">[\s\S]*?<\/script>/gi);
+  return digest(JSON.stringify([tags, body]));
+}
+
 // These are generated tags, not arbitrary HTML. Fail closed on a change of renderer.
 export function inspect(html, url, base) {
   const route = url.slice(base.length);
@@ -55,12 +63,14 @@ export async function verifyExport(dir, base, expected) {
   const txt = await readFile(path.join(dir, "sitemap.txt"), "utf8");
   assert.deepEqual(txt.trim().split(/\r?\n/), urls, "sitemap.txt mismatch");
   const hashes = {};
+  const content = {};
   const graph = new Map();
   for (const url of urls) {
     const route = url.slice(base.length);
     const html = await readFile(path.join(dir, route, "index.html"), "utf8");
     graph.set(url, inspect(html, url, base));
     hashes[url] = digest(html);
+    content[url] = contentHash(html);
   }
   const reached = new Set([base + "/zh/", base + "/en/"]);
   for (const page of reached) {
@@ -70,5 +80,5 @@ export async function verifyExport(dir, base, expected) {
     }
   }
   assert.deepEqual(urls.filter(url => !reached.has(url)), [], "Orphan pages");
-  await writeFile(path.join(dir, "search-manifest.json"), JSON.stringify({base, sitemap: digest(xml), hashes}));
+  await writeFile(path.join(dir, "search-manifest.json"), JSON.stringify({base, sitemap: digest(xml), hashes, content}));
 }

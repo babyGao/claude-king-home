@@ -5,11 +5,14 @@ import { setTimeout as wait } from "node:timers/promises";
 import { pathToFileURL } from "node:url";
 import { digest } from "./search-check.mjs";
 
-function validate({base, hashes}) {
+function validate({base, hashes, content}) {
   const site = new URL(base);
   if (site.protocol !== "https:" || site.href.replace(/\/$/, "") !== base ||
       site.username || site.password || site.search || site.hash || !Object.keys(hashes).length)
     throw Error("Invalid project origin or empty manifest");
+  if (content && (Object.keys(content).length !== Object.keys(hashes).length ||
+      Object.keys(hashes).some(url => !/^[a-f0-9]{64}$/.test(content[url]))))
+    throw Error("Invalid content hashes");
   for (const [url, hash] of Object.entries(hashes)) {
     if (!url.startsWith(base + "/") || !/^\/(zh|en)\/(?:blog\/(?:[a-zA-Z0-9_-]+\/)?)?$/.test(url.slice(base.length)) ||
         !/^[a-f0-9]{64}$/.test(hash)) throw Error("Invalid project page " + url);
@@ -22,9 +25,11 @@ export function delta(next, before) {
     validate(before);
     if (next.base !== before.base) throw Error("Project mismatch");
   }
-  const old = before?.hashes || {};
+  const semantic = next.content && before?.content;
+  const old = semantic ? before.content : before?.hashes || {};
+  const current = semantic ? next.content : next.hashes;
   return [...new Set([...Object.keys(next.hashes), ...Object.keys(old)])]
-    .filter(url => next.hashes[url] !== old[url]);
+    .filter(url => current[url] !== old[url]);
 }
 
 async function get(url) {
@@ -103,5 +108,18 @@ async function publish() {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   if (process.argv.includes("--publish")) await publish();
+  else if (process.argv.includes("--verify")) {
+    const base = "https://babygao.github.io/claude-king-home";
+    const key = (await readdir("public")).find(name => /^[a-f0-9]{32}\.txt$/i.test(name))?.split(".")[0];
+    await retry(async () => {
+      const r = await get(base + "/search-manifest.json");
+      if (!r.ok) throw Error("Live manifest HTTP " + r.status);
+      const live = await r.json();
+      validate(live);
+      if (live.base !== base || !key) throw Error("Unexpected live site or missing key");
+      await verifyLive(live, [], key);
+      console.log("Verified live pages", Object.keys(live.hashes).length);
+    }, 3);
+  }
   else await prepare(process.argv.includes("--prepare"));
 }
