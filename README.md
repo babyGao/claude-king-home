@@ -6,6 +6,8 @@
 
 ## 精选实战文章
 
+- [机械课设减速器：改轴径不再炸图纸，用 Claude Code 串起计算、CAD 与说明书](https://babygao.github.io/claude-king-home/zh/blog/claude-reducer-cad-pipeline/)
+- [给校门口麻辣烫店交一套真能落地的 AI 设计稿：4 米门头 VI、印刷菜单与可点单小程序](https://babygao.github.io/claude-king-home/zh/blog/gpt-malatang-brand-design-pipeline/)
 - [运河通了，货还没到：用 Claude 把长赐号做成一场课堂推演](https://babygao.github.io/claude-king-home/zh/blog/claude-ever-given-supply-chain-sim/)
 - [座位没坐满，取餐台却摆满咖啡：和 Claude 做一次门店蹲点调研](https://babygao.github.io/claude-king-home/zh/blog/claude-coffee-shop-field-research/)
 - [拆完英伟达三季报附注：15倍市盈率背后，藏着两本容易算错的账](https://babygao.github.io/claude-king-home/zh/blog/claude-nvda-equity-research-memo/)

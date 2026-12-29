@@ -30,10 +30,11 @@ export function ArticleView({
   const meta = buildMeta(entry, lang);
   // Hand-picked connections between active field notes. Hide removed and adjacent entries.
   const paths = [
-    ["claude-huawei-math-modeling", "gemini-distillation-error-analysis", "claude-kaggle-bronze"],
-    ["claude-kaggle-bronze", "claude-nvda-equity-research-memo", "tibo-christmas-codex-big3-sprint"],
+    ["claude-huawei-math-modeling", "claude-reducer-cad-pipeline", "gemini-distillation-error-analysis"],
+    ["claude-kaggle-bronze", "claude-nvda-equity-research-memo", "claude-ever-given-supply-chain-sim"],
+    ["ai-code-to-film-pipeline", "gpt-malatang-brand-design-pipeline", "claude-coffee-shop-field-research"],
     ["big3-models-2026-review", "tibo-christmas-codex-big3-sprint", "claude-antiban-residential-ip"],
-    ["ai-code-to-film-pipeline", "claude-antiban-residential-ip", "big3-models-2026-review"],
+    ["claude-reducer-cad-pipeline", "gpt-malatang-brand-design-pipeline", "claude-huawei-math-modeling"],
   ];
   const targets = new Set(paths.filter(group => group.includes(entry.slug)).flat());
   const related = getEntries(entry.collection, lang).filter(item =>
