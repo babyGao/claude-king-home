@@ -1,8 +1,8 @@
 ---
-title: 给校门口麻辣烫店交一套真能落地的 AI 设计稿：4 米门头 VI、印刷菜单与可点单小程序
+title: "餐饮品牌 VI 设计课设与作品集：用 GPT 一条龙出门头、菜单与小程序"
 date: 2026-12-29
 category: 设计与产品实战
-summary: 赶课设或作品集最怕交出脱离尺寸的飞机稿。本文以校门口麻辣烫店为真题，演示用一份 brand-tokens.json 打通 4.2 米门头、A3 菜单与可点单小程序，附自动验收参数与装订法。
+summary: "视觉传达与品牌设计课设怕交脱离尺寸的飞机稿？以餐饮品牌为真题，用 GPT 从零输出 4.2 米门头规范、A3 印刷菜单与可点单小程序全案，附尺寸与印刷验收参数。"
 cover: /posts/gpt-malatang-brand-design-pipeline/01_malatang_design_cover.jpg
 tags: [餐饮品牌设计, 麻辣烫, 小程序原型, 作品集, GPT, Codex, 视觉传达, 印刷规范]
 featured: true

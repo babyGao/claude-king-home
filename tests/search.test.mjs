@@ -69,6 +69,7 @@ test("exported pages inject attribution script and preserve Referer on shop & /s
   assert.ok(shopAnchors.length > 0, "expected shop or /sku/ outbound links on homepage");
   for (const tag of shopAnchors) {
     assert.doesNotMatch(tag, /\brel="[^"]*noreferrer/i, "shop link must not strip Referer: " + tag);
+    assert.match(tag, /\brel="[^"]*\bsponsored\b/i, "shop link must declare rel=sponsored: " + tag);
   }
 });
 

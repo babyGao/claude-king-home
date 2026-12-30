@@ -64,7 +64,7 @@ export function ArticleView({
         <figure className="article-cover">
           <Image
             src={entry.cover}
-            alt=""
+            alt={entry.title}
             fill
             sizes="(max-width: 1000px) 100vw, 900px"
             priority
@@ -100,7 +100,7 @@ export function ArticleView({
           className="button button-dark"
           href={identity.shopUrl}
           target="_blank"
-          rel="noopener"
+          rel="noopener sponsored"
           data-umami-event="click-shop"
           data-umami-event-placement="article-callout"
           data-umami-event-article={entry.slug}
@@ -130,7 +130,7 @@ export function ArticleView({
                 <a
                   href={link.url}
                   target="_blank"
-                  rel={/^https?:\/\/(?:([^/]*\.)?16688\.com\.cn|47\.84\.241\.104\/sku\/)\b/i.test(link.url) ? "noopener" : "noreferrer noopener"}
+                  rel={/^https?:\/\/(?:([^/]*\.)?16688\.com\.cn|47\.84\.241\.104\/sku\/)\b/i.test(link.url) ? "noopener sponsored" : "noreferrer noopener"}
                   data-umami-event="click-article-link"
                   data-umami-event-article={entry.slug}
                   data-umami-event-url={link.url}

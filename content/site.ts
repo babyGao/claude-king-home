@@ -31,7 +31,7 @@ export const identity = {
   brand: { zh: "克劳德大王", en: "CLAUDE KING" } satisfies Bilingual,
   shopName: { zh: "克劳德大王 · 一号馆", en: "Claude King · No. 1 Shop" } satisfies Bilingual,
   role: {
-    zh: "AI 实战方法论 · Claude / ChatGPT / Gemini 官方直充一号馆",
+    zh: "Claude / ChatGPT / Gemini 高校实战指南与官方正价直充",
     en: "AI Workflows & Official-Channel Shop for Claude, ChatGPT & Gemini",
   } satisfies Bilingual,
   avatar: "/avatar.png",
@@ -99,7 +99,7 @@ export const home = {
       ],
     } satisfies BilingualOf<Segment[]>,
     lead: {
-      zh: "克劳德大王专注高校科研、学科竞赛与工程开发场景，持续拆解可复用的 Claude / ChatGPT / Gemini 协作实战，并提供长期稳定的官方正价直充与高阶独享环境服务。",
+      zh: "专注高校论文科研、学科竞赛与课设实战，提供可复用的 Claude / ChatGPT / Gemini 教程，以及官方正价直充与双 ISP 静态住宅 IP 服务。",
       en: "Claude King documents reproducible Claude, ChatGPT, and Gemini workflows for research, competitions, and engineering—paired with reliable official-channel access at our No. 1 Shop.",
     } satisfies Bilingual,
   },
@@ -260,7 +260,7 @@ export const home = {
 export const blogPage = {
   title: { zh: "文章", en: "Articles" } satisfies Bilingual,
   lead: {
-    zh: "围绕 Claude 实战协作、竞赛自动化流水线与科研工程工具，记录经过真实算例与榜单验证的方法论。",
+    zh: "覆盖高校论文科研、数学建模、工科课设与 AI 账号防封避坑，汇集 Claude、ChatGPT 与 Gemini 一线实测教程、选型对比与可复用工作流。",
     en: "Verified field notes on Claude workflows, competition pipelines, and AI engineering tools.",
   } satisfies Bilingual,
 };

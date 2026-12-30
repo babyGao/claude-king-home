@@ -1,8 +1,8 @@
 ---
-title: 与 Claude 协作三天冲进 Kaggle 铜牌区：奖牌不是调参堆出来的，是数据管线抠出来的
+title: "Kaggle 竞赛怎么用 Claude 拿牌？3 天冲铜牌数据清洗与提分实录"
 date: 2026-12-22
 category: 竞赛实战
-summary: 面对 569 GB 医疗影像与 9 国自由文本放射报告，通过小样本单变量对照把两条数据清洗管线打透，让 Claude 夜间连续托管 6 轮云端 GPU 训练，三天从 0.701 冲到 0.921（第 106 / 1976 名，铜牌区）。
+summary: "Kaggle 医疗影像竞赛（569 GB 数据）实录：用 Claude 排查数据泄露、搭建单变量对照清洗管线并夜间托管 6 轮 GPU 训练，3 天将得分从 0.701 提到 0.921 冲进铜牌区。"
 cover: /art/research-parallel-train.jpg
 tags: [Claude, Kaggle, 数据处理, AI协作]
 featured: true

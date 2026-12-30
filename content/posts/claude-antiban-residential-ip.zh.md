@@ -1,8 +1,8 @@
 ---
-title: Claude“封号斗罗”避坑实测：90% 的连坐死在机房 IP，原生双 ISP 静态住宅怎么选
+title: "Claude 封号怎么办？机房 IP 避坑与双 ISP 静态住宅 IP 选型（2026）"
 date: 2026-12-25
 category: 环境避坑
-summary: 拆解 2026 年底 Claude 封号潮背后的 4 层风控逻辑（共享机房 ASN、DNS/IPv6 泄露、多号指纹连坐），对标海外 ¥169 真家宽标准，讲清原生双 ISP 静态住宅 IP「¥59 纯 IP 专业档」与「¥89 包专线旗舰档」的真实选型取舍。
+summary: "2026 年 Claude 频繁封号怎么办？实测拆解共享机房 ASN、DNS/IPv6 泄露与多号连坐 4 大风控原因，对比双 ISP 静态住宅 IP 纯 IP 与专线方案，附防封自检清单。"
 cover: /posts/claude-antiban-residential-ip/01_claude_ip_cover.jpg
 tags: [Claude, 静态住宅IP, 双ISP, 防封号, 链式代理]
 featured: true

@@ -1,8 +1,8 @@
 ---
-title: 座位没坐满，取餐台却摆满咖啡：和 Claude 做一次门店蹲点调研
+title: "咖啡店选址与门店调研商业分析：用 Claude 清洗客流数据算盈亏线"
 date: 2026-12-27
 category: AI 实战复盘
-summary: 早高峰店里 8 个座位只坐了 2 个人，取餐台却排满外带杯。结合瑞幸、星巴克中国、Manner 与库迪公开口径，拆解为什么上座率会骗人，以及怎么用 Claude 清洗蹲点记录并反推盈亏线。
+summary: "市场营销与商业案例分析作业怎么做门店蹲点调研？结合瑞幸、星巴克、Manner 与库迪公开口径，拆解上座率为何会骗人，并用 Claude 清洗外带记录反推单店盈亏线。"
 cover: /posts/claude-coffee-shop-field-research/01_coffee_field_research_cover.jpg
 tags: [咖啡店选址, 门店调研, 外带自提, 单店模型, 观察法, Claude实战, 商业案例分析]
 featured: true

@@ -1,8 +1,8 @@
 ---
-title: "只给一张文物原图，Gemini 独立做出整座数字特展"
+title: "博物馆数字策展与文物展签作业：用 Gemini 一张原图出互动特展全案"
 date: 2026-12-30
 category: 文博数字策展
-summary: "单件文物平均停留只有 27 秒。零代码，只给一张原图与策展需求，看 Gemini 独立走完考据、展签、暗场布光与互动数字微展厅。"
+summary: "博物馆学数字策展与展签写作课设怎么做？零代码上传一张文物原图与策展需求，用 Gemini 端到端完成藏品考据、双层展签、暗场布光与可交互线上数字展厅。"
 cover: /posts/gemini-museum-digital-curation/01_museum_curation_cover.jpg
 tags: [数字策展, 博物馆学, 错金铜博山炉, Gemini, 多模态AI, 展览设计]
 featured: true

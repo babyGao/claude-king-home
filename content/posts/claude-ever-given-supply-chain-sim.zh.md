@@ -1,8 +1,8 @@
 ---
-title: 运河通了，货还没到：用 Claude 把长赐号做成一场课堂推演
+title: "供应链韧性案例分析：用 Claude 做长赐号苏伊士运河堵塞课堂推演"
 date: 2026-12-27
 category: AI 实战复盘
-summary: 长赐号仅堵住苏伊士运河 6 天，欧洲港口却连堵数月。本文基于公开航运数据拆解“扎堆效应”如何拖垮船期，并给出用 Claude 搭建三角色供应链课堂推演沙盘的方法与约束模板。
+summary: "物流与供应链管理案例汇报怎么做？基于长赐号苏伊士运河堵塞公开航运数据，拆解“船舶扎堆效应”如何拖垮船期，附用 Claude 搭建三角色情景推演沙盘与提示词模板。"
 cover: /posts/claude-ever-given-supply-chain-sim/01_ever_given_cover.jpg
 tags: [长赐号, 苏伊士运河, 供应链韧性, 扎堆效应, 船期延误, Claude, 课堂推演, 情景模拟]
 featured: false

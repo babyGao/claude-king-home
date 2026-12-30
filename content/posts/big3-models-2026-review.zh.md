@@ -1,8 +1,8 @@
 ---
-title: 2026 年底御三家硬核横评：Gemini 论文润色无敌，GPT 吃手法，Claude 火力全开却成“封号斗罗”
+title: "Claude / GPT / Gemini 哪个好？2026 论文科研与写代码实测对比"
 date: 2026-12-24
 category: 模型横评
-summary: 结合 2026 年 12 月 Anthropic（Opus/Sonnet 5.6）、OpenAI（GPT-6.3 Astra）、Google（Gemini Helium/Neon）官方发布数据、Reddit 社区真实口风与一线重度实测，拆透御三家各自真正的杀手锏与致命短板。
+summary: "2026 年 Claude 5.6、GPT-6.3 与 Gemini 怎么选？结合官方参数、Reddit 口碑与高校科研写代码实测，一文对比论文润色、编程能力、价格与封号风控优缺点。"
 cover: /posts/big3-models-2026-review/01_big3_cover.png
 tags: [Claude, GPT-6.3, Gemini, 模型横评, 实测]
 featured: true

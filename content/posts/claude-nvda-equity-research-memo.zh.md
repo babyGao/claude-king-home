@@ -1,8 +1,8 @@
 ---
-title: 拆完英伟达三季报附注：15倍市盈率背后，藏着两本容易算错的账
+title: "英伟达财报分析与 DCF 估值建模：用 Claude 拆解 10-Q 附注实战"
 date: 2026-12-27
 category: AI 投研实战
-summary: 拆解英伟达 FY27 Q3 10-Q 与反向 DCF：15.2 倍市盈率背后，股价仍隐含五年约 15% 营收复合增速，账面还压着 3,900 亿采购承诺与 1,145 亿战略股权。
+summary: "金融行研与公司估值课设实战：用 Claude 精读英伟达 FY27 Q3 10-Q 财报附注并做反向 DCF 估值，算清 15.2 倍市盈率隐含增速、3900 亿采购承诺与账面风险。"
 cover: /posts/claude-nvda-equity-research-memo/01_nvda_memo_cover.jpg
 tags: [Claude, 英伟达, NVDA, 财报分析, Reverse DCF]
 featured: true

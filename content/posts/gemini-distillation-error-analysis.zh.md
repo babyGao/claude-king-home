@@ -1,8 +1,8 @@
 ---
-title: 精馏实验的误差分析，拜托 Gemini 先划掉那句「可能是人为误差」
+title: "化工原理精馏实验误差分析：用 Gemini 排查板效率破百与物料偏差"
 date: 2026-12-27
 category: 科研实战
-summary: 乙醇-水精馏算出来板效率破百、物料不守恒时，写「可能是人为误差」解决不了问题。用 Gemini 按物理机制做单因素敏感度反查，才能看清塔顶近共沸区 2 个百分点漂移有多狠。
+summary: "化工原理乙醇-水精馏实验算出板效率超过 100%、物料不守恒怎么写误差分析？用 Gemini 按物理机制做单因素敏感度反查，告别“人为误差”套话，直接出答辩级结论。"
 cover: /posts/gemini-distillation-error-analysis/01_distillation_cover.jpg
 tags: [Gemini, 化工原理, 精馏实验, 误差分析]
 featured: true

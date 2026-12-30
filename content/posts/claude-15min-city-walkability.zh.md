@@ -1,8 +1,8 @@
 ---
-title: "推窗见公园却绕 25 分钟，Claude 重画生活圈"
+title: "15 分钟生活圈与公园可达性分析：用 Claude 零代码做城乡规划微更新"
 date: 2026-12-30
 category: 城乡规划与空间推理
-summary: "圆规划出的 800 米公园圈看似覆盖满满，轮椅老人却因围墙和天桥要绕 25 分钟。零代码发一段要求，看 Claude 如何重算真实步行圈并交出开便门微更新全案。"
+summary: "城乡规划公园绿地可达性作业别再用圆规画 800 米圈！零代码用 Claude 重算围墙与过街天桥造成的真实步行路网时间，输出无障碍微更新与开便门改造全案。"
 cover: /posts/claude-15min-city-walkability/01_walkability_city_cover.jpg
 tags: [15分钟生活圈, 城乡规划, 无障碍步行, 拆墙透绿, 口袋公园, Claude]
 featured: true

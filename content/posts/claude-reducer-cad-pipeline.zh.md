@@ -1,8 +1,8 @@
 ---
-title: "机械课设减速器：改轴径不再炸图纸，用 Claude Code 串起计算、CAD 与说明书"
+title: "机械设计减速器课程设计：Claude 联动校核轴径、CAD 图纸与说明书"
 date: 2026-12-29
 category: 工科课设实战
-summary: "机械课设最怕轴径加粗一档，键槽、轴承、端盖、图纸与说明书全得返工。本文实算30→35mm的GB/T账本，用Claude Code串起计算、CAD、文档与门禁。"
+summary: "机械设计减速器课设改一次轴径，键槽、轴承、端盖和说明书全要返工？实测用 Claude Code 按 GB/T 标准建单一参数账本，一键联动校核计算、装配图与计算说明书。"
 cover: /posts/claude-reducer-cad-pipeline/01_reducer_pipeline_cover.jpg
 tags: [机械设计课程设计, 减速器, SolidWorks, Claude Code, 参数化设计, 工科课设]
 featured: true

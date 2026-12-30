@@ -1,8 +1,8 @@
 ---
-title: 零剪辑软件纯代码拍短片：我把分镜写成 render(t)，用浏览器逐帧渲出 3D 与水墨大片
+title: "AI 纯代码做 3D 与水墨短片：不用剪辑软件的逐帧渲染工作流实录"
 date: 2026-12-25
 category: AI 实战复盘
-summary: 不用剪辑软件、不用扩散视频抽卡——把分镜与文案文档交给编程 Agent，用单一时间轴 timeline.js + Headless Chrome 逐帧渲染出 30 秒 3D 微距《顶级泡面》与 60 秒水墨/3D 双版本《一枚丹的炼成》，音画误差对齐至 0ms、成片响度锁定 -14 LUFS。
+summary: "不用 PR 剪辑也不靠视频模型抽卡：把分镜文档交给 Claude Code，用 timeline.js + 无头浏览器 + ffmpeg 逐帧渲染 3D 与水墨短片，音画零误差对齐。"
 cover: /posts/ai-code-to-film-pipeline/01_hero_code_film.jpg
 tags: [AI视频, Three.js, Canvas2D, Claude Code, 代码渲染, ffmpeg]
 featured: true

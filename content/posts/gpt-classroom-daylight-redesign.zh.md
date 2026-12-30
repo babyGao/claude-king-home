@@ -1,8 +1,8 @@
 ---
-title: "冬至晒暖夏至遮阴，AI 独自改完整栋教学楼"
+title: "建筑采光与遮阳设计课设：用 GPT 做教室冬夏至日照分析与立面改造"
 date: 2026-12-30
 category: 建筑与空间设计
-summary: "一间南向教室同时要冬至暖阳照进后排、夏至烈日挡在窗外。零代码，只发南京基地与采光底线，GPT 自主改型立面、渲染冬夏光影并交付可拖动互动展板。"
+summary: "建筑学课设如何同时满足冬至采光与夏至遮阳？零代码输入南京基地与太阳高度角约束，用 GPT 完成教室立面改型、冬夏光影渲染与可交互建筑评图展板全案。"
 cover: /posts/gpt-classroom-daylight-redesign/01_daylight_redesign_cover.jpg
 tags: [建筑评图, 建筑采光, 日照遮阳, GPT, 光环境, 教学楼设计]
 featured: true

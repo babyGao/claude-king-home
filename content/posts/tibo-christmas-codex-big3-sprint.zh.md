@@ -1,8 +1,8 @@
 ---
-title: Tibo 圣诞连续重置 Codex：双 Plus 切号与御三家假期额度实测
+title: "GPT 圣诞重置 Codex 额度实测：Tibo 规则与双 Plus 切号攻略"
 date: 2026-12-26
 category: AI 实战复盘
-summary: 圣诞周 Tibo 连日重置 Codex，同期 Claude 5.6 开启两周 2x 半速计量，Antigravity 重置且不改刷新日。附原帖、双号实拍与社区反馈。
+summary: "GPT 圣诞周 Codex 为何连续重置？实测整理 Tibo 官方原帖规则、双 Plus 切号不停机用法，以及同期 Claude 2x 额度与 Antigravity 刷新规律，附避坑清单。"
 cover: /posts/tibo-christmas-codex-big3-sprint/01_christmas_sprint_cover.jpg
 tags: [Tibo, Codex额度重置, ChatGPT Plus, GPT-6.3 Astra, Claude 5.6, Gemini Helium, Antigravity, 御三家, 圣诞福利]
 featured: true
