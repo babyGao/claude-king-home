@@ -30,11 +30,11 @@ export function ArticleView({
   const meta = buildMeta(entry, lang);
   // Hand-picked connections between active field notes. Hide removed and adjacent entries.
   const paths = [
-    ["claude-huawei-math-modeling", "claude-reducer-cad-pipeline", "gemini-distillation-error-analysis"],
-    ["claude-kaggle-bronze", "claude-nvda-equity-research-memo", "claude-ever-given-supply-chain-sim"],
-    ["ai-code-to-film-pipeline", "gpt-malatang-brand-design-pipeline", "claude-coffee-shop-field-research"],
-    ["big3-models-2026-review", "tibo-christmas-codex-big3-sprint", "claude-antiban-residential-ip"],
-    ["claude-reducer-cad-pipeline", "gpt-malatang-brand-design-pipeline", "claude-huawei-math-modeling"],
+    ["claude-huawei-math-modeling", "gpt-classroom-daylight-redesign", "claude-reducer-cad-pipeline", "gemini-distillation-error-analysis"],
+    ["claude-kaggle-bronze", "claude-15min-city-walkability", "claude-nvda-equity-research-memo", "claude-ever-given-supply-chain-sim"],
+    ["ai-code-to-film-pipeline", "gemini-museum-digital-curation", "gpt-malatang-brand-design-pipeline", "claude-coffee-shop-field-research"],
+    ["big3-models-2026-review", "gemini-museum-digital-curation", "tibo-christmas-codex-big3-sprint", "claude-antiban-residential-ip"],
+    ["gemini-museum-digital-curation", "gpt-classroom-daylight-redesign", "claude-15min-city-walkability"],
   ];
   const targets = new Set(paths.filter(group => group.includes(entry.slug)).flat());
   const related = getEntries(entry.collection, lang).filter(item =>

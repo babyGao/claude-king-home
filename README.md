@@ -6,6 +6,9 @@
 
 ## 精选实战文章
 
+- [只给一张文物原图，Gemini 独立做出整座数字特展](https://babygao.github.io/claude-king-home/zh/blog/gemini-museum-digital-curation/)
+- [冬至晒暖夏至遮阴，AI 独自改完整栋教学楼](https://babygao.github.io/claude-king-home/zh/blog/gpt-classroom-daylight-redesign/)
+- [推窗见公园却绕 25 分钟，Claude 重画生活圈](https://babygao.github.io/claude-king-home/zh/blog/claude-15min-city-walkability/)
 - [机械课设减速器：改轴径不再炸图纸，用 Claude Code 串起计算、CAD 与说明书](https://babygao.github.io/claude-king-home/zh/blog/claude-reducer-cad-pipeline/)
 - [给校门口麻辣烫店交一套真能落地的 AI 设计稿：4 米门头 VI、印刷菜单与可点单小程序](https://babygao.github.io/claude-king-home/zh/blog/gpt-malatang-brand-design-pipeline/)
 - [运河通了，货还没到：用 Claude 把长赐号做成一场课堂推演](https://babygao.github.io/claude-king-home/zh/blog/claude-ever-given-supply-chain-sim/)
