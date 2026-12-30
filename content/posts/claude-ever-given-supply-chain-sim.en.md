@@ -11,116 +11,69 @@ venue: Supply Chain Retrospectives & AI Classroom Simulation Notes
 links: [ChatGPT Plus Direct Top-Up|http://47.84.241.104/sku/G82116916, Gemini Pro iOS Top-Up|https://www.16688.com.cn/goods/G69445694, Dual-ISP Static Residential IP|http://47.84.241.104/sku/residential-ip, Claude King No. 1 Shop|https://www.16688.com.cn/shop/CLAUDEKING-NO1]
 ---
 
-On March 29, 2021, the Suez Canal reopened and the headlines quickly moved on.
+Anyone who has sat through a supply-chain or logistics seminar knows how predictable case presentations get: ten student groups take the podium, and nine of them read the exact same Wikipedia summary aloud—"the *Ever Given* blocked the Suez Canal for six days in 2021 and held up USD 9.6 billion a day." Half the room scrolls through their phones while the professor quietly checks the clock.
 
-Buried in the follow-ups was a much stranger ending. The *Ever Given*—the container ship that caused the traffic jam—did not berth in Rotterdam until **July 29**, nearly five months after sailing out of China on March 4, and reached Felixstowe on August 8. More tellingly, even the vessels Egypt never impounded could not keep Europe running on time. The Suez Canal Authority cleared the entire canal backlog in five days. Yet port congestion, stranded empty boxes, and broken sailing schedules dragged on for months.
+For this resilience presentation, I scrapped the encyclopedia deck completely. **Zero simulation code, zero nights copy-pasting old maritime headlines: I fed the verified public data and class time limit into Claude and had it build an end-to-end "why opening the canal made ports worse" delay ledger, a three-role interactive tabletop game (carrier, port, manufacturer), and a 40-minute presentation plan that pulled the entire room back in.**
 
-Most supply-chain courses treat the *Ever Given* as a six-day freak accident. The real lesson starts on Day 7, after the dredging tugs leave: **once a bottleneck gate swings open and hundreds of staggered mega-ships surge toward the same handful of terminals at once, the queueing collapse has only just begun.**
+The hook woke everyone up in thirty seconds. The Suez Canal Authority cleared all **422 queued ships** in just **5 days**. Yet global schedule reliability collapsed from **78%–80%** before the pandemic to **35.8%** for full-year 2021—and the *Ever Given* itself did not reach Rotterdam until **July 29**. **What wrecked the entire summer was not the six days the channel stayed shut, but the pile-up everyone triggered the moment the gate swung open.**
 
 ![Minimalist warm newsprint editorial illustration of the Ever Given wedged across a canal with rippling container waves](/posts/claude-ever-given-supply-chain-sim/01_ever_given_cover.jpg)
+*Editorial cover: a single vessel wedged in a narrow canal is only the opening domino; the real wave crashes once the gate lifts.*
 
-*Figure 1 · One ship wedged across a narrow ribbon of water, and the cascading wave it sent behind it.*
+## Act 1: The Only Step a Business Student Needs
 
-## 1. The Six-Day Ledger: How One Vessel Held Up 12% of Global Trade
+Most students hesitate to turn a dry case into an interactive simulation because they assume it requires specialized modeling software or tangled spreadsheet macros.
 
-Start with the verified record. At 07:40 EET (05:40 UTC) on March 23, 2021, sandstorm gusts reached up to 40 knots (about 74 km/h). The *Ever Given*—400 meters long, 58.8 meters wide, rated at 20,124 TEU with roughly 18,300 containers aboard—slammed diagonally into the narrow single-lane southern stretch of the canal.
+It does not. Play game director and hand **Claude** just two inputs:
 
-Roughly **12%** of global trade passes through Suez. Those six days produced two widely cited cost estimates:
+1. **The crisis and its verified benchmarks** (six-day grounding, 422 queued ships, Cape of Good Hope detour adding 3,000–3,500 nautical miles and 7–14 days);
+2. **Hard anti-fairy-tale rules** (forbid "everyone communicates transparently and solves it," and lock a strict terminal capacity ceiling with hidden local ledgers).
 
-| Metric | Published Record / Estimate | Source |
-| :--- | :--- | :--- |
-| Blockage window | March 23, 2021 (07:40 EET) – March 29 (6 days) | Public maritime records / SCA |
-| Daily cargo delayed | ~$9.6B/day (~$5.1B westbound, ~$4.5B eastbound) | Lloyd's List |
-| Weekly trade cost | $6B–$10B/week; -0.2 to -0.4 pts annual trade growth | Allianz / Euler Hermes |
-| Queue at reopening | 422 ships (roughly 369 tracked near March 27) | Suez Canal Authority / trackers |
-| Backlog clearance time | 5 days (cleared April 3, 2021) | Suez Canal Authority |
-| Cape of Good Hope detour | ~3,000–3,500 extra nautical miles; 7–14 extra days | Asia–North Europe routing estimate |
+Copy this **Universal Crisis Simulation Brief** for any supply-chain breakdown, procurement shock, or strategy class:
 
-From orbit, the jam looked like an expressway pinched to zero. On March 27, NASA's Landsat 8 Operational Land Imager captured the Gulf of Suez crowded with anchored hulls while the canal channel behind the blockage sat eerily empty.
+> Act as the referee and ledger engine for a 40-minute business-school simulation based on [Crisis Event] using these verified public figures: [paste core benchmarks].
+>
+> Build a ready-to-run, 3-round interactive classroom simulation under three strict rules:
+> 1. **Information silos**: Create 3 interdependent roles (upstream carrier/supplier, middle hub/port, downstream factory/retailer). Each round, reveal only public headlines plus each team's private ledger—never spoil downstream congestion early.
+> 2. **No perfect-cooperation ending**: Fix hub capacity so anchorage waits jump non-linearly above 85% utilization. Label historical benchmarks separately from simplified classroom scoring parameters.
+> 3. **One numeric call per round**: After collecting each team's decision (diversion %, berth priority, order multiplier), print the updated schedule reliability, in-transit stock, yard utilization, and cost impact—closing with a one-slide system takeaway table.
+
+One message turns you from a slide recycler into the host running a live boardroom exercise.
 
 ![NASA Landsat 8 satellite image showing ships backed up outside the Suez Canal on March 27, 2021](/posts/claude-ever-given-supply-chain-sim/02_real_ever_given_satellite.jpg)
+*Landsat 8 satellite view on March 27, 2021 (NASA Earth Observatory, public domain): an eerily empty canal stretch behind hundreds of anchored vessels.*
 
-*Figure 2 · Backed-up vessels awaiting transit in the Gulf of Suez on March 27, 2021 (NASA Earth Observatory, public domain).*
+## Act 2: The 4 Heavy Jobs Claude Builds Behind the Scenes
 
-Looking only at "5 days to clear the backlog," it is easy to assume Europe simply received its cargo a week late.
+While generic decks repeat "how bad the jam looked," **Claude** uses the brief above to assemble the four pieces that earn top marks:
 
-## 2. Why Day 7 Was Worse: Bunching, Baseline Fragility, and General Average
-
-Three mechanisms stretched a six-day obstruction into a season-long tangle.
-
-### The bunching effect hits North Europe
-
-Container networks rely on spaced weekly arrivals so deepwater berths, gantry cranes, and inland rail and barges can digest steady flows. When the canal cleared all 422 queued ships by April 3, weeks of staggered arrivals collapsed into the same tight sailing window. At the same time, carriers that had rerouted around the Cape of Good Hope—adding 3,000–3,500 nautical miles and 7–14 extra days—began converging on Rotterdam, Antwerp, and Hamburg right alongside the Suez wave.
-
-![Editorial concept illustration showing a wave of ships surging out of an open canal lock into a narrow congested harbor](/posts/claude-ever-given-supply-chain-sim/04_bunching_effect_editorial.jpg)
-
-*Figure 3 · Opening the gate simply moved the queue from the desert canal to the harbor entrance.*
-
-Once terminal yards climbed past 80%–90% utilization, every downstream step slowed together. Import boxes lingered on the docks because inland haulage could not pull them away fast enough; cranes lost open stack space to discharge new ships; vessels waited days to over a week at anchorage; and empty boxes stayed trapped in Europe instead of turning back toward Asian factories.
+1. **Reframing a 6-day news clip into a full-season ledger**: Grounded on March 23, 2021 and refloated March 29, the blockage held up roughly **USD 9.6 billion/day** in trade (Lloyd's List). Yet clearing 422 ships in five days did not stop the damage: Sea-Intelligence recorded full-year 2021 reliability sliding to **35.8%** (average late delay **6.86 days**), the Shanghai Containerized Freight Index crossed **3,000** in late May (lifting Asia–Europe spot rates past USD 4,600/TEU), and **General Average** kept the *Ever Given* detained for **106 days** while claims settled.
+2. **Turning queueing theory into the vivid Bunching Effect**: Instead of reciting textbook definitions, Claude frames the surge cleanly—weeks of staggered weekly arrivals cleared all at once and collided with carriers rerouting around the Cape of Good Hope (+3,000–3,500 nm, +7–14 days). Together they slammed Rotterdam, Antwerp, and Hamburg, pushing yard utilization past **80%–90%** and trapping empty containers in Europe.
+3. **Writing three conflicting local ledgers across three rounds**: Claude prepares isolated sheets for **Ocean Carrier Dispatch** (queue or divert), **Rotterdam Terminal Ops** (berth priority and blank sailings), and **European Manufacturer** (14 days of safety stock—order normal or double up) across `T+2 days`, `T+7 days`, and `T+21 days`, specifically catching the Round 2 "false all-clear" trap.
+4. **Curing AI's polite-ending habit**: With capacity caps enforced, Round 3 proves on screen that every team made a locally rational decision on paper—and together those sensible moves jammed the harbor for months.
 
 ![Real photograph of gantry cranes and container yards at APM Terminal Maasvlakte in Rotterdam](/posts/claude-ever-given-supply-chain-sim/03_real_container_port_congestion.jpg)
+*APM Terminal Maasvlakte in Rotterdam (Wikimedia Commons): berth turnaround depends on cranes, yard space, and inland evacuation moving together.*
 
-*Figure 4 · APM Terminal Maasvlakte in the Port of Rotterdam: vessel turnaround depends on cranes, yard space, and inland evacuation moving in lockstep (Wikimedia Commons).*
+## Act 3: Encyclopedia Slides vs. Live Tabletop Simulation
 
-### Compounding an already fragile year
+| Dimension | Standard Encyclopedia Deck | Claude Three-Role Simulation |
+| :--- | :--- | :--- |
+| **Opening Hook** | Recites "blocked 6 days, USD 9.6B/day"—room tunes out | Asks "cleared in 5 days, so why July 29?"—room locks in |
+| **Data Depth** | Scattered news screenshots, vague claims | Linked chain: **422 ships, 35.8% reliability, SCFI > 3,000** |
+| **Core Insight** | Reads the bullwhip-effect definition off a slide | Students trigger **bunching + 106-day General Average lag** live |
+| **Room Engagement** | 15-minute monologue, zero interaction | Three teams call decisions live; ledger updates on screen |
+| **Grading Impact** | Blends in with every other summary deck | Clear fact-vs-assumption rigor plus memorable execution |
 
-Cause and effect matter here. The *Ever Given* did not break global shipping alone; it landed on top of post-pandemic demand spikes, container misallocation, and—two months later—COVID-19 disruptions that slowed Shenzhen's Yantian terminal in May 2021. Euler Hermes (Allianz) aptly called the grounding "the straw that broke the camel's back."
+![Editorial concept illustration showing a wave of ships surging out of an open canal lock into a narrow congested harbor](/posts/claude-ever-given-supply-chain-sim/04_bunching_effect_editorial.jpg)
+*Editorial visual: reopening the canal simply pushed a desert traffic jam straight toward the harbor entrance.*
 
-Two industry series show how the year unfolded:
+## 3 High-Scoring Habits for Any Case Study Presentation
 
-- **Schedule reliability (Sea-Intelligence GLP)**: Against a pre-pandemic 2019 norm of **78%–80%**, global reliability sat at **40.4%** in March 2021 (6.16-day average late delay), **39.2%** in April (5.68 days), **38.7%–38.8%** in May (5.86 days), and ended full-year 2021 at **35.8%** with late vessels running **6.86 days** behind.
-- **Spot freight rates (SCFI)**: The Shanghai Containerized Freight Index stood around 2,500–2,600 in late March, breached **3,000 for the first time** in late May as European bunching and Yantian overlapped, and lifted Asia–Europe spot rates from pre-pandemic norms near $1,000/TEU past $4,600/TEU (and toward $7,000/TEU later that summer).
+Whether your course covers logistics, operations, strategy, or procurement, keep these three moves ready:
 
-### The legal tail: free canal, frozen cargo
+1. **Present what happened after the headlines stopped**: Everyone covers the six-day blockage; spotlighting Day 7 through Month 4 sets your angle apart instantly.
+2. **Let the class trigger the failure once instead of memorizing ten slides**: Three siloed roles plus one hard capacity ceiling teach systemic risk faster than any bullet list.
+3. **Keep verified history separate from simulation rules**: Have Claude tag real public benchmarks (reliability, detour days, General Average) apart from simplified classroom scoring so your rigor stands up to any faculty question.
 
-For the 18,300 containers aboard the *Ever Given* itself, refloating on March 29 did not mean delivery. On April 1, owner Shoei Kisen Kaisha declared **General Average**, requiring cargo owners and insurers to post financial guarantees toward salvage costs before claiming their boxes. Egypt held the ship in the Great Bitter Lake for **106 days** amid claims that started at $916 million (later reduced publicly to $550 million) before a confidential July 7 settlement that included delivering a modern tugboat to the SCA.
-
-## 3. Running It as a Three-Role Classroom Simulation with Claude
-
-Reading slides about the bullwhip effect rarely sticks because the punchline sits at the bottom of the deck. Turning the *Ever Given* into a 40-minute tabletop simulation works better—provided you do not just hand Claude a report and ask it to improvise a dramatic story.
-
-The cleaner pattern is to cast **Claude as a strict ledger and referee**: it releases public news feeds, hides each team's private numbers, tracks inventory in transit, and applies nonlinear congestion penalties while students make the actual calls.
-
-### Three ledgers, three rounds
-
-Keep historical benchmarks clearly separated from classroom-simplified scoring rules:
-
-- **Team A · Ocean Carrier Dispatch**: Sees uncertain salvage reports between March 24 and 28. Decides whether to queue at Suez or divert around the Cape of Good Hope (+3,000–3,500 nm, +7–14 days).
-- **Team B · Rotterdam Terminal Ops**: Runs fixed berth and yard limits (penalties kick in non-linearly above 85% utilization). Decides which alliances get priority and when to trigger blank sailings.
-- **Team C · European Manufacturer**: Holds 14 days of safety stock and sees only noisy news flashes. Decides whether to order normally or double up to protect the production line.
-
-| Round | In-Sim Clock | Public Signal (Fog of War) | Decision Tension | Underlying Mechanism |
-| :--- | :--- | :--- | :--- | :--- |
-| Round 1 | `T+2 days` (Mar 25) | Hull still stuck; salvage timeline unclear | Queue or divert? Expedite backup supply? | Uncertainty & sunk cost |
-| Round 2 | `T+7 days` (Mar 30) | Canal reopens, but 422 queued hulls still at sea | Assume recovery or panic-order? Throttle berths? | False "all clear" signal |
-| Round 3 | `T+21 days` (mid-Apr) | Freed Suez queue & diverted ships converge | Berths jam past 85%, empty boxes strand | Bunching & bullwhip lag |
-
-### Constraint prompt for Claude
-
-Unconstrained LLMs tend to write polite endings where everyone communicates transparently and gracefully staggers arrivals. To prevent a utopian essay, lock the simulation rules inside the prompt:
-
-```text
-You are the referee and ledger engine for a supply-chain classroom simulation based on the March 2021 Ever Given Suez Canal grounding.
-
-[Hard Constraints]
-1. Strict information silos: Each round, reveal only the public headline news and each team's private local ledger. Never spoil future terminal congestion.
-2. No "perfect coordination" ending: Terminal berth and yard capacity are fixed. Above 85% utilization, every extra 10% load increases anchorage wait times non-linearly.
-3. Fact vs. assumption boundary: Preserve exact 2021 benchmarks (6-day blockage, 422 queued ships, +3,000–3,500 nm / +7–14 day detour, General Average security). Label simplified classroom penalties and safety-stock days explicitly as [SIM PARAMS].
-
-[Per-Round Format]
-- Current simulation date + <=3-sentence public bulletin
-- One numeric decision required from each of the 3 teams (diversion %, berth priority, order multiplier)
-- After all 3 inputs arrive, print the ledger update: schedule reliability, in-transit stock, yard utilization, and cost delta.
-
-Begin Round 1 (March 25, 2021 · T+2 days). Do not make decisions for the teams.
-```
-
-By the end of Round 3, no lecture slide is required to explain systemic fragility. Every group acted reasonably on its own sheet of paper—carriers avoided late penalties by routing away, terminals protected anchor accounts, and plants hedged against stockouts—and together those locally sensible moves turned a six-day pinch into a quarter-long logjam.
-
-## Closing & Environment Notes
-
-When the *Ever Given* finally discharged its first boxes in Rotterdam on July 29, 2021, the desert canal had already been flowing normally for four months. The physical channel took six days to clear; unwinding the chain reaction took the rest of the summer.
-
-Multi-round simulations depend on keeping all three private ledgers inside one uninterrupted long-context session. For stable overseas access during class or prep, we pair clean [Dual-ISP Static Residential IPs](http://47.84.241.104/sku/residential-ip) (detailed in our [Claude Anti-Ban IP Guide](/en/blog/claude-antiban-residential-ip/)) with individual setups such as [ChatGPT Plus](http://47.84.241.104/sku/G82116916) and [Gemini Pro](https://www.16688.com.cn/goods/G69445694) archived via [Claude King · No. 1 Shop](https://www.16688.com.cn/shop/CLAUDEKING-NO1).
-
-Further reading: [Big-3 Late 2026 Review](/en/blog/big3-models-2026-review/) · [Tibo's Christmas Reset Week](/en/blog/tibo-christmas-codex-big3-sprint/).
+*Note: Real figures cite Lloyd's List, Allianz/Euler Hermes, Sea-Intelligence, and public maritime records (2021 disruptions also compounded post-pandemic demand and Yantian port slowdowns). See the resource links below for long-context simulation setup options.*
