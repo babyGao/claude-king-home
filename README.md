@@ -6,6 +6,7 @@
 
 ## 精选实战文章
 
+- [没显卡怎么复现论文？Gemini Pro配Neon出结果](https://babygao.github.io/claude-king-home/zh/blog/gemini-neon-overnight-paper-exp/)
 - [只给一张文物原图，Gemini 独立做出整座数字特展](https://babygao.github.io/claude-king-home/zh/blog/gemini-museum-digital-curation/)
 - [冬至晒暖夏至遮阴，AI 独自改完整栋教学楼](https://babygao.github.io/claude-king-home/zh/blog/gpt-classroom-daylight-redesign/)
 - [推窗见公园却绕 25 分钟，Claude 重画生活圈](https://babygao.github.io/claude-king-home/zh/blog/claude-15min-city-walkability/)
