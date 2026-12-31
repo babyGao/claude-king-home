@@ -1,14 +1,14 @@
 ---
-title: "咖啡店选址与门店调研商业分析：用 Claude 清洗客流数据算盈亏线"
+title: "商业田野调查与门店选址分析：Claude 拆解咖啡客流与盈亏线"
 date: 2026-12-27
 category: AI 实战复盘
-summary: "市场营销与商业案例分析作业怎么做门店蹲点调研？结合瑞幸、星巴克、Manner 与库迪公开口径，拆解上座率为何会骗人，并用 Claude 清洗外带记录反推单店盈亏线。"
+summary: "商科与社科田野调查课设怎么写才不空洞？把蹲点原始客流记录丢给 Claude，对比外带与堂食真实单量，算清门店盈亏平衡线并直接交出可答辩的商业选址调研全案。"
 cover: /posts/claude-coffee-shop-field-research/01_coffee_field_research_cover.jpg
 tags: [咖啡店选址, 门店调研, 外带自提, 单店模型, 观察法, Claude实战, 商业案例分析]
 featured: true
 authors: [克劳德大王]
 venue: 商业观察与门店蹲点实战笔记
-links: [ChatGPT Plus 官方直充|http://47.84.241.104/sku/G82116916, Gemini Pro iOS 直充|https://www.16688.com.cn/goods/G69445694, 双ISP静态住宅IP|http://47.84.241.104/sku/residential-ip, 克劳德大王 · 一号馆|https://www.16688.com.cn/shop/CLAUDEKING-NO1]
+links: [ChatGPT Plus 官方直充|http://47.84.241.104/sku/G82116916, Gemini Pro iOS 直充|http://47.84.241.104/sku/G69445694, 双ISP静态住宅IP|http://47.84.241.104/sku/residential-ip, 克劳德大王 · 一号馆|https://www.16688.com.cn/shop/CLAUDEKING-NO1]
 ---
 
 做营销和商业案例作业，最怕下午两点坐店里数空椅子，拍两张照片就写“客流惨淡”，结果被导师一句“早高峰外卖自提出多少杯”问到哑口。

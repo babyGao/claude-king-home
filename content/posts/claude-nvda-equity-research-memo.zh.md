@@ -1,14 +1,14 @@
 ---
-title: "英伟达财报分析与 DCF 估值建模：用 Claude 拆解 10-Q 附注实战"
+title: "财务报表分析与 DCF 估值建模：Claude 拆解英伟达行研报告"
 date: 2026-12-27
 category: AI 投研实战
-summary: "金融行研与公司估值课设实战：用 Claude 精读英伟达 FY27 Q3 10-Q 财报附注并做反向 DCF 估值，算清 15.2 倍市盈率隐含增速、3900 亿采购承诺与账面风险。"
+summary: "经管金融财务报表分析与行业研究报告课设怎么做出机构质感？把整份 10-Q 财报丢给 Claude，直出反向 DCF 估值模型、附注风险拆解与可交稿深度行研全案。"
 cover: /posts/claude-nvda-equity-research-memo/01_nvda_memo_cover.jpg
 tags: [Claude, 英伟达, NVDA, 财报分析, Reverse DCF]
 featured: true
 authors: [克劳德大王]
 venue: 美股科技财报与 AI 投研实战笔记
-links: [查看全部实战文章|/zh/blog/, ChatGPT Plus 官方直充|http://47.84.241.104/sku/G82116916, Gemini Pro iOS 独享直充|https://www.16688.com.cn/goods/G69445694, 克劳德大王 · 一号馆|https://www.16688.com.cn/shop/CLAUDEKING-NO1]
+links: [查看全部实战文章|/zh/blog/, ChatGPT Plus 官方直充|http://47.84.241.104/sku/G82116916, Gemini Pro iOS 独享直充|http://47.84.241.104/sku/G69445694, 克劳德大王 · 一号馆|https://www.16688.com.cn/shop/CLAUDEKING-NO1]
 ---
 
 做金融行研课设，最怕离答辩只剩两天还对着两百页英文 10-Q 发呆，最后抄段新闻、填个“增长 15%”交差，被导师一问就卡壳。

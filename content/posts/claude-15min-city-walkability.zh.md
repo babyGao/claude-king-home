@@ -1,14 +1,14 @@
 ---
-title: "15 分钟生活圈与公园可达性分析：用 Claude 零代码做城乡规划微更新"
+title: "城市规划 GIS 步行可达性分析：Claude 重画 15 分钟生活圈全案"
 date: 2026-12-30
 category: 城乡规划与空间推理
-summary: "城乡规划公园绿地可达性作业别再用圆规画 800 米圈！零代码用 Claude 重算围墙与过街天桥造成的真实步行路网时间，输出无障碍微更新与开便门改造全案。"
+summary: "城乡规划课设还在用圆规画 800 米公园圈？把真实路网、围墙与天桥障碍交给 Claude，按真实步行耗时重算公园可达性，直接交出开便门与无障碍微更新评图全案。"
 cover: /posts/claude-15min-city-walkability/01_walkability_city_cover.jpg
 tags: [15分钟生活圈, 城乡规划, 无障碍步行, 拆墙透绿, 口袋公园, Claude]
 featured: true
 authors: [克劳德大王]
 venue: 城市空间推理与微更新全案实录
-links: [ChatGPT Plus 官方直充|http://47.84.241.104/sku/G82116916, Gemini Pro iOS 直充|https://www.16688.com.cn/goods/G69445694, 双ISP静态住宅IP|http://47.84.241.104/sku/residential-ip, 克劳德大王 · 一号馆|https://www.16688.com.cn/shop/CLAUDEKING-NO1]
+links: [ChatGPT Plus 官方直充|http://47.84.241.104/sku/G82116916, Gemini Pro iOS 直充|http://47.84.241.104/sku/G69445694, 双ISP静态住宅IP|http://47.84.241.104/sku/residential-ip, 克劳德大王 · 一号馆|https://www.16688.com.cn/shop/CLAUDEKING-NO1]
 ---
 
 城乡规划、人文地理、风景园林和公共管理专业的答辩桌上，最容易被评委一句话问穿的，就是那张用圆规画出来的“800 米 15 分钟生活圈”。直线看窗外就是公园绿地，不过一百五十米，可轮椅和婴儿车顺着封闭围墙绕到南门、再碰上没有电梯的天桥和匆忙的红绿灯，实走得耗掉整整二十五分钟。想把真问题查清楚，过去全组人得顶着太阳踩街两周、手修 GIS 路网、出分析图再做效果图，累散架也赶不上交稿。

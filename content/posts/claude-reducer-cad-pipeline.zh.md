@@ -1,14 +1,14 @@
 ---
-title: "机械设计减速器课程设计：Claude 联动校核轴径、CAD 图纸与说明书"
+title: "机械设计课程设计减速器装配图：Claude 联动校核与说明书"
 date: 2026-12-29
 category: 工科课设实战
-summary: "机械设计减速器课设改一次轴径，键槽、轴承、端盖和说明书全要返工？实测用 Claude Code 按 GB/T 标准建单一参数账本，一键联动校核计算、装配图与计算说明书。"
+summary: "机械设计课程设计减速器改一次轴径，键槽、轴承、装配图和计算说明书全要返工？把设计要求交给 Claude，一次性联动校核全部国标尺寸并输出成套图纸与说明书。"
 cover: /posts/claude-reducer-cad-pipeline/01_reducer_pipeline_cover.jpg
 tags: [机械设计课程设计, 减速器, SolidWorks, Claude Code, 参数化设计, 工科课设]
 featured: true
 authors: [克劳德大王]
 venue: 高校机械课设全链路自动化实战
-links: [ChatGPT Plus 官方直充|http://47.84.241.104/sku/G82116916, Gemini Pro iOS 直充|https://www.16688.com.cn/goods/G69445694, 双ISP静态住宅IP|http://47.84.241.104/sku/residential-ip, 克劳德大王 · 一号馆|https://www.16688.com.cn/shop/CLAUDEKING-NO1]
+links: [ChatGPT Plus 官方直充|http://47.84.241.104/sku/G82116916, Gemini Pro iOS 直充|http://47.84.241.104/sku/G69445694, 双ISP静态住宅IP|http://47.84.241.104/sku/residential-ip, 克劳德大王 · 一号馆|https://www.16688.com.cn/shop/CLAUDEKING-NO1]
 ---
 
 机械、机电、车辆系学生的终极噩梦，从来不是套公式算齿轮，而是答辩前三天导师指着图纸说一句：“低速轴偏细，加粗一档吧。”

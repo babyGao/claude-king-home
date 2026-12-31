@@ -1,14 +1,14 @@
 ---
-title: "供应链韧性案例分析：用 Claude 做长赐号苏伊士运河堵塞课堂推演"
+title: "供应链管理案例分析怎么做？Claude 推演长赐号断链与船期冲击"
 date: 2026-12-27
 category: AI 实战复盘
-summary: "物流与供应链管理案例汇报怎么做？基于长赐号苏伊士运河堵塞公开航运数据，拆解“船舶扎堆效应”如何拖垮船期，附用 Claude 搭建三角色情景推演沙盘与提示词模板。"
+summary: "物流与供应链管理案例汇报只会抄新闻时间线？把长赐号运河堵塞公开航运数据丢给 Claude，直接还原船舶扎堆效应与缺货传导链，输出三方视角情景推演与答辩全案。"
 cover: /posts/claude-ever-given-supply-chain-sim/01_ever_given_cover.jpg
 tags: [长赐号, 苏伊士运河, 供应链韧性, 扎堆效应, 船期延误, Claude, 课堂推演, 情景模拟]
 featured: false
 authors: [克劳德大王]
 venue: 供应链系统复盘与 AI 教学沙盘笔记
-links: [ChatGPT Plus 官方直充|http://47.84.241.104/sku/G82116916, Gemini Pro iOS 直充|https://www.16688.com.cn/goods/G69445694, 双ISP静态住宅IP|http://47.84.241.104/sku/residential-ip, 克劳德大王 · 一号馆|https://www.16688.com.cn/shop/CLAUDEKING-NO1]
+links: [ChatGPT Plus 官方直充|http://47.84.241.104/sku/G82116916, Gemini Pro iOS 直充|http://47.84.241.104/sku/G69445694, 双ISP静态住宅IP|http://47.84.241.104/sku/residential-ip, 克劳德大王 · 一号馆|https://www.16688.com.cn/shop/CLAUDEKING-NO1]
 ---
 
 上供应链案例课，最尴尬的是十个小组里九份 PPT 都在念百科——“长赐号堵了六天，每天损失九十六亿”，老师听得直犯困。

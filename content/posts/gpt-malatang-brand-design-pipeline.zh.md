@@ -1,14 +1,14 @@
 ---
-title: "餐饮品牌 VI 设计课设与作品集：用 GPT 一条龙出门头、菜单与小程序"
+title: "品牌 VI 设计全案与作品集怎么做？GPT 交付门头菜单与小程序"
 date: 2026-12-29
 category: 设计与产品实战
-summary: "视觉传达与品牌设计课设怕交脱离尺寸的飞机稿？以餐饮品牌为真题，用 GPT 从零输出 4.2 米门头规范、A3 印刷菜单与可点单小程序全案，附尺寸与印刷验收参数。"
+summary: "视觉传达品牌设计全案课设怕交脱离尺寸的飞机稿？以餐饮真题为例，GPT 一条龙交付实测尺寸门头规范、印刷级 A3 菜单与可点单小程序，直接装进毕业作品集。"
 cover: /posts/gpt-malatang-brand-design-pipeline/01_malatang_design_cover.jpg
 tags: [餐饮品牌设计, 麻辣烫, 小程序原型, 作品集, GPT, Codex, 视觉传达, 印刷规范]
 featured: true
 authors: [克劳德大王]
 venue: 高校设计课设与全栈作品集实战
-links: [ChatGPT Plus 官方直充|http://47.84.241.104/sku/G82116916, Gemini Pro iOS 直充|https://www.16688.com.cn/goods/G69445694, 双ISP静态住宅IP|http://47.84.241.104/sku/residential-ip, 克劳德大王 · 一号馆|https://www.16688.com.cn/shop/CLAUDEKING-NO1]
+links: [ChatGPT Plus 官方直充|http://47.84.241.104/sku/G82116916, Gemini Pro iOS 直充|http://47.84.241.104/sku/G69445694, 双ISP静态住宅IP|http://47.84.241.104/sku/residential-ip, 克劳德大王 · 一号馆|https://www.16688.com.cn/shop/CLAUDEKING-NO1]
 ---
 
 答辩台前最让人社死的瞬间，莫过于你熬了两周做完一整套餐饮品牌海报，评委翻开第一页扫了两秒就合上本子：“图挺热闹，但招牌字放街上十米外看不清，菜单印出来全糊成一片，手机界面也只是张不能点的假样机。”

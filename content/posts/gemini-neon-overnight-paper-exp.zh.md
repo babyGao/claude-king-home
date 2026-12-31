@@ -1,14 +1,14 @@
 ---
-title: "没显卡怎么跑论文实验？Gemini Pro配Neon出结果"
+title: "Google Colab 跑论文消融实验：Gemini Pro 配 Neon 整夜出结果"
 date: 2026-12-30
 category: 科研实验实战
-summary: "科研小白没显卡、不会配环境、改不动开源代码怎么办？只需备好 Gemini Pro，把基线论文和改进思路交给 Neon，它自动连 Colab 云端 GPU 跑完训练调优，睡一觉醒来直接拿完整对比结果。"
+summary: "本科和研一没独显、配不通代码环境怎么做论文复现与消融实验？备好 Gemini Pro，把基线论文与改进思路丢给 Neon 托管 Google Colab 云端 GPU，睡一觉醒来直接收完整对比结果。"
 cover: /posts/gemini-neon-overnight-paper-exp/01_overnight_research_cover.jpg
 tags: [论文复现, 科研小白, Gemini Pro, Gemini Neon, Google Colab, 实验结果]
 featured: true
 authors: [克劳德大王]
 venue: 高校科研实验全托管实战
-links: [Gemini Pro iOS 直充|https://www.16688.com.cn/goods/G69445694, ChatGPT Plus 官方直充|http://47.84.241.104/sku/G82116916, 双ISP静态住宅IP|http://47.84.241.104/sku/residential-ip, 克劳德大王 · 一号馆|https://www.16688.com.cn/shop/CLAUDEKING-NO1]
+links: [Gemini Pro iOS 直充|http://47.84.241.104/sku/G69445694, ChatGPT Plus 官方直充|http://47.84.241.104/sku/G82116916, 双ISP静态住宅IP|http://47.84.241.104/sku/residential-ip, 克劳德大王 · 一号馆|https://www.16688.com.cn/shop/CLAUDEKING-NO1]
 ---
 
 凌晨两点的宿舍和实验室，往往是科研小白最崩溃的现场：电脑没有独立显卡，对着 GitHub 上几十个论文代码文件完全看不懂从哪下手，光配运行环境就能报三天红字，好不容易跑起来还得熬通宵盯着屏幕，生怕半夜崩掉前功尽弃。

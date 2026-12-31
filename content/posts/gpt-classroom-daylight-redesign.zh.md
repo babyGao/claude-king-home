@@ -1,14 +1,14 @@
 ---
-title: "建筑采光与遮阳设计课设：用 GPT 做教室冬夏至日照分析与立面改造"
+title: "建筑日照分析图怎么做？GPT 出教室冬夏至遮阳改造全案"
 date: 2026-12-30
 category: 建筑与空间设计
-summary: "建筑学课设如何同时满足冬至采光与夏至遮阳？零代码输入南京基地与太阳高度角约束，用 GPT 完成教室立面改型、冬夏光影渲染与可交互建筑评图展板全案。"
+summary: "建筑学课设怎么同时兼顾冬至采光与夏至遮阳？输入场地纬度与太阳高度角要求，GPT 一条龙交付教学楼立面改型、冬夏至日照分析图、光影效果与可交稿评图展板全案。"
 cover: /posts/gpt-classroom-daylight-redesign/01_daylight_redesign_cover.jpg
 tags: [建筑评图, 建筑采光, 日照遮阳, GPT, 光环境, 教学楼设计]
 featured: true
 authors: [克劳德大王]
 venue: 建筑空间全链路设计与视觉呈现
-links: [ChatGPT Plus 官方直充|http://47.84.241.104/sku/G82116916, Gemini Pro iOS 直充|https://www.16688.com.cn/goods/G69445694, 双ISP静态住宅IP|http://47.84.241.104/sku/residential-ip, 克劳德大王 · 一号馆|https://www.16688.com.cn/shop/CLAUDEKING-NO1]
+links: [ChatGPT Plus 官方直充|http://47.84.241.104/sku/G82116916, Gemini Pro iOS 直充|http://47.84.241.104/sku/G69445694, 双ISP静态住宅IP|http://47.84.241.104/sku/residential-ip, 克劳德大王 · 一号馆|https://www.16688.com.cn/shop/CLAUDEKING-NO1]
 ---
 
 评图前夜凌晨两点，建筑和环艺专业最崩心态的一幕，往往就卡在一块遮阳板上：老师一句“夏天还是太晒、冬天后排太暗”，改掉一个外挑尺寸，建模得重调、日照分析得重跑、冬夏两张渲染图得重出，整张 A1 评图展板也得推翻重排。

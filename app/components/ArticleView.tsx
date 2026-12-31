@@ -30,11 +30,12 @@ export function ArticleView({
   const meta = buildMeta(entry, lang);
   // Hand-picked connections between active field notes. Hide removed and adjacent entries.
   const paths = [
-    ["claude-huawei-math-modeling", "gemini-neon-overnight-paper-exp", "gpt-classroom-daylight-redesign", "claude-reducer-cad-pipeline", "gemini-distillation-error-analysis"],
-    ["claude-kaggle-bronze", "gemini-neon-overnight-paper-exp", "claude-15min-city-walkability", "claude-nvda-equity-research-memo", "claude-ever-given-supply-chain-sim"],
-    ["ai-code-to-film-pipeline", "gemini-museum-digital-curation", "gpt-malatang-brand-design-pipeline", "claude-coffee-shop-field-research"],
-    ["big3-models-2026-review", "gemini-neon-overnight-paper-exp", "gemini-museum-digital-curation", "tibo-christmas-codex-big3-sprint", "claude-antiban-residential-ip"],
-    ["gemini-neon-overnight-paper-exp", "gemini-museum-digital-curation", "gpt-classroom-daylight-redesign", "claude-15min-city-walkability"],
+    ["claude-huawei-math-modeling", "claude-comsol-fea-simulation", "gemini-neon-overnight-paper-exp", "claude-reducer-cad-pipeline", "gemini-distillation-error-analysis"],
+    ["claude-kaggle-bronze", "gpt-spss-sem-analysis", "gpt-arcgis-gee-spatial-analysis", "claude-nvda-equity-research-memo", "claude-15min-city-walkability"],
+    ["ai-code-to-film-pipeline", "claude-grounded-theory-nvivo", "gemini-museum-digital-curation", "gpt-malatang-brand-design-pipeline", "claude-coffee-shop-field-research"],
+    ["big3-models-2026-review", "gemini-meta-analysis-pipeline", "claude-molecular-docking-netpharm", "tibo-christmas-codex-big3-sprint", "claude-antiban-residential-ip"],
+    ["gemini-neon-overnight-paper-exp", "gemini-meta-analysis-pipeline", "claude-molecular-docking-netpharm", "claude-comsol-fea-simulation", "gpt-arcgis-gee-spatial-analysis"],
+    ["gpt-spss-sem-analysis", "claude-grounded-theory-nvivo", "claude-ever-given-supply-chain-sim", "gpt-classroom-daylight-redesign"],
   ];
   const targets = new Set(paths.filter(group => group.includes(entry.slug)).flat());
   const related = getEntries(entry.collection, lang).filter(item =>

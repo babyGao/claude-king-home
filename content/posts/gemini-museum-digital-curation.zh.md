@@ -1,14 +1,14 @@
 ---
-title: "博物馆数字策展与文物展签作业：用 Gemini 一张原图出互动特展全案"
+title: "博物馆数字策展与文物展签怎么做？Gemini 一图出互动特展"
 date: 2026-12-30
 category: 文博数字策展
-summary: "博物馆学数字策展与展签写作课设怎么做？零代码上传一张文物原图与策展需求，用 Gemini 端到端完成藏品考据、双层展签、暗场布光与可交互线上数字展厅。"
+summary: "文博与展陈设计课设赶 DDL 写不出展签和展厅方案？上传一张文物原图和策展要求，Gemini 一条龙交付藏品考据、双层展签、暗场布光与可交互线上数字特展全案。"
 cover: /posts/gemini-museum-digital-curation/01_museum_curation_cover.jpg
 tags: [数字策展, 博物馆学, 错金铜博山炉, Gemini, 多模态AI, 展览设计]
 featured: true
 authors: [克劳德大王]
 venue: 文博与设计跨学科全托管策展实录
-links: [ChatGPT Plus 官方直充|http://47.84.241.104/sku/G82116916, Gemini Pro iOS 直充|https://www.16688.com.cn/goods/G69445694, 双ISP静态住宅IP|http://47.84.241.104/sku/residential-ip, 克劳德大王 · 一号馆|https://www.16688.com.cn/shop/CLAUDEKING-NO1]
+links: [ChatGPT Plus 官方直充|http://47.84.241.104/sku/G82116916, Gemini Pro iOS 直充|http://47.84.241.104/sku/G69445694, 双ISP静态住宅IP|http://47.84.241.104/sku/residential-ip, 克劳德大王 · 一号馆|https://www.16688.com.cn/shop/CLAUDEKING-NO1]
 ---
 
 文博、艺术史、视觉传达和新传专业的策展课设，向来是学期末最折磨人的“跨专业四合一”：既要交严谨的学术编目卡，又要写普通人愿意停下来读完的展签，还得画展柜布光和动线方案，最后再交一个手机扫码就能看的互动微展厅。四摊活过去得找四拨人配合一个月，一个人硬扛，熬掉两层皮也只能交出个半成品拼盘。
